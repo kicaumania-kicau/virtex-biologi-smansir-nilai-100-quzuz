@@ -248,6 +248,33 @@
             </div>
         </div>
 
+<div class="mt-8 bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-sm border border-gray-200 dark:border-gray-700">
+    <div class="flex items-center justify-between mb-4">
+        <h3 class="text-base font-extrabold text-gray-900 dark:text-white">🏆 Leaderboard Top 10</h3>
+        <button type="button" id="btn-refresh-leaderboard" class="text-xs font-semibold text-sky-600 dark:text-sky-400 hover:underline">
+            Muat Ulang
+        </button>
+    </div>
+
+    <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse text-sm">
+            <thead>
+                <tr class="border-b border-gray-200 dark:border-gray-700 text-xs uppercase text-gray-500 dark:text-gray-400">
+                    <th class="py-2.5 px-3">#</th>
+                    <th class="py-2.5 px-3">Nama</th>
+                    <th class="py-2.5 px-3">Mapel</th>
+                    <th class="py-2.5 px-3 text-right">Skor</th>
+                </tr>
+            </thead>
+            <tbody id="leaderboard-body" class="divide-y divide-gray-100 dark:divide-gray-700/60">
+                <tr>
+                    <td colspan="4" class="py-4 text-center text-gray-400 text-xs">Memuat data...</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+            
         <!-- Result View -->
         <div id="result-view" class="hidden space-y-8">
             <div class="bg-white dark:bg-gray-800 rounded-2xl p-6 sm:p-8 shadow-sm border border-gray-200 dark:border-gray-700 text-center relative overflow-hidden flex flex-col items-center">
@@ -879,6 +906,66 @@
             }
         ];
 
+const SCRIPT_URL = "PASANG_URL_WEB_APP_GOOGLE_SCRIPT_KAMU_DI_SINI";
+
+async function kirimSkor(nama, mapel, skor) {
+    if (!SCRIPT_URL || SCRIPT_URL.includes("PASANG_URL")) return;
+    try {
+        await fetch(SCRIPT_URL, {
+            method: "POST",
+            mode: "no-cors", // menghindari blokir CORS dari browser saat kirim ke Apps Script
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ nama, mapel, skor })
+        });
+        // Beri jeda singkat agar baris baru sempat masuk ke Sheet sebelum diambil lagi
+        setTimeout(muatLeaderboard, 1200);
+    } catch (err) {
+        console.error("Gagal kirim skor:", err);
+    }
+}
+
+async function muatLeaderboard() {
+    const tbody = document.getElementById("leaderboard-body");
+    if (!tbody) return;
+
+    if (!SCRIPT_URL || SCRIPT_URL.includes("PASANG_URL")) {
+        tbody.innerHTML = `<tr><td colspan="4" class="py-4 text-center text-gray-400 text-xs">URL Apps Script belum dipasang.</td></tr>`;
+        return;
+    }
+
+    try {
+        const res = await fetch(SCRIPT_URL);
+        const rows = await res.json(); // format tiap baris: [Nama, Mapel, Skor, Tanggal]
+
+        // Urutkan dari skor tertinggi (indeks ke-2)
+        rows.sort((a, b) => Number(b[2]) - Number(a[2]));
+
+        const top10 = rows.slice(0, 10);
+        if (top10.length === 0) {
+            tbody.innerHTML = `<tr><td colspan="4" class="py-4 text-center text-gray-400 text-xs">Belum ada skor masuk.</td></tr>`;
+            return;
+        }
+
+        tbody.innerHTML = top10.map((item, idx) => `
+            <tr class="hover:bg-gray-50 dark:hover:bg-gray-700/40">
+                <td class="py-2.5 px-3 font-bold">${idx + 1}</td>
+                <td class="py-2.5 px-3 font-medium">${escapeHtml(String(item[0] || "-"))}</td>
+                <td class="py-2.5 px-3 capitalize text-gray-600 dark:text-gray-300">${escapeHtml(String(item[1] || "-"))}</td>
+                <td class="py-2.5 px-3 text-right font-extrabold text-sky-600 dark:text-sky-400">${Number(item[2] || 0)}</td>
+            </tr>
+        `).join("");
+    } catch (err) {
+        console.error("Gagal muat leaderboard:", err);
+        tbody.innerHTML = `<tr><td colspan="4" class="py-4 text-center text-red-500 text-xs">Gagal memuat leaderboard.</td></tr>`;
+    }
+}
+
+function escapeHtml(str) {
+    return str.replace(/[&<>"']/g, m => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    }[m]));
+}
+            
         // Database Soal Sejarah (50 Soal)
         const sejarahQuestions = [
             {
