@@ -1652,7 +1652,14 @@ function escapeHtml(str) {
                 }
             }, 1000);
         }
+    // Hitung nilai akhir (0-100)
+    const rawScore = Math.round((correctCount / randomizedQuestions.length) * 100);
 
+// Ambil nama peserta & mapel aktif, lalu kirim ke Google Sheets
+const namaPeserta = (document.getElementById("student-name-input")?.value || "").trim() || "Anonim";
+const mapelAktif = typeof currentSubject !== "undefined" ? currentSubject : "sosiologi";
+    kirimSkor(namaPeserta, mapelAktif, rawScore);
+        
         function updateTimerDisplay() {
             const minutes = Math.floor(timerSeconds / 60);
             const seconds = timerSeconds % 60;
