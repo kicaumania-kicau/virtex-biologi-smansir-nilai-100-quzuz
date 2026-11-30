@@ -1,0 +1,1316 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Asesmen Akhir Semester - Sosiologi Kelas X (Fase E)</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .custom-scrollbar::-webkit-scrollbar { width: 6px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: #f1f1f1; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+
+    <!-- Header / Navbar Top -->
+    <header class="bg-indigo-900 text-white sticky top-0 z-50 shadow-md">
+        <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap justify-between items-center gap-2">
+            <div>
+                <h1 class="font-bold text-lg md:text-xl tracking-wide">ASESMEN AKHIR SEMESTER (AAS)</h1>
+                <p class="text-xs md:text-sm text-indigo-200">Sosiologi Kelas X (Fase E) | SMAN 1 Banjarbaru</p>
+            </div>
+            <!-- Waktu & Status -->
+            <div id="timer-box" class="flex items-center gap-2 bg-indigo-950 px-4 py-2 rounded-lg border border-indigo-700 transition-colors">
+                <svg class="w-5 h-5 text-amber-400 animate-pulse" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                </svg>
+                <span class="text-xs font-semibold text-slate-300">Sisa Waktu:</span>
+                <span id="timer" class="font-mono text-base md:text-lg font-bold text-amber-400">90:00</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="max-w-7xl mx-auto px-4 py-6 flex-1 w-full grid grid-cols-1 lg:grid-cols-4 gap-6">
+
+        <!-- Left / Content Area -->
+        <section class="lg:col-span-3 flex flex-col gap-6">
+
+            <!-- Welcome / Start Screen -->
+            <div id="start-screen" class="bg-white p-6 md:p-8 rounded-xl shadow-sm border border-slate-200 text-center">
+                <div class="max-w-xl mx-auto">
+                    <div class="w-16 h-16 bg-indigo-100 text-indigo-700 rounded-full flex items-center justify-center mx-auto mb-4 text-2xl font-bold">
+                        SOS
+                    </div>
+                    <h2 class="text-2xl font-bold text-slate-900 mb-2">Ujian Online Sosiologi Kelas X</h2>
+                    <p class="text-slate-600 text-sm mb-6 leading-relaxed">
+                        Ujian ini berisi 50 soal (25 Pilihan Ganda, 15 Pilihan Ganda Kompleks, dan 10 Matriks Benar/Salah). Urutan soal & pilihan jawaban diacak otomatis setiap kali masuk.
+                    </p>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-left text-xs text-slate-600 mb-6">
+                        <div class="bg-slate-50 p-3 rounded-lg border border-slate-200">
+                            <span class="font-semibold block text-slate-800">Waktu Mengerjakan:</span> 90 Menit
+                        </div>
+                        <div class="bg-slate-50 p-3 rounded-lg border border-slate-200">
+                            <span class="font-semibold block text-slate-800">Jumlah Soal:</span> 50 Nomor
+                        </div>
+                        <div class="bg-slate-50 p-3 rounded-lg border border-slate-200">
+                            <span class="font-semibold block text-slate-800">Nilai Maksimal:</span> 100 Poin
+                        </div>
+                    </div>
+                    <button id="btn-start" onclick="startQuiz()" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-3 px-6 rounded-lg transition shadow-md">
+                        Mulai Kerjakan Ujian
+                    </button>
+                </div>
+            </div>
+
+            <!-- Quiz Container -->
+            <div id="quiz-container" class="hidden flex-col gap-6">
+                <div class="bg-white p-6 md:p-8 rounded-xl shadow-sm border border-slate-200">
+                    <div class="flex justify-between items-center mb-4 pb-3 border-b border-slate-100">
+                        <span id="question-number" class="text-xs font-bold uppercase tracking-wider px-3 py-1 bg-indigo-50 text-indigo-700 rounded-full">
+                            Soal No. 1
+                        </span>
+                        <span id="question-type" class="text-xs font-medium text-slate-500">
+                            Pilihan Ganda
+                        </span>
+                    </div>
+
+                    <!-- Teks Soal -->
+                    <div id="question-text" class="text-slate-800 text-sm md:text-base leading-relaxed font-medium mb-6"></div>
+
+                    <!-- Opsi Jawaban -->
+                    <div id="options-container" class="space-y-3"></div>
+                </div>
+
+                <!-- Tombol Navigasi Bawah -->
+                <div class="flex justify-between items-center bg-white p-4 rounded-xl shadow-sm border border-slate-200">
+                    <button id="btn-prev" onclick="navigateQuestion(-1)" class="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold rounded-lg transition disabled:opacity-40 disabled:cursor-not-allowed">
+                        &larr; Sebelumnya
+                    </button>
+                    <button id="btn-next" onclick="navigateQuestion(1)" class="px-5 py-2 bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold rounded-lg transition">
+                        Berikutnya &rarr;
+                    </button>
+                </div>
+            </div>
+
+            <!-- Result & Review Container -->
+            <div id="result-container" class="hidden flex-col gap-6">
+                <div class="bg-white p-6 md:p-8 rounded-xl shadow-sm border border-slate-200 text-center">
+                    <h2 class="text-xl font-bold text-slate-800 mb-1">Hasil Asesmen Akhir Semester</h2>
+                    <p class="text-xs text-slate-500 mb-6">Mata Pelajaran Sosiologi Kelas X (Fase E)</p>
+                    
+                    <div class="flex justify-center items-center gap-6 my-4">
+                        <div class="text-center">
+                            <div id="final-score" class="text-4xl md:text-5xl font-extrabold text-indigo-600">0</div>
+                            <span class="text-xs text-slate-500 uppercase font-semibold tracking-wider">Nilai Total</span>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-2 md:gap-4 max-w-md mx-auto my-6 text-center text-xs md:text-sm">
+                        <div class="bg-emerald-50 border border-emerald-200 p-3 rounded-lg">
+                            <span class="block font-bold text-emerald-700 text-base" id="correct-count">0</span>
+                            <span class="text-emerald-600">Benar</span>
+                        </div>
+                        <div class="bg-rose-50 border border-rose-200 p-3 rounded-lg">
+                            <span class="block font-bold text-rose-700 text-base" id="wrong-count">0</span>
+                            <span class="text-rose-600">Salah</span>
+                        </div>
+                        <div class="bg-amber-50 border border-amber-200 p-3 rounded-lg">
+                            <span class="block font-bold text-amber-700 text-base" id="unanswered-count">0</span>
+                            <span class="text-amber-600">Kosong</span>
+                        </div>
+                    </div>
+
+                    <p id="score-feedback" class="text-xs md:text-sm font-medium text-slate-600 mb-4"></p>
+
+                    <button onclick="scrollToReview()" class="inline-block bg-slate-800 hover:bg-slate-900 text-white text-xs md:text-sm font-medium py-2.5 px-5 rounded-lg transition">
+                        Lihat Pembahasan Lengkap &darr;
+                    </button>
+                </div>
+
+                <div id="review-list" class="space-y-6"></div>
+            </div>
+
+        </section>
+
+        <!-- Right / Sidebar Panel -->
+        <aside class="lg:col-span-1">
+            <div class="bg-white p-5 rounded-xl shadow-sm border border-slate-200 sticky top-24">
+                <h3 class="text-sm font-bold text-slate-800 mb-3 uppercase tracking-wider">Navigasi Soal</h3>
+                
+                <div class="grid grid-cols-2 gap-2 text-xs text-slate-600 mb-4 pb-3 border-b border-slate-100">
+                    <div class="flex items-center gap-1.5">
+                        <span class="w-3 h-3 rounded bg-indigo-600 inline-block"></span> Dijawab
+                    </div>
+                    <div class="flex items-center gap-1.5">
+                        <span class="w-3 h-3 rounded bg-amber-400 inline-block"></span> Aktif
+                    </div>
+                    <div class="flex items-center gap-1.5">
+                        <span class="w-3 h-3 rounded bg-slate-200 inline-block"></span> Belum
+                    </div>
+                    <div class="flex items-center gap-1.5">
+                        <span class="w-3 h-3 rounded bg-emerald-500 inline-block"></span> Benar (Review)
+                    </div>
+                </div>
+
+                <div id="nav-grid" class="grid grid-cols-5 gap-2 max-h-80 overflow-y-auto custom-scrollbar p-1"></div>
+
+                <div class="mt-6">
+                    <button id="btn-submit" onclick="confirmSubmit()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-2.5 px-4 rounded-lg text-sm transition shadow-sm hidden">
+                        Kumpulkan Jawaban
+                    </button>
+                </div>
+            </div>
+        </aside>
+
+    </main>
+
+    <!-- Modal Konfirmasi Submit -->
+    <div id="modal-confirm" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 flex items-center justify-center hidden p-4">
+        <div class="bg-white rounded-xl shadow-xl p-6 max-w-md w-full text-center">
+            <h3 class="text-lg font-bold text-slate-900 mb-2">Kumpulkan Jawaban?</h3>
+            <p class="text-slate-600 text-sm mb-6" id="modal-msg">Pastikan semua soal sudah kamu periksa kembali.</p>
+            <div class="flex justify-center gap-3">
+                <button onclick="closeModal()" class="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold rounded-lg text-sm transition">
+                    Cek Lagi
+                </button>
+                <button onclick="submitExam()" class="px-5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold rounded-lg text-sm transition">
+                    Ya, Kumpulkan
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Data 50 Soal Sosiologi Kelas X (Bahasa Ramah Anak SMA Kelas 10)
+        const rawQuestions = [
+            // --- PG 1-25 ---
+            {
+                type: "PG",
+                indicator: "1: Revolusi Prancis & Industri -> Kelahiran Sosiologi",
+                question: "Pada abad ke-19 terjadi Revolusi Industri dan Revolusi Prancis yang bikin kehidupan masyarakat Eropa berubah drastis dan penuh kekacauan sosial. Kenapa peristiwa ini memicu lahirnya ilmu sosiologi?",
+                options: [
+                    "Para ilmuwan butuh ilmu baru yang ilmiah untuk memahami dan menata kembali masyarakat yang sedang kacau",
+                    "Raja-raja di Eropa memerintahkan pembuat hukum untuk menciptakan ilmu agar kekuasaan mereka aman",
+                    "Masyarakat Eropa ingin menghapus semua pabrik dan kembali hidup sederhana sebagai petani",
+                    "Peristiwa itu membuat semua orang di Eropa langsung hidup kaya dan tidak ada perbedaan kelas",
+                    "Para tokoh agama ingin membuat ilmu baru untuk menggantikan peran sekolah formal di kota"
+                ],
+                answer: 0,
+                explanation: "Perubahan cepat akibat revolusi memunculkan banyak masalah sosial di masyarakat. Auguste Comte dan ilmuwan saat itu merasa butuh ilmu ilmiah (Sosiologi) untuk mempelajari dan mencari solusi masalah tersebut."
+            },
+            {
+                type: "PG",
+                indicator: "2: Latar Belakang Kelahiran Sosiologi abad 19",
+                question: "Sosiologi lahir di Eropa abad ke-19. Alasan paling utama yang mendorong para ahli saat itu menciptakan ilmu sosiologi adalah...",
+                options: [
+                    "Banyaknya masalah sosial baru akibat perubahan tatanan masyarakat setelah revolusi",
+                    "Keinginan warga Eropa untuk mempelajari sejarah kerajaan-kerajaan kuno di Asia",
+                    "Adanya persaingan antarnegara di Eropa untuk memperebutkan wilayah jajahan baru",
+                    "Menurunnya jumlah penduduk kota karena banyak yang pindah ke desa",
+                    "Adanya perintah dari gereja untuk membuat teori baru tentang alam semesta"
+                ],
+                answer: 0,
+                explanation: "Latar belakang lahirnya sosiologi adalah munculnya berbagai masalah sosial baru di Eropa akibat Revolusi Industri dan Revolusi Prancis."
+            },
+            {
+                type: "PG",
+                indicator: "3: Auguste Comte & Istilah Fisika Sosial",
+                question: "Istilah 'Sosiologi' pertama kali dikenalkan oleh Auguste Comte pada tahun 1839. Sebelum memakai kata Sosiologi, Comte sempat menyebut ilmu baru ini dengan nama...",
+                options: [
+                    "Fisika Sosial",
+                    "Biologi Masyarakat",
+                    "Kimia Sosial",
+                    "Psikologi Massa",
+                    "Ekonomi Politik"
+                ],
+                answer: 0,
+                explanation: "Auguste Comte awalnya menyebut sosiologi sebagai 'Fisika Sosial' karena ingin mempelajari masyarakat menggunakan pendekatan ilmiah seperti ilmu alam."
+            },
+            {
+                type: "PG",
+                indicator: "4: Pemikiran Ibnu Khaldun (Muqaddimah)",
+                question: "Jauh sebelum sosiologi lahir di Eropa, seorang ilmuwan Muslim abad ke-14 bernama Ibnu Khaldun sudah menulis buku terkenal berjudul *Muqaddimah*. Hal ini membuktikan bahwa...",
+                options: [
+                    "Pemikiran dan kajian tentang masyarakat sudah ada sebelum Sosiologi resmi lahir di Eropa",
+                    "Ilmu Sosiologi sebenarnya berasal dari negara-negara modern di benua Amerika",
+                    "Masyarakat abad pertengahan belum paham sama sekali soal aturan dan tata tertib sosial",
+                    "Ibnu Khaldun menolak pemikiran ilmiah dan hanya menggunakan ramalan kuno",
+                    "Eropa mendasarkan seluruh teori sosiologinya dari buku-buku sastra Yunani kuno"
+                ],
+                answer: 0,
+                explanation: "Ibnu Khaldun mengamati kehidupan masyarakat dan menulis konsep *Asabiyyah* (solidaritas sosial) di buku *Muqaddimah* jauh sebelum Auguste Comte mencetuskan nama Sosiologi."
+            },
+            {
+                type: "PG",
+                indicator: "5: Sejarah Perkembangan Sosiologi di Indonesia & Dunia",
+                question: "Di Indonesia, tokoh seperti Ki Hajar Dewantara sudah memasukkan konsep sosiologi dalam ajaran pendidikan Taman Siswa (seperti kepemimpinan dan kekeluargaan). Hal ini menunjukkan bahwa sosiologi di Indonesia...",
+                options: [
+                    "Sudah dipraktikkan dalam kehidupan dan pendidikan lokal sebelum jadi mata pelajaran resmi",
+                    "Baru mulai dikenal masyarakat Indonesia setelah Indonesia merdeka tahun 1945",
+                    "Hanya dipelajari oleh para pejabat pemerintah Belanda pada zaman kolonial",
+                    "Sama sekali tidak cocok diterapkan pada kultur dan budaya masyarakat Indonesia",
+                    "Murni diimpor dari Amerika tanpa disesuaikan dengan kebiasaan warga lokal"
+                ],
+                answer: 0,
+                explanation: "Sebelum sosiologi masuk secara resmi ke perguruan tinggi di Indonesia, para tokoh nasional seperti Ki Hajar Dewantara sudah menerapkan ajaran sosiologis dalam pola kepemimpinan dan pendidikan."
+            },
+            {
+                type: "PG",
+                indicator: "6: Tokoh-tokoh Sosiologi & Gagasannya",
+                question: "Pasangan tokoh sosiologi dan gagasannya yang paling pas berikut ini adalah...",
+                options: [
+                    "Karl Marx - Pertentangan kelas antara pemilik modal (borjuis) dan buruh (proletar)",
+                    "Auguste Comte - Konsep pencetus fakta sosial yang bersifat memaksa dari luar",
+                    "Emile Durkheim - Hukum tiga tahap perkembangan cara berpikir manusia",
+                    "Herbert Spencer - Teori tindakan sosial yang mendasarkan pada makna subjektif",
+                    "Max Weber - Teori evolusi sosial yang menyamakan masyarakat dengan organ tubuh"
+                ],
+                answer: 0,
+                explanation: "Karl Marx terkenal dengan teori pertentangan kelas (Borjuis vs Proletar). Comte terkenal dengan Hukum 3 Tahap, Durkheim dengan Fakta Sosial, dan Spencer dengan Evolusi Organik."
+            },
+            {
+                type: "PG",
+                indicator: "7: Ciri Sosiologi - Sifat Empiris",
+                question: "Seorang peneliti turun langsung ke sekolah untuk mengamati kebiasaan nongkrong siswa dan mewawancarai mereka secara nyata, bukan sekadar menebak-nebak. Kegiatan ini membuktikan sosiologi bersifat...",
+                options: [
+                    "Empiris",
+                    "Teoritis",
+                    "Kumulatif",
+                    "Nonetis",
+                    "Spekulatif"
+                ],
+                answer: 0,
+                explanation: "Empiris artinya kajian sosiologi didasarkan pada hasil observasi dan fakta nyata di lapangan, bukan hasil khayalan atau rekaan (spekulasi)."
+            },
+            {
+                type: "PG",
+                indicator: "8: Ciri Sosiologi - Sifat Nonetis",
+                question: "Saat meneliti fenomena balap liar di kalangan remaja, sosiolog tidak menceramahi atau mengecap pelaku sebagai 'anak nakal', melainkan fokus mencari penyebab kenapa mereka melakukan hal tersebut. Sikap sosiolog ini mencerminkan sifat...",
+                options: [
+                    "Nonetis",
+                    "Kumulatif",
+                    "Empiris",
+                    "Teoritis",
+                    "Subjektif"
+                ],
+                answer: 0,
+                explanation: "Nonetis artinya sosiologi tidak bertugas menilai baik atau buruk moral suatu tindakan sosial, melainkan menjelaskan fakta di baliknya secara objektif."
+            },
+            {
+                type: "PG",
+                indicator: "9: Ciri Sosiologi - Sifat Kumulatif",
+                question: "Teori sosiologi yang sudah ada diperbaiki, diperluas, dan diperhalus oleh sosiolog generasi berikutnya sesuai dengan kondisi zaman yang baru. Hal ini menunjukkan bahwa sosiologi bersifat...",
+                options: [
+                    "Kumulatif",
+                    "Nonetis",
+                    "Empiris",
+                    "Dogmatis",
+                    "Statis"
+                ],
+                answer: 0,
+                explanation: "Kumulatif artinya teori sosiologi dibentuk berdasarkan teori-teori yang sudah ada sebelumnya, lalu diperbaiki dan dikembangkan agar relevan dengan perkembangan zaman."
+            },
+            {
+                type: "PG",
+                indicator: "10: Ciri-ciri Ilmu Sosiologi",
+                question: "Manakah di bawah ini yang MERUPAKAN empat ciri utama ilmu Sosiologi?",
+                options: [
+                    "Empiris, Teoritis, Kumulatif, dan Nonetis",
+                    "Subjektif, Spekulatif, Normatif, dan Doktriner",
+                    "Empiris, Absolut, Statis, dan Mistik",
+                    "Teoritis, Teologis, Normatif, dan Intuitif",
+                    "Kumulatif, Nonetis, Spekulatif, dan Dogmatis"
+                ],
+                answer: 0,
+                explanation: "Ciri utama ilmu sosiologi ada 4: Empiris (fakta nyata), Teoritis (abstraksi data), Kumulatif (pengembangan teori), dan Nonetis (tidak menilai baik/buruk moral)."
+            },
+            {
+                type: "PG",
+                indicator: "11: Kasus Ciri Sosiologi (Anak Putus Sekolah)",
+                question: "Pak Budi meneliti masalah anak putus sekolah di suatu desa. Ia mengumpulkan data lewat wawancara, menyusun teorinya, dan tidak menyalahkan pihak manapun (baik orang tua maupun anak). Berdasarkan kasus ini, Pak Budi menerapkan sifat sosiologi yaitu...",
+                options: [
+                    "Empiris, Teoritis, dan Nonetis",
+                    "Spekulatif, Subjektif, dan Normatif",
+                    "Kumulatif, Doktriner, dan Absolut",
+                    "Teologis, Metafisik, dan Positif",
+                    "Empiris, Subjektif, dan Normatif"
+                ],
+                answer: 0,
+                explanation: "Pak Budi mengumpulkan data nyata (Empiris), menyusun penjelasan (Teoritis), dan tidak menghakimi siapa yang salah/benar (Nonetis)."
+            },
+            {
+                type: "PG",
+                indicator: "12: Ciri Sosiologi (Penelitian Kenakalan Remaja)",
+                question: "Penelitian kenakalan remaja dilakukan dengan mengamati aktivitas mereka sehari-hari tanpa menghakimi moral mereka dan tidak mengada-ada data. Ciri ilmu sosiologi yang nampak adalah...",
+                options: [
+                    "Berdasarkan pengamatan nyata (Empiris) dan tidak menilai baik-buruk (Nonetis)",
+                    "Menilai dosa dan kesalahan remaja secara moral dan agama",
+                    "Menggunakan tebakan perasaan peneliti tanpa perlu ke lapangan",
+                    "Hanya mengutip cerita mitos yang beredar di masyarakat setempat",
+                    "Memaksa remaja untuk mengakui kesalahan mereka secara hukum"
+                ],
+                answer: 0,
+                explanation: "Sosiologi mengandalkan pengamatan nyata (Empiris) dan tidak menghakimi perilaku secara moral (Nonetis)."
+            },
+            {
+                type: "PG",
+                indicator: "13: Objek Material Sosiologi",
+                question: "Sosiologi mengkaji pedagang pasar, Karang Taruna, lembaga keluarga, dan kehidupan warga kota. Kesamaan dari keempat hal tersebut sebagai objek material sosiologi adalah...",
+                options: [
+                    "Semuanya berkaitan dengan manusia dan kehidupannya sebagai makhluk sosial",
+                    "Semuanya merupakan organisasi bisnis yang berfokus mencari keuntungan",
+                    "Semuanya adalah kelompok hukum resmi yang dibentuk oleh pemerintah pusat",
+                    "Semuanya dikaji khusus untuk menghitung tingkat pendapatan uang bulanan",
+                    "Semuanya merupakan lembaga politik yang ikut serta dalam pemilu"
+                ],
+                answer: 0,
+                explanation: "Objek material sosiologi adalah manusia beserta gejala dan kehidupan sosialnya di masyarakat."
+            },
+            {
+                type: "PG",
+                indicator: "14: Objek Formal Sosiologi (Pindahnya Penduduk)",
+                question: "Fenomena warga desa pindah ke kota (urbanisasi) dikaji oleh banyak ilmu. Perbedaan sudut pandang (objek formal) sosiologi dibanding ilmu geografi atau ekonomi adalah sosiologi fokus pada...",
+                options: [
+                    "Pola interaksi dan perubahan hubungan sosial warga pendatang di lingkungan baru",
+                    "Jarak kilometer wilayah desa ke kota dan kontur jalan yang dilalui",
+                    "Jumlah UMR dan perputaran uang di pasar kota penerima warga",
+                    "Kandungan nutrisi makanan yang dikonsumsi oleh warga desa di kota",
+                    "Suhu udara rata-rata dan kelembapan wilayah perkotaan"
+                ],
+                answer: 0,
+                explanation: "Objek formal sosiologi adalah penekanan pada hubungan antarmanusia, proses interaksi, dan dampak struktur sosial terhadap masyarakat."
+            },
+            {
+                type: "PG",
+                indicator: "15: Objek Kajian Sosiologi di Pasar",
+                question: "Di pasar tradisional Banjarbaru, terlihat pembeli dan pedagang saling sapa dan tawar-menawar harga. Fenomena ini menjadi objek kajian sosiologi karena memperlihatkan...",
+                options: [
+                    "Proses interaksi sosial antarindividu di kehidupan sehari-hari",
+                    "Cara pembuatan barang-barang elektronik di pabrik besar",
+                    "Hitungan pasti keuntungan bersih pemilik modal pasar",
+                    "Aturan tata cara perizinan mendirikan bangunan pasar",
+                    "Perbedaan jenis tanah tempat pasar tradisional didirikan"
+                ],
+                answer: 0,
+                explanation: "Interaksi sosial seperti tawar-menawar dan tegur sapa di masyarakat merupakan objek kajian utama sosiologi."
+            },
+            {
+                type: "PG",
+                indicator: "16: Subjek Kajian Sosiologi dalam Diskusi Kelas",
+                question: "Saat diskusi kelas Sosiologi, murid-murid mengamati bagaimana teman-teman sekelas saling bertukar pendapat dan bekerja sama. Dalam kegiatan ini, manusia berkedudukan sebagai...",
+                options: [
+                    "Subjek sekaligus objek kajian dalam sosiologi",
+                    "Hanya objek pasif yang tidak bisa berpikir",
+                    "Penonton asing yang tidak ikut dalam interaksi",
+                    "Alat eksperimen seperti benda di laboratorium",
+                    "Pihak luar yang tidak berhubungan dengan sosiologi"
+                ],
+                answer: 0,
+                explanation: "Manusia adalah unik karena bisa menjadi pihak yang meneliti (subjek) sekaligus pihak yang diteliti (objek) dalam sosiologi."
+            },
+            {
+                type: "PG",
+                indicator: "17: Tawar-menawar di Pasar (Subjek & Objek)",
+                question: "Tawar-menawar dan pembagian peran pedagang-pembeli di pasar menunjukkan bahwa masyarakat adalah subjek yang aktif karena...",
+                options: [
+                    "Manusia secara sadar melakukan tindakan dan memberikan makna pada interaksinya",
+                    "Manusia di pasar bergerak otomatis seperti mesin tanpa memikirkan lawan bicaranya",
+                    "Semua harga barang di pasar sudah diatur komputer tanpa perlu komunikasi",
+                    "Pedagang dan pembeli tidak perlu saling bicarakan barang yang dijual",
+                    "Aktivitas pasar terjadi secara kebetulan tanpa ada maksud atau tujuan"
+                ],
+                answer: 0,
+                explanation: "Manusia bertindak sebagai subjek aktif karena mereka secara sadar melakukan interaksi dan memberi arti pada tindakannya."
+            },
+            {
+                type: "PG",
+                indicator: "18: Hukum 3 Tahap Comte (Gagal Panen)",
+                question: "Dulu, warga desa menganggap gagal panen terjadi karena dewa ladang sedang marah (Tahap Teologis). Sekarang, warga menjelaskan gagal panen karena serangan hama serangga dan cuaca buruk berdasarkan data ilmiah. Menurut Auguste Comte, warga desa kini berada pada tahap...",
+                options: [
+                    "Positif",
+                    "Metafisik",
+                    "Teologis",
+                    "Mistik",
+                    "Primitif"
+                ],
+                answer: 0,
+                explanation: "Tahap Positif ditandai dengan cara berpikir ilmiah yang menjelaskan fenomena berdasarkan data nyata, fakta empiris, dan hukum sebab-akibat."
+            },
+            {
+                type: "PG",
+                indicator: "19: Hukum 3 Tahap Comte (Penyakit)",
+                question: "Dahulu orang percaya penyakit timbul karena guna-guna roh jahat (Teologis), lalu berkembang dianggap karena ketidakseimbangan energi alam (Metafisik), dan kini dijelaskan lewat penelitian bakteri dan virus oleh dokter. Tahap akhir cara berpikir manusia ini disebut tahap...",
+                options: [
+                    "Positif",
+                    "Abstrak",
+                    "Teologis Akhir",
+                    "Spiritual",
+                    "Tradisional"
+                ],
+                answer: 0,
+                explanation: "Tahap Positif adalah tahap tertinggi dalam Hukum Tiga Tahap Auguste Comte, di mana fenomena dijelaskan secara sains ilmiah."
+            },
+            {
+                type: "PG",
+                indicator: "20: Positivisme Auguste Comte (Jam Belajar vs Prestasi)",
+                question: "Seorang peneliti ingin mengetahui pengaruh jam belajar terhadap nilai ujian siswa. Ia mengumpulkan data angka jam belajar dan mengolahnya secara objektif tanpa memasukkan perasaan pribadinya. Prinsip positivisme yang ditunjukkan peneliti adalah...",
+                options: [
+                    "Mencari kebenaran berdasarkan data nyata yang objektif dan bisa diukur",
+                    "Menggunakan prasangka pribadi untuk menentukan hasil penelitian",
+                    "Meminta nasihat ramalan untuk menebak prestasi siswa",
+                    "Menilai siswa yang nilai jelek sebagai anak yang malas dan jahat",
+                    "Mengabaikan data lapangan dan langsung membuat kesimpulan sendiri"
+                ],
+                answer: 0,
+                explanation: "Positivisme menuntut kebenaran ilmiah berdasarkan fakta nyata, data objektif yang terukur, serta terbebas dari prasangka pribadi."
+            },
+            {
+                type: "PG",
+                indicator: "21: Metode Positivisme Comte (Kriminalitas 2 Kota)",
+                question: "Peneliti sosiologi membandingkan angka kriminalitas di Kota Banjarbaru dengan Kota Banjarmasin untuk melihat perbedaan faktor penyebabnya. Metode positivisme Comte yang dipakai adalah...",
+                options: [
+                    "Metode Komparatif (Perbandingan)",
+                    "Metode Eksperimen Laboratorium",
+                    "Metode Observasi Tanpa Bicara",
+                    "Metode Historiografi Kuno",
+                    "Metode Introspeksi Diri"
+                ],
+                answer: 0,
+                explanation: "Metode Komparatif adalah metode membandingkan dua atau lebih masyarakat/fenomena untuk menemukan persamaan dan perbedaannya."
+            },
+            {
+                type: "PG",
+                indicator: "22: Positivisme Comte (Statika & Dinamika)",
+                question: "Dalam positivisme Auguste Comte, bagian sosiologi yang mempelajari aturan dan struktur yang menjaga masyarakat tetap stabil disebut **Statika Sosial**, sedangkan bagian yang mempelajari perubahan dan perkembangan masyarakat disebut...",
+                options: [
+                    "Dinamika Sosial",
+                    "Fisika Murni",
+                    "Fakta Sosial",
+                    "Interaksi Simbolik",
+                    "Mekanika Sosial"
+                ],
+                answer: 0,
+                explanation: "Comte membagi sosiologi jadi 2: Statika Sosial (struktur/keselarasan) dan Dinamika Sosial (perubahan/perkembangan masyarakat)."
+            },
+            {
+                type: "PG",
+                indicator: "23: Teori Kelas Karl Marx (Borjuis vs Proletar)",
+                question: "Menurut Karl Marx, penyebab utama terjadinya pertentangan antara kelas Borjuis (pemilik pabrik) dan kelas Proletar (buruh) di masyarakat industri adalah...",
+                options: [
+                    "Ketidakadilan dalam kepemilikan alat-alat produksi dan pembagian hasil kerja",
+                    "Perbedaan tingkat suku bangsa dan daerah asal antara buruh dan bos",
+                    "Perbedaan selera gaya busana dan hobi di waktu luang",
+                    "Perebutan posisi ketua organisasi serikat pekerja di dalam pabrik",
+                    "Adanya perbedaan agama yang dianut oleh pemilik modal dan pekerja"
+                ],
+                answer: 0,
+                explanation: "Karl Marx menyatakan konflik terjadi karena kelas Borjuis menguasai alat produksi (pabrik/modal), sementara buruh Proletar hanya menjual tenaganya dengan upah minim."
+            },
+            {
+                type: "PG",
+                indicator: "24: Kesadaran Kelas Karl Marx",
+                question: "Para buruh pabrik yang tadinya pasrah mulai rutin berdiskusi di serikat pekerja. Mereka akhirnya sadar bahwa mereka sama-sama dieksploitasi dan memilih bersatu menuntut hak. Perubahan sikap buruh ini menunjukkan timbulnya...",
+                options: [
+                    "Kesadaran Kelas",
+                    "Kesadaran Palsu",
+                    "Alienasi Diri",
+                    "Disfungsi Sosial",
+                    "Solidaritas Mekanik"
+                ],
+                answer: 0,
+                explanation: "Kesadaran Kelas (*Class Consciousness*) terjadi ketika kelompok yang tertindas sadar akan posisi kelasnya dan bersatu untuk memperjuangkan hak bersama."
+            },
+            {
+                type: "PG",
+                indicator: "25: Teori Kelas Karl Marx (Eksploitasi)",
+                question: "Dalam pandangan Karl Marx, kondisi di mana buruh bekerja keras menghasilkan barang mahal namun hanya mendapat upah sangat kecil sementara pemilik modal bertambah kaya dinamakan...",
+                options: [
+                    "Eksploitasi kelas",
+                    "Kesadaran sosial",
+                    "Fungsi manifes",
+                    "Interaksi positif",
+                    "Persaingan sehat"
+                ],
+                answer: 0,
+                explanation: "Eksploitasi terjadi saat pemilik modal mengambil keuntungan besar (nilai lebih) dari hasil kerja buruh tanpa memberikan imbalan yang adil."
+            },
+
+            // --- PGK 26-40 ---
+            {
+                type: "PGK",
+                indicator: "26: Proletar & Alienasi (Karl Marx)",
+                question: "Perusahaan melakukan PHK massal dan memperlakukan buruh seperti mesin. Akibatnya buruh merasa terasing dari pekerjaannya. Manakah pernyataan yang BENAR mengenai konsep Karl Marx ini? (Jawaban lebih dari satu)",
+                options: [
+                    "Buruh yang tidak memiliki alat produksi disebut kaum Proletar",
+                    "Alienasi membuat buruh merasa terpisah dan tidak menikmati barang yang mereka buat sendiri",
+                    "Kepemilikan modal menentukan kedudukan seseorang dalam kelas sosial",
+                    "Karl Marx sangat mendukung pemilik pabrik untuk terus menekan gaji buruh"
+                ],
+                answer: [0, 1, 2],
+                explanation: "Pernyataan 1, 2, dan 3 benar sesuai teori Karl Marx. Pernyataan 4 salah karena Marx justru mengkritik penindasan terhadap buruh."
+            },
+            {
+                type: "PGK",
+                indicator: "27: Paradigma Fakta Sosial (Aturan Sekolah)",
+                question: "Siswa memakai seragam lengkap dan hadir tepat waktu karena ada aturan sekolah yang mengikat. Pernyataan yang SESUAI dengan Paradigma Fakta Sosial adalah... (Jawaban lebih dari satu)",
+                options: [
+                    "Aturan sekolah berada di luar diri siswa dan bersifat memaksa (coercive)",
+                    "Jika siswa melanggar aturan, ada sanksi tegas yang akan diterima",
+                    "Tindakan siswa murni hanya keinginan pribadi tanpa dipengaruhi aturan luar",
+                    "Paradigma Fakta Sosial dipelopori oleh sosiolog Emile Durkheim"
+                ],
+                answer: [0, 1, 3],
+                explanation: "Fakta Sosial (Durkheim) menekankan norma/aturan di luar individu yang bersifat memaksa. Opsi 3 salah karena mengabaikan pengaruh aturan luar."
+            },
+            {
+                type: "PGK",
+                indicator: "28: Teori Struktural Fungsional (Keseimbangan Desa)",
+                question: "Di suatu desa, lembaga keluarga, sekolah, puskesmas, dan pasar saling bekerja sama. Manakah pernyataan yang BENAR menurut Teori Struktural Fungsional? (Jawaban lebih dari satu)",
+                options: [
+                    "Masyarakat dianggap seperti organ tubuh yang saling melengkapi",
+                    "Jika satu lembaga rusak/mogok, keseimbangan seluruh desa akan terganggu",
+                    "Setiap bagian di masyarakat memiliki fungsi masing-masing untuk menjaga stabilitas",
+                    "Teori ini menganggap konflik berdarah sebagai satu-satunya cara menyatukan warga"
+                ],
+                answer: [0, 1, 2],
+                explanation: "Struktural Fungsional memandang masyarakat seperti bagian organ tubuh yang saling tergantung demi keseimbangan. Opsi 4 salah."
+            },
+            {
+                type: "PGK",
+                indicator: "29: Fungsi Manifes, Laten, & Disfungsi (Arisan Desa)",
+                question: "Warga desa mengadakan arisan ternak untuk menambah tabungan (fungsi nyata). Ternyata, acara ini juga jadi ajang silaturahmi dan mempererat keakraban (fungsi tersembunyi). Manakah pernyataan yang BENAR? (Jawaban lebih dari satu)",
+                options: [
+                    "Menambah tabungan merupakan contoh Fungsi Manifes (disadari dan diharapkan)",
+                    "Ajang silaturahmi dan makin akrab merupakan contoh Fungsi Laten (dampak tidak disadari)",
+                    "Jika arisan bikin warga saling pamer dan bertengkar, hal itu disebut Disfungsi",
+                    "Fungsi Laten adalah tujuan utama yang ditulis dalam surat undangan arisan"
+                ],
+                answer: [0, 1, 2],
+                explanation: "Fungsi Manifes = disadari/diharapkan. Fungsi Laten = dampak tersembunyi/tidak disadari. Disfungsi = gangguan/dampak buruk. Opsi 4 salah."
+            },
+            {
+                type: "PGK",
+                indicator: "30: Paradigma Definisi Sosial (Simbol Pakaian)",
+                question: "Ketika melihat teman memakai kerudung atau kalung salib, kita langsung menyimpulkan identitas agamanya. Manakah hal yang SESUAI dengan Paradigma Definisi Sosial? (Jawaban lebih dari satu)",
+                options: [
+                    "Fokus mengkaji bagaimana individu memberi arti/makna pada suatu simbol",
+                    "Tokoh utama paradigma ini adalah Max Weber",
+                    "Tindakan manusia ditentukan oleh makna subjektif yang ada dalam pikirannya",
+                    "Menyatakan bahwa manusia tidak punya akal untuk mengartikan pakaian orang lain"
+                ],
+                answer: [0, 1, 2],
+                explanation: "Paradigma Definisi Sosial (Weber) menekankan makna subjektif individu terhadap tindakan dan simbol sosial. Opsi 4 salah."
+            },
+            {
+                type: "PGK",
+                indicator: "31: Paradigma Definisi Sosial (Makna Anggukan)",
+                question: "Budi mengartikan anggukan kepala sebagai tanda 'Setuju', tapi kawan dari daerah lain mengartikannya sebagai teguran sapaan. Hal ini menunjukkan bahwa... (Jawaban lebih dari satu)",
+                options: [
+                    "Makna suatu tindakan dapat berbeda-beda tergantung penafsiran tiap individu",
+                    "Interaksi sosial berjalan lancar jika kedua pihak sepakat atas makna simbol tersebut",
+                    "Isyarat tubuh memiliki arti tunggal dan pasti sama di seluruh dunia",
+                    "Pemaknaan subjektif sangat dipengaruhi oleh latar belakang kebiasaan/budaya"
+                ],
+                answer: [0, 1, 3],
+                explanation: "Makna simbol bersifat dinamis dan tergantung penafsiran subjek (Definisi Sosial). Opsi 3 salah."
+            },
+            {
+                type: "PGK",
+                indicator: "32: Interaksi Simbolik (Isyarat Jempol - Mead/Blumer)",
+                question: "Acungan jempol di Indonesia berarti 'Hebat', tapi di sebagian negara lain bisa berarti hinaan. Teori Interaksionisme Simbolik menjelaskan bahwa... (Jawaban lebih dari satu)",
+                options: [
+                    "Manusia bertindak terhadap sesuatu berdasarkan makna yang dimiliki sesuatu itu baginya",
+                    "Makna timbul dari hasil interaksi sosial dengan orang lain",
+                    "Tokoh utama teori ini antara lain George Herbert Mead dan Herbert Blumer",
+                    "Simbol jempol diciptakan oleh hukum pemerintah yang wajib dipatuhi"
+                ],
+                answer: [0, 1, 2],
+                explanation: "Interaksionisme Simbolik (Mead/Blumer) menyatakan makna lahir dari interaksi dan menjadi dasar tindakan individu. Opsi 4 salah."
+            },
+            {
+                type: "PGK",
+                indicator: "33: Interaksionisme Simbolik (Makna Tatapan Mata)",
+                question: "Siti menganggap tatapan mata temannya sebagai tanda ramah, sedangkan Rina menganggapnya sebagai tanda menantang. Manakah pernyataan yang BENAR? (Jawaban lebih dari satu)",
+                options: [
+                    "Tatapan mata merupakan simbol nonverbal dalam komunikasi",
+                    "Perbedaan respon terjadi karena Siti dan Rina memberi makna yang berbeda",
+                    "Respon seseorang bergantung pada bagaimana ia menafsirkan tatapan tersebut",
+                    "Tatapan mata selalu diatur secara tertulis dalam undang-undang negara"
+                ],
+                answer: [0, 1, 2],
+                explanation: "Tatapan mata adalah simbol nonverbal yang diartikan secara beda oleh Siti dan Rina, sehingga memicu respon beda."
+            },
+            {
+                type: "PGK",
+                indicator: "34: Paradigma Perilaku Sosial (Skinner - Reward & Punishment)",
+                question: "Dono selalu rajin piket kelas karena takut dihukum guru dan ingin dapat pujian (hadiah). Pernyataan yang SESUAI dengan Paradigma Perilaku Sosial adalah... (Jawaban lebih dari satu)",
+                options: [
+                    "Tindakan Dono dipicu oleh adanya balasan (hadiah) dan ancaman (hukuman)",
+                    "Paradigma ini dipelopori oleh tokoh behavioristik seperti B.F. Skinner",
+                    "Perilaku yang mendapat hadiah (*reward*) cenderung akan diulangi lagi",
+                    "Dono piket murni karena bisikan gaib tanpa memikirkan akibat tindakannya"
+                ],
+                answer: [0, 1, 2],
+                explanation: "Paradigma Perilaku Sosial (Skinner) berfokus pada hubungan aksi-reaksi, stimulus-respon, serta reward & punishment."
+            },
+            {
+                type: "PGK",
+                indicator: "35: Perilaku Sosial (Kerudung & Belajar demi Hadiah)",
+                question: "Ani memakai kerudung agar mendapat pahala, sementara Budi rajin belajar karena dijanjikan hadiah sepeda oleh ayahnya. Konsep yang TEPAT adalah... (Jawaban lebih dari satu)",
+                options: [
+                    "Keduanya bertindak karena membayangkan hasil/balasan positif yang akan diterima",
+                    "Pahala dan sepeda berfungsi sebagai penguat (*reinforcement*) perilaku mereka",
+                    "Tindakan tersebut merupakan contoh nyata kajian Paradigma Perilaku Sosial",
+                    "Ani dan Budi dipaksa oleh polisi secara fisik untuk melakukan hal tersebut"
+                ],
+                answer: [0, 1, 2],
+                explanation: "Sesuai paradigma Perilaku Sosial, individu terdorong bertindak karena menginginkan *reward* / *reinforcement*."
+            },
+            {
+                type: "PGK",
+                indicator: "36: Analisis Kasus Egy Berangkat Pagi (3 Paradigma)",
+                question: "Egy selalu berangkat sekolah sebelum pukul 07.15. Manakah analisis 3 Paradigma Sosiologi yang BENAR? (Jawaban lebih dari satu)",
+                options: [
+                    "Fakta Sosial: Egy patuh karena ada aturan jam masuk sekolah dan gerbang akan dikunci",
+                    "Definisi Sosial: Egy berangkat awal karena mengartikan siswa disiplin itu keren",
+                    "Perilaku Sosial: Egy berangkat awal karena ingin dapat poin kebaikan dari guru piket",
+                    "Fakta Sosial: Egy berangkat awal murni karena tidak punya kegiatan lain di rumah"
+                ],
+                answer: [0, 1, 2],
+                explanation: "Tiga paradigma menjelaskan kasus Egy dari sudut beda: Fakta Sosial (aturan/sanksi), Definisi Sosial (pemaknaan pribadi), Perilaku Sosial (reward pujian/poin)."
+            },
+            {
+                type: "PGK",
+                indicator: "37: Kasus Siswi Berkerudung (3 Paradigma)",
+                question: "Seorang siswi mengenakan jilbab saat sekolah. Pernyataan mana yang SESUAI dengan sudut pandang paradigma sosiologi? (Jawaban lebih dari satu)",
+                options: [
+                    "Fakta Sosial: Memakai jilbab karena ada kewajiban aturan seragam sekolah",
+                    "Definisi Sosial: Memakai jilbab karena memaknainya sebagai bentuk identitas keagamaan",
+                    "Perilaku Sosial: Memakai jilbab karena sering dipuji rapi oleh orang tuanya",
+                    "Definisi Sosial: Memakai jilbab karena paksaan fisik tanpa proses berpikir di otak"
+                ],
+                answer: [0, 1, 2],
+                explanation: "Opsi 1, 2, dan 3 dengan tepat membedakan sudut pandang Fakta Sosial, Definisi Sosial, dan Perilaku Sosial."
+            },
+            {
+                type: "PGK",
+                indicator: "38: Langkah Awal Penelitian Sosial",
+                question: "Siswa SMA ingin meneliti fenomena menurunnya minat warga dalam kerja bakti. Langkah-langkah awal yang BENAR dalam penelitian sosial adalah... (Jawaban lebih dari satu)",
+                options: [
+                    "Menentukan topik dan merumuskan masalah penelitian yang jelas",
+                    "Studi pendahuluan atau membaca literatur yang relevan",
+                    "Langsung membuat laporan hasil akhir tanpa mengambil data lapangan",
+                    "Menyusun hipotesis atau dugaan sementara jika diperlukan"
+                ],
+                answer: [0, 1, 3],
+                explanation: "Langkah awal penelitian menyakup penentuan masalah, studi pustaka, dan hipotesis. Opsi 3 salah."
+            },
+            {
+                type: "PGK",
+                indicator: "39: Hipotesis Penelitian Sosial",
+                question: "Pernyataan: 'Semakin tinggi waktu bermain game online, maka semakin rendah waktu belajar siswa'. Manakah hal yang BENAR tentang pernyataan tersebut? (Jawaban lebih dari satu)",
+                options: [
+                    "Pernyataan tersebut merupakan contoh Hipotesis (dugaan sementara)",
+                    "Kebenaran pernyataan tersebut masih harus diuji melalui pengumpulan data di lapangan",
+                    "Waktu bermain game dan waktu belajar merupakan dua variabel yang diteliti",
+                    "Pernyataan tersebut adalah hukum mutlak yang tidak perlu dibuktikan lagi"
+                ],
+                answer: [0, 1, 2],
+                explanation: "Hipotesis adalah jawaban sementara yang menghubungkan variabel dan wajib diuji lewat data. Opsi 4 salah."
+            },
+            {
+                type: "PGK",
+                indicator: "40: Etika Penelitian Sosial",
+                question: "Seorang siswa meneliti kebiasaan merokok remaja. Sebelum mewawancarai, ia menjelaskan tujuan penelitian, meminta izin persetujuan, dan merahasiakan nama asli narasumber. Prinsip etika yang diterapkan adalah... (Jawaban lebih dari satu)",
+                options: [
+                    "Informed consent (persetujuan dari narasumber)",
+                    "Anonimitas (merahasiakan nama asli responden)",
+                    "Menjaga privasi dan kenyamanan narasumber",
+                    "Memaksa narasumber menjawab dengan mengancam akan melapor ke guru"
+                ],
+                answer: [0, 1, 2],
+                explanation: "Etika penelitian mewajibkan *informed consent*, menjaga privasi, dan anonimitas. Opsi 4 melanggar etika."
+            },
+
+            // --- MATRIX 41-50 ---
+            {
+                type: "MATRIX",
+                indicator: "41: Triangulasi Data Penelitian",
+                question: "Tentukan BENAR atau SALAH pada pernyataan mengenai teknik Triangulasi dalam mengecek keabsahan data penelitian sosial!",
+                statements: [
+                    { text: "Membandingkan hasil wawancara warga dengan dokumen resmi desa disebut Triangulasi Sumber.", correct: true },
+                    { text: "Triangulasi dilakukan agar data yang diperoleh peneliti lebih valid dan tidak sepihak.", correct: true },
+                    { text: "Triangulasi adalah metode memalsukan data agar sesuai dengan keinginan peneliti.", correct: false }
+                ],
+                explanation: "Triangulasi adalah teknik mengecek kebenaran data dengan membandingkan berbagai sumber/metode agar hasilnya akurat."
+            },
+            {
+                type: "MATRIX",
+                indicator: "42: Data, Hipotesis, & Langkah Penelitian",
+                question: "Tentukan BENAR atau SALAH untuk istilah-istilah penelitian sosial berikut!",
+                statements: [
+                    { text: "Data yang diperoleh langsung dari wawancara narasumber disebut Data Primer.", correct: true },
+                    { text: "Data dari buku koran atau grafik BPS disebut Data Sekunder.", correct: true },
+                    { text: "Hipotesis adalah kesimpulan akhir yang tidak bisa diganggu gugat.", correct: false }
+                ],
+                explanation: "Data primer = data langsung dari lapangan. Data sekunder = data dari dokumen/pihak lain. Hipotesis = dugaan sementara, bukan kesimpulan akhir."
+            },
+            {
+                type: "MATRIX",
+                indicator: "43: Populasi, Sampel, & Etika Penelitian",
+                question: "Peneliti meneliti kebiasaan membaca 900 siswa SMAN 1 Banjarbaru dengan mengambil 100 siswa sebagai responden dan merahasiakan identitas mereka. Evaluasi pernyataan berikut (BENAR / SALAH):",
+                statements: [
+                    { text: "Keseluruhan 900 siswa tersebut berkedudukan sebagai Populasi penelitian.", correct: true },
+                    { text: "100 siswa yang dipilih untuk diwawancarai/diangket disebut Sampel.", correct: true },
+                    { text: "Merahasiakan identitas 100 siswa tersebut merupakan bentuk pelanggaran etika.", correct: false }
+                ],
+                explanation: "900 siswa = Populasi. 100 siswa = Sampel. Merahasiakan identitas = Etika yang BAIK (bukan pelanggaran)."
+            },
+            {
+                type: "MATRIX",
+                indicator: "44: Metode Penelitian Kualitatif (Etnografi)",
+                question: "Peneliti ikut tinggal bersama komunitas pemulung selama sebulan, mewawancarai secara mendalam, dan menyusun hasilnya dalam bentuk cerita narasi. Tentukan BENAR atau SALAH!",
+                statements: [
+                    { text: "Penelitian tersebut menggunakan pendekatan Kualitatif.", correct: true },
+                    { text: "Metode mengamati dan ikut tinggal bersama subjek dinamakan Observasi Partisipatif.", correct: true },
+                    { text: "Penelitian ini mengutamakan pengujian angka menggunakan rumus statistik rumit.", correct: false }
+                ],
+                explanation: "Pendekatan kualitatif dengan observasi partisipatif berfokus pada narasi cerita mendalam, bukan rumus angka statistik."
+            },
+            {
+                type: "MATRIX",
+                indicator: "45: Metode Kualitatif (Pengalaman Perantau)",
+                question: "Peneliti ingin memahami curhatan dan perasaan suka-duka anak rantau di Banjarbaru melalui wawancara santai. Tentukan BENAR / SALAH!",
+                statements: [
+                    { text: "Pendekatan kualitatif cocok digunakan untuk menggali makna dan perasaan subjektif.", correct: true },
+                    { text: "Wawancara mendalam memungkinkan peneliti bertanya secara terbuka dan fleksibel.", correct: true },
+                    { text: "Peneliti wajib menggunakan angket tertutup ber opsi A, B, C agar data sah.", correct: false }
+                ],
+                explanation: "Kualitatif memakai wawancara mendalam dan pertanyaan terbuka. Angket tertutup adalah ciri kuantitatif."
+            },
+            {
+                type: "MATRIX",
+                indicator: "46: Metode Penelitian Kuantitatif",
+                question: "Sebanyak 200 angket tertutup dibagikan acak kepada siswa lalu hasilnya dihitung persentasenya pakai grafik. Tentukan BENAR / SALAH!",
+                statements: [
+                    { text: "Ciri utama penelitian Kuantitatif adalah menggunakan data berupa angka dan statistik.", correct: true },
+                    { text: "Angket tertutup memudahkan peneliti mengolah data dari banyak responden sekaligus.", correct: true },
+                    { text: "Penelitian kuantitatif bertujuan untuk mendengarkan cerita curhat panjang tanpa angka.", correct: false }
+                ],
+                explanation: "Kuantitatif mengolah data angka dan angket tertutup. Mendengarkan curhat panjang tanpa angka adalah kualitatif."
+            },
+            {
+                type: "MATRIX",
+                indicator: "47: Kuantitatif (Survei Kepuasan Warga)",
+                question: "Survei kepuasan layanan publik dilakukan terhadap 1.000 warga kota Banjarbaru yang dipilih acak. Tentukan BENAR / SALAH!",
+                statements: [
+                    { text: "Memilih 1.000 warga secara acak bertujuan agar sampel mewakili seluruh warga.", correct: true },
+                    { text: "Penelitian jenis survei skala besar ini tergolong metode Kuantitatif.", correct: true },
+                    { text: "Hasil survei kuantitatif biasanya disajikan dalam bentuk narasi novel sastra.", correct: false }
+                ],
+                explanation: "Sampel acak survei 1.000 warga = Kuantitatif. Hasil disajikan dalam tabel/grafik angka, bukan novel."
+            },
+            {
+                type: "MATRIX",
+                indicator: "48: Perbedaan Kualitatif vs Kuantitatif",
+                question: "Tentukan BENAR atau SALAH perbedaan antara metode Kualitatif dan Kuantitatif berikut!",
+                statements: [
+                    { text: "Kualitatif mengutamakan kedalaman makna, sedangkan Kuantitatif mengutamakan jumlah data angka.", correct: true },
+                    { text: "Kuantitatif biasanya menguji hipotesis, sedangkan Kualitatif lebih mengeksplorasi fenomena.", correct: true },
+                    { text: "Metode Kualitatif dan Kuantitatif tidak boleh digunakan dalam ilmu sosiologi.", correct: false }
+                ],
+                explanation: "Kedua metode (kualitatif dan kuantitatif) adalah metode utama yang sah dan penting dalam sosiologi."
+            },
+            {
+                type: "MATRIX",
+                indicator: "49: Teknik Wawancara Mendalam (Sasirangan)",
+                question: "Peneliti ingin tahu alasan mendalam mengapa seorang pengrajin Sasirangan tetap bertahan walau rugi. Tentukan BENAR / SALAH!",
+                statements: [
+                    { text: "Wawancara mendalam adalah teknik yang paling tepat untuk menggali alasan tersebut.", correct: true },
+                    { text: "Peneliti dapat menanyakan perasaan dan nilai sejarah keluarga sang pengrajin.", correct: true },
+                    { text: "Peneliti cukup memberikan tes pilihan ganda 5 nomor tanpa perlu mengobrol.", correct: false }
+                ],
+                explanation: "Wawancara mendalam (mengobrol langsung secara terbuka) sangat tepat untuk memahami alasan dan nilai pribadi seseorang."
+            },
+            {
+                type: "MATRIX",
+                indicator: "50: Teknik Pengumpulan Data (Studi Dokumen, FGD, Observasi)",
+                question: "Dalam meneliti pengelolaan sampah pasar, peneliti melakukan FGD dengan warga, membaca laporan dinas pasar, dan ikut membersihkan sampah. Tentukan BENAR / SALAH!",
+                statements: [
+                    { text: "Membaca arsip laporan resmi dinas pasar disebut teknik Studi Dokumen.", correct: true },
+                    { text: "Diskusi kelompok terarah bersama beberapa warga dinamakan FGD (Focus Group Discussion).", correct: true },
+                    { text: "Ikut terjun membersihkan sampah bersama warga dinamakan Observasi Partisipatif.", correct: true }
+                ],
+                explanation: "Ketiga pernyataan benar: Studi dokumen (arsip/laporan), FGD (diskusi kelompok), dan Observasi partisipatif (terjun langsung)."
+            }
+        ];
+
+        // State Aplikasi
+        let questions = [];
+        let userAnswers = {};
+        let currentQuestionIdx = 0;
+        let timerInterval = null;
+        let timeLeft = 90 * 60; // 90 Menit
+        let examSubmitted = false;
+
+        // Fisher-Yates Shuffle
+        function shuffleArray(array) {
+            let arr = [...array];
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+            return arr;
+        }
+
+        // Inisialisasi & Pengacakan Soal + Opsi
+        function prepareQuestions() {
+            let shuffledRaw = shuffleArray(rawQuestions);
+
+            questions = shuffledRaw.map((q, idx) => {
+                let processedQ = { ...q, originalIndex: idx };
+
+                if (q.type === "PG") {
+                    let optionObjects = q.options.map((opt, i) => ({
+                        text: opt,
+                        isCorrect: i === q.answer
+                    }));
+                    let shuffledOpts = shuffleArray(optionObjects);
+                    processedQ.options = shuffledOpts.map(o => o.text);
+                    processedQ.correctAnswer = shuffledOpts.findIndex(o => o.isCorrect);
+                } 
+                else if (q.type === "PGK") {
+                    let optionObjects = q.options.map((opt, i) => ({
+                        text: opt,
+                        isCorrect: q.answer.includes(i)
+                    }));
+                    let shuffledOpts = shuffleArray(optionObjects);
+                    processedQ.options = shuffledOpts.map(o => o.text);
+                    processedQ.correctAnswer = shuffledOpts
+                        .map((o, index) => o.isCorrect ? index : null)
+                        .filter(v => v !== null);
+                }
+                return processedQ;
+            });
+        }
+
+        // Start Quiz
+        function startQuiz() {
+            prepareQuestions();
+            document.getElementById("start-screen").classList.add("hidden");
+            document.getElementById("quiz-container").classList.remove("hidden");
+            document.getElementById("quiz-container").classList.add("flex");
+            document.getElementById("btn-submit").classList.remove("hidden");
+
+            renderNavGrid();
+            loadQuestion(0);
+            startTimer();
+        }
+
+        // Timer Function
+        function startTimer() {
+            const timerEl = document.getElementById("timer");
+            const timerBox = document.getElementById("timer-box");
+            
+            timerInterval = setInterval(() => {
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    timerEl.innerText = "00:00";
+                    alert("Waktu ujian telah habis! Jawaban Anda akan otomatis dikumpulkan.");
+                    submitExam();
+                    return;
+                }
+                timeLeft--;
+                const minutes = Math.floor(timeLeft / 60);
+                const seconds = timeLeft % 60;
+                
+                // Warning jika sisa waktu < 5 menit
+                if (timeLeft <= 300) {
+                    timerBox.classList.remove("bg-indigo-950", "border-indigo-700");
+                    timerBox.classList.add("bg-rose-900", "border-rose-600", "animate-pulse");
+                }
+
+                timerEl.innerText = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+            }, 1000);
+        }
+
+        // Render Nav Grid
+        function renderNavGrid() {
+            const gridContainer = document.getElementById("nav-grid");
+            gridContainer.innerHTML = "";
+
+            questions.forEach((q, idx) => {
+                const btn = document.createElement("button");
+                btn.id = `nav-btn-${idx}`;
+                btn.innerText = idx + 1;
+                btn.className = `w-9 h-9 text-xs font-bold rounded-lg border transition flex items-center justify-center ${getNavBtnClass(idx)}`;
+                btn.onclick = () => loadQuestion(idx);
+                gridContainer.appendChild(btn);
+            });
+        }
+
+        function getNavBtnClass(idx) {
+            if (examSubmitted) {
+                const isCorrect = checkQuestionCorrectness(idx);
+                return isCorrect 
+                    ? "bg-emerald-500 text-white border-emerald-600" 
+                    : "bg-rose-500 text-white border-rose-600";
+            }
+
+            if (idx === currentQuestionIdx) {
+                return "bg-amber-400 text-slate-900 border-amber-500 ring-2 ring-amber-300 font-extrabold";
+            }
+            
+            const ans = userAnswers[idx];
+            if (ans !== undefined && ans !== null) {
+                if (Array.isArray(ans) && ans.length > 0) return "bg-indigo-600 text-white border-indigo-700";
+                if (typeof ans === "object" && Object.keys(ans).length > 0) return "bg-indigo-600 text-white border-indigo-700";
+                if (typeof ans === "number") return "bg-indigo-600 text-white border-indigo-700";
+            }
+
+            return "bg-slate-100 text-slate-700 border-slate-200 hover:bg-slate-200";
+        }
+
+        function updateNavGrid() {
+            questions.forEach((_, idx) => {
+                const btn = document.getElementById(`nav-btn-${idx}`);
+                if (btn) btn.className = `w-9 h-9 text-xs font-bold rounded-lg border transition flex items-center justify-center ${getNavBtnClass(idx)}`;
+            });
+        }
+
+        // Load Question
+        function loadQuestion(idx) {
+            currentQuestionIdx = idx;
+            updateNavGrid();
+
+            const q = questions[idx];
+            document.getElementById("question-number").innerText = `Soal No. ${idx + 1} dari 50`;
+            
+            let typeLabel = "Pilihan Ganda (Pilih 1)";
+            if (q.type === "PGK") typeLabel = "Pilihan Ganda Kompleks (Bisa Pilih > 1)";
+            if (q.type === "MATRIX") typeLabel = "Matriks Benar / Salah";
+            document.getElementById("question-type").innerText = typeLabel;
+
+            document.getElementById("question-text").innerText = q.question;
+
+            const optionsContainer = document.getElementById("options-container");
+            optionsContainer.innerHTML = "";
+
+            if (q.type === "PG") {
+                const labels = ["A", "B", "C", "D", "E"];
+                q.options.forEach((opt, optIdx) => {
+                    const isChecked = userAnswers[idx] === optIdx;
+                    const optDiv = document.createElement("label");
+                    optDiv.className = `flex items-start gap-3 p-3.5 rounded-lg border cursor-pointer transition ${isChecked ? 'bg-indigo-50 border-indigo-500 text-indigo-950 font-medium shadow-sm' : 'bg-white border-slate-200 hover:bg-slate-50'}`;
+                    
+                    optDiv.innerHTML = `
+                        <input type="radio" name="pg_opt" class="mt-1 accent-indigo-600" ${isChecked ? 'checked' : ''} onchange="saveAnswer(${idx}, ${optIdx})">
+                        <span class="text-xs font-bold px-2 py-0.5 bg-slate-200 rounded text-slate-700">${labels[optIdx]}</span>
+                        <span class="text-xs md:text-sm leading-relaxed">${opt}</span>
+                    `;
+                    optionsContainer.appendChild(optDiv);
+                });
+            } 
+            else if (q.type === "PGK") {
+                const currentAns = userAnswers[idx] || [];
+                q.options.forEach((opt, optIdx) => {
+                    const isChecked = currentAns.includes(optIdx);
+                    const optDiv = document.createElement("label");
+                    optDiv.className = `flex items-start gap-3 p-3.5 rounded-lg border cursor-pointer transition ${isChecked ? 'bg-indigo-50 border-indigo-500 text-indigo-950 font-medium shadow-sm' : 'bg-white border-slate-200 hover:bg-slate-50'}`;
+
+                    optDiv.innerHTML = `
+                        <input type="checkbox" class="mt-1 rounded accent-indigo-600" ${isChecked ? 'checked' : ''} onchange="savePgkAnswer(${idx}, ${optIdx})">
+                        <span class="text-xs md:text-sm leading-relaxed">${opt}</span>
+                    `;
+                    optionsContainer.appendChild(optDiv);
+                });
+            }
+            else if (q.type === "MATRIX") {
+                const currentAns = userAnswers[idx] || {};
+                const table = document.createElement("div");
+                table.className = "overflow-x-auto border border-slate-200 rounded-lg shadow-sm";
+                
+                let tableHTML = `
+                    <table class="w-full text-left text-xs md:text-sm">
+                        <thead class="bg-slate-100 text-slate-700 border-b border-slate-200 font-semibold">
+                            <tr>
+                                <th class="p-3">Pernyataan</th>
+                                <th class="p-3 text-center w-24">Benar</th>
+                                <th class="p-3 text-center w-24">Salah</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-200 bg-white">
+                `;
+
+                q.statements.forEach((stmt, sIdx) => {
+                    const val = currentAns[sIdx];
+                    tableHTML += `
+                        <tr>
+                            <td class="p-3 text-slate-800 leading-relaxed">${stmt.text}</td>
+                            <td class="p-3 text-center">
+                                <input type="radio" name="stmt_${sIdx}" class="accent-indigo-600 w-4 h-4" ${val === true ? 'checked' : ''} onchange="saveMatrixAnswer(${idx}, ${sIdx}, true)">
+                            </td>
+                            <td class="p-3 text-center">
+                                <input type="radio" name="stmt_${sIdx}" class="accent-indigo-600 w-4 h-4" ${val === false ? 'checked' : ''} onchange="saveMatrixAnswer(${idx}, ${sIdx}, false)">
+                            </td>
+                        </tr>
+                    `;
+                });
+
+                tableHTML += `</tbody></table>`;
+                table.innerHTML = tableHTML;
+                optionsContainer.appendChild(table);
+            }
+
+            document.getElementById("btn-prev").disabled = (idx === 0);
+            document.getElementById("btn-next").innerText = (idx === questions.length - 1) ? "Kumpulkan & Selesai" : "Berikutnya \u2192";
+        }
+
+        function navigateQuestion(direction) {
+            const target = currentQuestionIdx + direction;
+            if (target >= 0 && target < questions.length) {
+                loadQuestion(target);
+            } else if (target === questions.length) {
+                confirmSubmit();
+            }
+        }
+
+        function saveAnswer(qIdx, optIdx) {
+            if (examSubmitted) return;
+            userAnswers[qIdx] = optIdx;
+            updateNavGrid();
+            loadQuestion(qIdx);
+        }
+
+        function savePgkAnswer(qIdx, optIdx) {
+            if (examSubmitted) return;
+            let current = userAnswers[qIdx] || [];
+            if (current.includes(optIdx)) {
+                current = current.filter(item => item !== optIdx);
+            } else {
+                current.push(optIdx);
+            }
+            userAnswers[qIdx] = current;
+            updateNavGrid();
+            loadQuestion(qIdx);
+        }
+
+        function saveMatrixAnswer(qIdx, stmtIdx, val) {
+            if (examSubmitted) return;
+            let current = userAnswers[qIdx] || {};
+            current[stmtIdx] = val;
+            userAnswers[qIdx] = current;
+            updateNavGrid();
+        }
+
+        function confirmSubmit() {
+            if (examSubmitted) return;
+            const answeredCount = Object.keys(userAnswers).filter(k => {
+                const val = userAnswers[k];
+                if (Array.isArray(val)) return val.length > 0;
+                if (typeof val === 'object') return Object.keys(val).length === questions[k].statements.length;
+                return val !== undefined;
+            }).length;
+
+            const unanswered = questions.length - answeredCount;
+            const msg = unanswered > 0 
+                ? `Masih ada ${unanswered} soal yang belum kamu jawab lengkap. Yakin mau langsung dikumpulkan?`
+                : `Semua 50 soal sudah kamu jawab! Yakin mau menyelesaikan ujian sekarang?`;
+            
+            document.getElementById("modal-msg").innerText = msg;
+            document.getElementById("modal-confirm").classList.remove("hidden");
+        }
+
+        function closeModal() {
+            document.getElementById("modal-confirm").classList.add("hidden");
+        }
+
+        function checkQuestionCorrectness(qIdx) {
+            const q = questions[qIdx];
+            const uAns = userAnswers[qIdx];
+
+            if (uAns === undefined || uAns === null) return false;
+
+            if (q.type === "PG") {
+                return uAns === q.correctAnswer;
+            } 
+            else if (q.type === "PGK") {
+                if (!Array.isArray(uAns)) return false;
+                if (uAns.length !== q.correctAnswer.length) return false;
+                return q.correctAnswer.every(val => uAns.includes(val));
+            } 
+            else if (q.type === "MATRIX") {
+                if (typeof uAns !== "object") return false;
+                return q.statements.every((s, sIdx) => uAns[sIdx] === s.correct);
+            }
+            return false;
+        }
+
+        function submitExam() {
+            closeModal();
+            clearInterval(timerInterval);
+            examSubmitted = true;
+
+            let correctTotal = 0;
+            let wrongTotal = 0;
+            let unansweredTotal = 0;
+
+            questions.forEach((q, idx) => {
+                const uAns = userAnswers[idx];
+                const isAnswered = uAns !== undefined && uAns !== null && 
+                    (Array.isArray(uAns) ? uAns.length > 0 : true) &&
+                    (typeof uAns === 'object' && !Array.isArray(uAns) ? Object.keys(uAns).length === q.statements?.length : true);
+
+                if (!isAnswered) {
+                    unansweredTotal++;
+                } else if (checkQuestionCorrectness(idx)) {
+                    correctTotal++;
+                } else {
+                    wrongTotal++;
+                }
+            });
+
+            const finalScore = Math.round((correctTotal / questions.length) * 100);
+
+            document.getElementById("quiz-container").classList.add("hidden");
+            document.getElementById("result-container").classList.remove("hidden");
+            document.getElementById("result-container").classList.add("flex");
+            document.getElementById("btn-submit").classList.add("hidden");
+
+            document.getElementById("final-score").innerText = finalScore;
+            document.getElementById("correct-count").innerText = correctTotal;
+            document.getElementById("wrong-count").innerText = wrongTotal;
+            document.getElementById("unanswered-count").innerText = unansweredTotal;
+
+            let feedback = "";
+            if (finalScore >= 85) feedback = "Keren Banget! Kamu sudah paham betul materi Sosiologi Kelas X!";
+            else if (finalScore >= 70) feedback = "Hasil Bagus! Pemahaman kamu soal Sosiologi sudah cukup mantap.";
+            else if (finalScore >= 55) feedback = "Lumayan! Pelajari lagi pembahasan di bawah supaya makin jago.";
+            else feedback = "Jangan berkecil hati! Yuk baca pembahasannya dengan teliti biar paham.";
+            document.getElementById("score-feedback").innerText = feedback;
+
+            renderReviewList();
+            updateNavGrid();
+        }
+
+        function renderReviewList() {
+            const reviewList = document.getElementById("review-list");
+            reviewList.innerHTML = `<h3 class="text-lg font-bold text-slate-900 mb-4 border-b pb-2">Pembahasan Soal Lengkap</h3>`;
+
+            const labels = ["A", "B", "C", "D", "E"];
+
+            questions.forEach((q, idx) => {
+                const isCorrect = checkQuestionCorrectness(idx);
+                const uAns = userAnswers[idx];
+
+                const card = document.createElement("div");
+                card.id = `review-item-${idx}`;
+                card.className = `bg-white p-6 rounded-xl border shadow-sm ${isCorrect ? 'border-emerald-200' : 'border-rose-200'}`;
+
+                let statusBadge = isCorrect 
+                    ? `<span class="px-2.5 py-1 bg-emerald-100 text-emerald-800 font-bold text-xs rounded">BENAR</span>` 
+                    : `<span class="px-2.5 py-1 bg-rose-100 text-rose-800 font-bold text-xs rounded">SALAH / KURANG TEPAT</span>`;
+
+                let contentHTML = `
+                    <div class="flex justify-between items-center mb-3">
+                        <span class="font-bold text-xs text-indigo-700 bg-indigo-50 px-3 py-1 rounded-full">Soal #${idx + 1} (${q.indicator})</span>
+                        ${statusBadge}
+                    </div>
+                    <p class="text-sm md:text-base font-semibold text-slate-800 mb-4">${q.question}</p>
+                `;
+
+                if (q.type === "PG") {
+                    contentHTML += `<div class="space-y-2 mb-4">`;
+                    q.options.forEach((opt, oIdx) => {
+                        let optStyle = "bg-slate-50 border-slate-200 text-slate-700";
+                        if (oIdx === q.correctAnswer) optStyle = "bg-emerald-100 border-emerald-400 text-emerald-900 font-semibold";
+                        else if (uAns === oIdx && uAns !== q.correctAnswer) optStyle = "bg-rose-100 border-rose-400 text-rose-900";
+
+                        contentHTML += `
+                            <div class="p-3 text-xs md:text-sm rounded-lg border ${optStyle} flex items-start gap-2">
+                                <span class="font-bold">${labels[oIdx]}.</span>
+                                <span class="flex-1">${opt}</span>
+                                ${oIdx === q.correctAnswer ? '<span class="text-xs text-emerald-700 font-bold">(Kunci Benar)</span>' : ''}
+                                ${uAns === oIdx && uAns !== q.correctAnswer ? '<span class="text-xs text-rose-700 font-bold">(Jawaban Kamu)</span>' : ''}
+                            </div>
+                        `;
+                    });
+                    contentHTML += `</div>`;
+                } 
+                else if (q.type === "PGK") {
+                    contentHTML += `<div class="space-y-2 mb-4">`;
+                    const userArr = Array.isArray(uAns) ? uAns : [];
+                    q.options.forEach((opt, oIdx) => {
+                        const isKey = q.correctAnswer.includes(oIdx);
+                        const isUserChoice = userArr.includes(oIdx);
+
+                        let optStyle = "bg-slate-50 border-slate-200 text-slate-700";
+                        if (isKey) optStyle = "bg-emerald-100 border-emerald-400 text-emerald-900 font-semibold";
+                        if (isUserChoice && !isKey) optStyle = "bg-rose-100 border-rose-400 text-rose-900";
+
+                        contentHTML += `
+                            <div class="p-3 text-xs md:text-sm rounded-lg border ${optStyle} flex items-start gap-2">
+                                <span class="flex-1">${opt}</span>
+                                ${isKey ? '<span class="text-xs text-emerald-700 font-bold">(Kunci Benar)</span>' : ''}
+                                ${isUserChoice ? '<span class="text-xs text-indigo-700 font-bold">(Kamu Centang)</span>' : ''}
+                            </div>
+                        `;
+                    });
+                    contentHTML += `</div>`;
+                }
+                else if (q.type === "MATRIX") {
+                    const userObj = typeof uAns === "object" && uAns !== null ? uAns : {};
+                    contentHTML += `
+                        <div class="overflow-x-auto mb-4 border border-slate-200 rounded-lg">
+                            <table class="w-full text-left text-xs md:text-sm">
+                                <thead class="bg-slate-100 font-semibold text-slate-700">
+                                    <tr>
+                                        <th class="p-2.5">Pernyataan</th>
+                                        <th class="p-2.5 text-center">Kunci</th>
+                                        <th class="p-2.5 text-center">Jawaban Kamu</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-slate-200">
+                    `;
+                    q.statements.forEach((stmt, sIdx) => {
+                        const keyText = stmt.correct ? "BENAR" : "SALAH";
+                        const userVal = userObj[sIdx];
+                        let userText = userVal === undefined ? "-" : (userVal ? "BENAR" : "SALAH");
+                        let isStmtCorrect = userVal === stmt.correct;
+
+                        contentHTML += `
+                            <tr class="${isStmtCorrect ? 'bg-emerald-50/50' : 'bg-rose-50/50'}">
+                                <td class="p-2.5 text-slate-800">${stmt.text}</td>
+                                <td class="p-2.5 text-center font-bold text-emerald-700">${keyText}</td>
+                                <td class="p-2.5 text-center font-bold ${isStmtCorrect ? 'text-emerald-700' : 'text-rose-700'}">${userText}</td>
+                            </tr>
+                        `;
+                    });
+                    contentHTML += `</tbody></table></div>`;
+                }
+
+                contentHTML += `
+                    <div class="bg-indigo-50 border-l-4 border-indigo-600 p-4 rounded-r-lg text-xs md:text-sm text-indigo-950">
+                        <span class="font-bold block mb-1 text-indigo-900">Pembahasan Ringkas:</span>
+                        <p class="leading-relaxed">${q.explanation}</p>
+                    </div>
+                `;
+
+                card.innerHTML = contentHTML;
+                reviewList.appendChild(card);
+            });
+        }
+
+        function scrollToReview() {
+            const reviewEl = document.getElementById("review-list");
+            if (reviewEl) reviewEl.scrollIntoView({ behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
