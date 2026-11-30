@@ -1,0 +1,2035 @@
+<!DOCTYPE html>
+<html lang="id" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ujian ASAS Kelas 10 SMA - Sosiologi & Sejarah</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            500: '#0284c7',
+                            600: '#0369a1',
+                            700: '#075985',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .custom-scrollbar::-webkit-scrollbar { width: 6px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: rgba(0,0,0,0.05); border-radius: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: rgba(0,0,0,0.2); border-radius: 4px; }
+    </style>
+</head>
+<body class="bg-gray-50 dark:bg-gray-900 text-gray-800 dark:text-gray-100 min-h-full transition-colors duration-200 flex flex-col">
+
+    <!-- Header Navigation -->
+    <header class="bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700 sticky top-0 z-30 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <div id="header-badge" class="w-10 h-10 rounded-lg bg-sky-600 flex items-center justify-center text-white font-bold text-lg shadow-md transition-colors">
+                    ASAS
+                </div>
+                <div>
+                    <h1 id="header-title" class="text-base sm:text-lg font-bold text-gray-900 dark:text-white leading-tight">ASAS Kelas X (Fase E)</h1>
+                    <p id="header-subtitle" class="text-xs text-gray-500 dark:text-gray-400">Pilih Mata Pelajaran • 50 Soal per Mapel</p>
+                </div>
+            </div>
+
+            <!-- Timer & Dark Mode -->
+            <div class="flex items-center space-x-3 sm:space-x-4">
+                <div id="timer-box" class="hidden flex items-center space-x-2 bg-sky-50 dark:bg-sky-900/40 text-sky-700 dark:text-sky-300 px-3 py-1.5 rounded-lg border border-sky-200 dark:border-sky-800 font-mono text-sm font-semibold">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                    <span id="timer-display">90:00</span>
+                </div>
+
+                <button id="theme-toggle" class="p-2 text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg transition-colors">
+                    <svg id="theme-toggle-dark-icon" class="hidden w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                        <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path>
+                    </svg>
+                    <svg id="theme-toggle-light-icon" class="hidden w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                        <path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 100 2h1z" fill-rule="evenodd" clip-rule="evenodd"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="flex-grow max-w-7xl w-full mx-auto p-4 sm:p-6 lg:p-8">
+
+        <!-- Menu / Start View -->
+        <div id="menu-view" class="max-w-3xl mx-auto py-4 sm:py-8">
+            <div class="bg-white dark:bg-gray-800 rounded-2xl p-6 sm:p-10 shadow-sm border border-gray-200 dark:border-gray-700 space-y-8">
+                <div class="text-center space-y-2">
+                    <span class="inline-block text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-sky-100 dark:bg-sky-900/50 text-sky-700 dark:text-sky-300">
+                        Portal Ujian ASAS Kelas X
+                    </span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-gray-900 dark:text-white">
+                        Selamat Datang di Ujian Online
+                    </h2>
+                    <p class="text-sm text-gray-500 dark:text-gray-400 max-w-xl mx-auto">
+                        Masukkan nama lengkap Anda terlebih dahulu, lalu pilih mata pelajaran yang ingin dikerjakan.
+                    </p>
+                </div>
+
+                <!-- Input Nama -->
+                <div class="space-y-2">
+                    <label for="student-name-input" class="block text-sm font-bold text-gray-700 dark:text-gray-200">
+                        Nama Peserta Ujian <span class="text-red-500">*</span>
+                    </label>
+                    <input
+                        type="text"
+                        id="student-name-input"
+                        placeholder="Masukkan nama lengkap..."
+                        class="w-full px-4 py-3 rounded-xl border border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-gray-700 text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500 text-sm sm:text-base transition"
+                    />
+                    <p id="name-error-msg" class="hidden text-xs font-semibold text-red-600 dark:text-red-400">
+                        ⚠️ Silakan isi nama peserta terlebih dahulu sebelum memilih mata pelajaran.
+                    </p>
+                </div>
+
+                <!-- Pilihan Mapel -->
+                <div class="space-y-3">
+                    <span class="block text-sm font-bold text-gray-700 dark:text-gray-200">
+                        Pilih Mata Pelajaran Ujian
+                    </span>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <button
+                            type="button"
+                            id="btn-select-sosiologi"
+                            class="group text-left p-5 rounded-2xl border-2 border-sky-200 dark:border-sky-800/70 hover:border-sky-600 dark:hover:border-sky-400 bg-sky-50/50 dark:bg-sky-950/20 hover:bg-sky-50 dark:hover:bg-sky-950/40 transition-all shadow-sm flex flex-col justify-between space-y-4"
+                        >
+                            <div>
+                                <div class="w-11 h-11 rounded-xl bg-sky-600 text-white font-bold flex items-center justify-center text-base shadow mb-3">
+                                    SOS
+                                </div>
+                                <h3 class="text-lg font-extrabold text-gray-900 dark:text-white group-hover:text-sky-600 dark:group-hover:text-sky-400 transition-colors">
+                                    Sosiologi
+                                </h3>
+                                <p class="text-xs text-gray-600 dark:text-gray-400 mt-1">
+                                    50 Soal • PG, PG Kompleks & Benar/Salah • Waktu 90 Menit
+                                </p>
+                            </div>
+                            <span class="text-xs font-bold text-sky-600 dark:text-sky-400 inline-flex items-center gap-1">
+                                Mulai Ujian Sosiologi
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                            </span>
+                        </button>
+
+                        <button
+                            type="button"
+                            id="btn-select-sejarah"
+                            class="group text-left p-5 rounded-2xl border-2 border-blue-200 dark:border-blue-800/70 hover:border-blue-600 dark:hover:border-blue-400 bg-blue-50/50 dark:bg-blue-950/20 hover:bg-blue-50 dark:hover:bg-blue-950/40 transition-all shadow-sm flex flex-col justify-between space-y-4"
+                        >
+                            <div>
+                                <div class="w-11 h-11 rounded-xl bg-blue-600 text-white font-bold flex items-center justify-center text-lg shadow mb-3">
+                                    SEJ
+                                </div>
+                                <h3 class="text-lg font-extrabold text-gray-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
+                                    Sejarah Indonesia
+                                </h3>
+                                <p class="text-xs text-gray-600 dark:text-gray-400 mt-1">
+                                    50 Soal • PG, PG Kompleks & Benar/Salah • Waktu 90 Menit
+                                </p>
+                            </div>
+                            <span class="text-xs font-bold text-blue-600 dark:text-blue-400 inline-flex items-center gap-1">
+                                Mulai Ujian Sejarah
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                            </span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quiz View -->
+        <div id="quiz-view" class="hidden grid-cols-1 lg:grid-cols-4 gap-6">
+
+            <!-- Left Side: Question Area (3 cols) -->
+            <div class="lg:col-span-3 space-y-6">
+                <!-- Question Card -->
+                <div class="bg-white dark:bg-gray-800 rounded-xl p-6 sm:p-8 shadow-sm border border-gray-200 dark:border-gray-700 relative">
+
+                    <!-- Header Info -->
+                    <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-4 border-b border-gray-100 dark:border-gray-700">
+                        <div class="flex items-center gap-2">
+                            <span id="q-num-badge" class="text-xs font-semibold px-2.5 py-1 rounded bg-sky-100 dark:bg-sky-900/60 text-sky-800 dark:text-sky-300">
+                                Soal No. <span id="current-question-num">1</span> / 50
+                            </span>
+                            <span id="question-type-badge" class="text-xs font-semibold px-2.5 py-1 rounded bg-purple-100 dark:bg-purple-900/60 text-purple-800 dark:text-purple-300">
+                                Pilihan Ganda
+                            </span>
+                        </div>
+                        <span id="topic-tag" class="text-xs font-medium text-gray-500 dark:text-gray-400 italic">
+                            Sub-Materi
+                        </span>
+                    </div>
+
+                    <!-- Question Text -->
+                    <div id="question-text" class="text-base sm:text-lg font-medium text-gray-900 dark:text-gray-100 mb-6 leading-relaxed">
+                        Loading...
+                    </div>
+
+                    <!-- Hint / Type Instructions -->
+                    <p id="type-instruction" class="text-xs font-semibold text-sky-600 dark:text-sky-400 mb-4 hidden">
+                        * Pilih semua jawaban yang benar (bisa 2 atau 3 opsi).
+                    </p>
+
+                    <!-- Options Container -->
+                    <div id="options-container" class="space-y-3"></div>
+
+                    <!-- Doubt & Clear Choice Controls -->
+                    <div class="flex items-center justify-between pt-6 mt-6 border-t border-gray-100 dark:border-gray-700">
+                        <label class="inline-flex items-center cursor-pointer select-none">
+                            <input type="checkbox" id="ragu-checkbox" class="w-4 h-4 text-yellow-500 bg-gray-100 border-gray-300 rounded focus:ring-yellow-400 dark:focus:ring-yellow-500 dark:border-gray-600 dark:bg-gray-700">
+                            <span class="ml-2 text-sm font-medium text-yellow-600 dark:text-yellow-400">Ragu-ragu</span>
+                        </label>
+
+                        <button id="btn-clear-choice" class="text-xs text-gray-500 hover:text-red-500 dark:text-gray-400 dark:hover:text-red-400 transition-colors">
+                            Kosongkan Jawaban
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Footer Navigation Buttons -->
+                <div class="flex justify-between items-center bg-white dark:bg-gray-800 rounded-xl p-4 shadow-sm border border-gray-200 dark:border-gray-700">
+                    <button id="btn-prev" class="px-5 py-2.5 rounded-lg bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600 text-gray-700 dark:text-gray-200 text-sm font-semibold transition-colors flex items-center gap-2">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+                        Sebelumnya
+                    </button>
+
+                    <button id="btn-next" class="px-5 py-2.5 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-sm font-semibold transition-colors flex items-center gap-2 shadow-sm">
+                        Berikutnya
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                    </button>
+
+                    <button id="btn-finish" class="hidden px-5 py-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold transition-colors shadow-sm">
+                        Selesaikan Ujian
+                    </button>
+                </div>
+            </div>
+
+            <!-- Right Side: Grid Nav -->
+            <div class="lg:col-span-1 space-y-6">
+                <div class="bg-white dark:bg-gray-800 rounded-xl p-5 shadow-sm border border-gray-200 dark:border-gray-700">
+                    <div class="mb-3 pb-3 border-b border-gray-100 dark:border-gray-700">
+                        <p class="text-[11px] uppercase tracking-wider text-gray-400 font-semibold">Nama Peserta</p>
+                        <p id="quiz-participant-name" class="text-sm font-bold text-gray-800 dark:text-gray-100 truncate">-</p>
+                    </div>
+
+                    <h2 class="text-sm font-bold text-gray-700 dark:text-gray-200 uppercase tracking-wider mb-3">Navigasi Soal (1-50)</h2>
+
+                    <div id="nav-grid" class="grid grid-cols-5 gap-1.5 max-h-80 overflow-y-auto custom-scrollbar p-1"></div>
+
+                    <div class="mt-4 pt-4 border-t border-gray-100 dark:border-gray-700 space-y-1.5 text-xs">
+                        <div class="flex items-center gap-2"><span id="legend-answered" class="w-3 h-3 rounded bg-sky-600 inline-block"></span><span class="text-gray-600 dark:text-gray-300">Sudah dijawab</span></div>
+                        <div class="flex items-center gap-2"><span class="w-3 h-3 rounded bg-yellow-500 inline-block"></span><span class="text-gray-600 dark:text-gray-300">Ragu-ragu</span></div>
+                        <div class="flex items-center gap-2"><span class="w-3 h-3 rounded bg-gray-100 border border-gray-300 dark:bg-gray-700 dark:border-gray-600 inline-block"></span><span class="text-gray-600 dark:text-gray-300">Belum dijawab</span></div>
+                    </div>
+
+                    <button id="btn-submit-quiz" class="mt-5 w-full py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm rounded-lg transition-colors shadow">
+                        Kumpulkan Ujian
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Result View -->
+        <div id="result-view" class="hidden space-y-8">
+            <div class="bg-white dark:bg-gray-800 rounded-2xl p-6 sm:p-8 shadow-sm border border-gray-200 dark:border-gray-700 text-center relative overflow-hidden flex flex-col items-center">
+
+                <!-- Circular Score Badge -->
+                <div id="score-circle" class="relative w-44 h-44 sm:w-52 sm:h-52 rounded-full border-8 border-sky-600 dark:border-sky-500 bg-sky-50 dark:bg-sky-950/50 flex flex-col items-center justify-center shadow-xl my-2">
+                    <span id="score-label" class="text-xs sm:text-sm uppercase font-bold text-sky-600 dark:text-sky-300 tracking-wider">Nilai Akhir</span>
+                    <span id="final-score-text" class="text-5xl sm:text-6xl font-black text-sky-600 dark:text-sky-400">0</span>
+                    <span class="text-xs text-gray-500 dark:text-gray-400 font-medium mt-1">Skala 100</span>
+                </div>
+
+                <h2 id="result-heading" class="text-2xl sm:text-3xl font-extrabold text-gray-900 dark:text-white mt-4">Hasil Ujian</h2>
+                <p id="result-student-info" class="text-sm font-semibold text-gray-600 dark:text-gray-300 mt-1">
+                    Peserta: <span id="result-student-name">-</span>
+                </p>
+                <p id="appreciation-badge" class="mt-2 text-sm sm:text-base font-semibold text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/40 px-4 py-1.5 rounded-full inline-block">
+                    Pengerjaan Selesai
+                </p>
+
+                <!-- Stats Grid -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 w-full max-w-2xl mx-auto mt-6">
+                    <div class="bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800/50 rounded-xl p-3">
+                        <div class="text-xs text-emerald-600 dark:text-emerald-400 font-medium">Benar</div>
+                        <div id="correct-count" class="text-xl font-bold text-emerald-700 dark:text-emerald-300">0</div>
+                    </div>
+                    <div class="bg-red-50 dark:bg-red-950/30 border border-red-200 dark:border-red-800/50 rounded-xl p-3">
+                        <div class="text-xs text-red-600 dark:text-red-400 font-medium">Salah</div>
+                        <div id="wrong-count" class="text-xl font-bold text-red-700 dark:text-red-300">0</div>
+                    </div>
+                    <div class="bg-gray-50 dark:bg-gray-700/40 border border-gray-200 dark:border-gray-600 rounded-xl p-3">
+                        <div class="text-xs text-gray-500 dark:text-gray-400 font-medium">Kosong</div>
+                        <div id="empty-count" class="text-xl font-bold text-gray-700 dark:text-gray-300">0</div>
+                    </div>
+                    <div id="time-stat-box" class="bg-sky-50 dark:bg-sky-950/30 border border-sky-200 dark:border-sky-800/50 rounded-xl p-3">
+                        <div id="time-stat-label" class="text-xs text-sky-600 dark:text-sky-400 font-medium">Waktu Sisa</div>
+                        <div id="time-left-count" class="text-xl font-bold text-sky-700 dark:text-sky-300">00:00</div>
+                    </div>
+                </div>
+
+                <div class="mt-6 flex flex-wrap justify-center gap-3">
+                    <button id="btn-back-menu" class="px-6 py-2.5 bg-gray-200 hover:bg-gray-300 dark:bg-gray-700 dark:hover:bg-gray-600 text-gray-800 dark:text-gray-100 rounded-lg font-semibold text-sm transition-colors shadow flex items-center gap-2">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>
+                        Kembali ke Menu Utama
+                    </button>
+                    <button id="btn-restart" class="px-6 py-2.5 bg-sky-600 hover:bg-sky-700 text-white rounded-lg font-semibold text-sm transition-colors shadow">
+                        Ulangi Ujian Ini
+                    </button>
+                </div>
+            </div>
+
+            <!-- Explanations -->
+            <div class="space-y-4">
+                <h3 class="text-xl font-bold text-gray-800 dark:text-gray-200">Kunci Jawaban & Pembahasan Lengkap (50 Soal)</h3>
+                <div id="explanation-container" class="space-y-4"></div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Modal Confirm -->
+    <div id="confirm-modal" class="hidden fixed inset-0 bg-gray-900/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-gray-800 rounded-xl p-6 max-w-sm w-full shadow-xl border border-gray-200 dark:border-gray-700 space-y-4">
+            <h3 class="text-lg font-bold text-gray-900 dark:text-white">Kumpulkan Ujian?</h3>
+            <p id="confirm-modal-text" class="text-sm text-gray-600 dark:text-gray-300">
+                Apakah Anda yakin ingin mengumpulkan ujian ini sekarang?
+            </p>
+            <div class="flex justify-end gap-3 pt-2">
+                <button id="btn-modal-cancel" class="px-4 py-2 text-xs font-semibold text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg">
+                    Batal
+                </button>
+                <button id="btn-modal-confirm" class="px-4 py-2 text-xs font-semibold text-white bg-emerald-600 hover:bg-emerald-700 rounded-lg">
+                    Ya, Kumpulkan
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Script Data & Logic -->
+    <script>
+        // Database Soal Sosiologi (50 Soal)
+        const sosiologiQuestions = [
+            {
+                id: 1, type: "pg", topic: "Sejarah Lahirnya Sosiologi",
+                question: "Pada awal abad ke-19, Eropa mengalami gejolak sosial besar akibat Revolusi Prancis dan Revolusi Industri. Perubahan tersebut memicu kekacauan tatanan sosial, pergeseran sistem kerja mekanis, serta konflik kelas. Peran utama peristiwa tersebut terhadap lahirnya ilmu sosiologi adalah...",
+                options: [
+                    "Mendorong raja-raja Eropa menghapus sistem monarki secara serentak",
+                    "Memicu kebutuhan akan ilmu pengetahuan baru yang mempelajari pola dan perubahan masyarakat secara ilmiah",
+                    "Menyebabkan para ilmuwan mengabaikan ilmu sains dan beralih ke filsafat murni",
+                    "Meningkatkan produksi barang tambang secara signifikan di seluruh negara Eropa",
+                    "Menciptakan kesetaraan ekonomi sempurna bagi seluruh lapisan buruh pabrik"
+                ],
+                answer: 1,
+                explanation: "Revolusi Prancis dan Revolusi Industri menyebabkan kekacauan tatanan sosial (anarki sosial). Hal ini mendorong ilmuwan seperti Auguste Comte untuk merumuskan ilmu baru (sosiologi) yang mempelajari masyarakat secara ilmiah agar tatanan sosial dapat dipahami dan ditata kembali."
+            },
+            {
+                id: 2, type: "pg", topic: "Sejarah Perkembangan Sosiologi / Auguste Comte",
+                question: "Istilah 'Sosiologi' pertama kali diperkenalkan oleh Auguste Comte pada tahun 1839 dalam karyanya Cours de Philosophie Positive. Sebelum memakai nama sosiologi, Comte sempat menggunakan istilah lain untuk menyebut ilmu ini, yaitu...",
+                options: ["Fisika Sosial", "Biologi Masyarakat", "Matematika Sosial", "Filsafat Manusia", "Psikologi Massa"],
+                answer: 0,
+                explanation: "Auguste Comte awalnya menggunakan istilah 'Fisika Sosial' (Social Physics), tetapi kemudian menggantinya menjadi 'Sosiologi' karena istilah fisika sosial telah dipakai oleh ilmuwan Belgia, Adolphe Quetelet."
+            },
+            {
+                id: 3, type: "pg", topic: "Teori Auguste Comte / Hukum Tiga Tahap",
+                question: "Masyarakat di suatu desa mulanya percaya bahwa musibah gagal panen disebabkan oleh kemarahan roh penjaga sawah. Namun, kini mereka menyadari gagal panen terjadi akibat serangan hama wereng dan kekeringan berdasarkan data ilmiah pertanian. Perubahan pola pikir warga ini menunjukkan peralihan tahap pemikiran menurut Auguste Comte dari...",
+                options: [
+                    "Tahap Teologis ke Tahap Positif",
+                    "Tahap Metafisis ke Tahap Teologis",
+                    "Tahap Positif ke Tahap Metafisis",
+                    "Tahap Abstrak ke Tahap Teologis",
+                    "Tahap Tradisional ke Tahap Magis"
+                ],
+                answer: 0,
+                explanation: "Tahap Teologis mempercayai bahwa segala sesuatu disebabkan oleh kekuatan adikodrati/roh gaib, sedangkan Tahap Positif meyakini penjelasan ilmiah berbasis bukti dan hukum alam."
+            },
+            {
+                id: 4, type: "pg", topic: "Teori Émile Durkheim / Fakta Sosial",
+                question: "Rian selalu mengenakan seragam rapi, memakai dasi, dan tiba di sekolah sebelum pukul 07.00 WIB bukan semata-mata keinginan pribadinya, melainkan karena ada aturan tertulis dan sanksi tegas dari pihak sekolah. Menurut Émile Durkheim, fenomena tindakan Rian ini dipengaruhi oleh...",
+                options: [
+                    "Fakta Sosial yang bersifat eksternal dan memaksa individu",
+                    "Tindakan afektif emosional belaka",
+                    "Hasil dorongan genetis biologis Rian",
+                    "Kesadaran kelas buruh pabrik",
+                    "Stimulus ganjaran poin akademik"
+                ],
+                answer: 0,
+                explanation: "Émile Durkheim mendefinisikan Fakta Sosial sebagai cara bertindak, berpikir, dan merasa yang berada di luar individu (eksternal) serta memiliki daya paksa (coercive) terhadap individu tersebut."
+            },
+            {
+                id: 5, type: "pg", topic: "Teori Émile Durkheim / Solidaritas Sosial",
+                question: "Dalam bukunya The Division of Labour in Society, Émile Durkheim membagi solidaritas sosial menjadi dua tipe. Solidaritas yang diikat oleh kesadaran kolektif yang kuat, pembagian kerja rendah, dan hukum represif pada masyarakat tradisional disebut...",
+                options: ["Solidaritas Mekanik", "Solidaritas Organik", "Solidaritas Dialektis", "Solidaritas Kapitalis", "Solidaritas Anomi"],
+                answer: 0,
+                explanation: "Solidaritas Mekanik terjadi pada masyarakat tradisional dengan pembagian kerja rendah dan ikatan kesadaran kolektif seragam. Sebaliknya, masyarakat modern menganut Solidaritas Organik berbasis saling ketergantungan pembagian kerja."
+            },
+            {
+                id: 6, type: "pg", topic: "Teori Karl Marx / Konflik Kelas",
+                question: "Dalam analisisnya tentang masyarakat kapitalis industrial, Karl Marx membagi masyarakat menjadi dua kelas utama yaitu pemilik modal (borjuis) dan buruh (proletar). Sumber utama pertentangan antarkelas tersebut menurut Marx adalah...",
+                options: [
+                    "Perbedaan latar belakang suku dan ras",
+                    "Penguasaan atas alat-alat produksi dan eksploitasi nilai lebih (surplus value)",
+                    "Perbedaan tingkat pendidikan formal di sekolah",
+                    "Perebutan gelar kebangsawanan dan status adat",
+                    "Perbedaan gaya berpakaian dan hobi sehari-hari"
+                ],
+                answer: 1,
+                explanation: "Karl Marx menyatakan bahwa konflik kelas dipicu oleh kepemilikan alat produksi (pabrik, mesin, modal) oleh kelas borjuis yang mengeksploitasi tenaga kerja buruh (proletar)."
+            },
+            {
+                id: 7, type: "pg", topic: "Teori Karl Marx / Alienasi",
+                question: "Para buruh di pabrik perakitan elektronik bekerja melakukan gerakan yang sama berulang-ulang tanpa berhak memiliki atau menikmati produk akhir yang mereka buat. Kondisi di mana pekerja merasa terasing dari proses produksi, hasil kerja, dan jati dirinya sendiri disebut oleh Karl Marx sebagai...",
+                options: ["Alienasi (Keterasingan)", "Kesadaran Kelas", "Anomie Sosial", "Fungsi Laten", "Tindakan Rasional"],
+                answer: 0,
+                explanation: "Karl Marx menyebut konsep ini sebagai Alienasi (keterasingan), di mana buruh di bawah kapitalisme terasing dari produk yang mereka buat, dari aktivitas kerja mereka, dan dari sesama manusia."
+            },
+            {
+                id: 8, type: "pg", topic: "Teori George Ritzer / Tiga Paradigma Sosiologi",
+                question: "Dalam karyanya Sociological Theory, George Ritzer menegaskan bahwa sosiologi adalah ilmu berparadigma ganda (multiple paradigm). Tiga paradigma utama sosiologi menurut Ritzer adalah...",
+                options: [
+                    "Paradigma Fakta Sosial, Definisi Sosial, dan Perilaku Sosial",
+                    "Paradigma Teologis, Metafisis, dan Positif",
+                    "Paradigma Mekanik, Organik, dan Anomi",
+                    "Paradigma Kuantitatif, Kualitatif, dan Campuran",
+                    "Paradigma Borjuis, Proletar, dan Kapitalis"
+                ],
+                answer: 0,
+                explanation: "George Ritzer membagi sosiologi menjadi tiga paradigma utama: Paradigma Fakta Sosial, Paradigma Definisi Sosial, dan Paradigma Perilaku Sosial."
+            },
+            {
+                id: 9, type: "pg", topic: "Teori George Ritzer / Paradigma Definisi Sosial",
+                question: "Seorang siswa mengenakan pakaian dan aksesoris tertentu agar teman-temannya menafsirkan dirinya sebagai anak yang gaya dan populer. Menurut George Ritzer, sudut pandang sosiologi yang berfokus pada proses pemberian makna tersirat dan interpretasi simbol subjektif individu ini tergolong...",
+                options: ["Paradigma Definisi Sosial", "Paradigma Fakta Sosial", "Paradigma Perilaku Sosial", "Paradigma Positivistik", "Paradigma Strukturalisme"],
+                answer: 0,
+                explanation: "Paradigma Definisi Sosial menekankan bahwa tindakan manusia didasari oleh makna tersirat dan interpretasi subjektif terhadap simbol atau situasi sosial."
+            },
+            {
+                id: 10, type: "pg", topic: "Teori George Ritzer / Paradigma Perilaku Sosial",
+                question: "Andi rajin belajar dan datang tepat waktu ke sekolah karena ingin mendapatkan hadiah (reward) poin dari guru dan menghindari sanksi hukuman (punishment). Menurut George Ritzer, perilaku Andi yang digerakkan oleh rangsangan eksternal tersebut dikaji dalam...",
+                options: ["Paradigma Perilaku Sosial", "Paradigma Fakta Sosial", "Paradigma Definisi Sosial", "Paradigma Dialektis", "Paradigma Teologis"],
+                answer: 0,
+                explanation: "Paradigma Perilaku Sosial berfokus pada hubungan antara perilaku individu dengan respon/stimulus dari lingkungan berupa ganjaran (reward) dan hukuman (punishment)."
+            },
+            {
+                id: 11, type: "pg", topic: "Teori Talcott Parsons / Skema AGIL",
+                question: "Talcott Parsons mengemukakan bahwa agar sebuah sistem sosial dapat bertahan dan menjaga keseimbangannya, sistem tersebut harus memenuhi empat fungsi utama (skema AGIL). Empat fungsi tersebut adalah...",
+                options: [
+                    "Adaptation, Goal Attainment, Integration, dan Latency",
+                    "Action, Group, Individual, dan Leadership",
+                    "Association, Government, Integration, dan Law",
+                    "Alienasi, Globalisasi, Interaksi, dan Literasi",
+                    "Analisis, Gambar, Identifikasi, dan Logika"
+                ],
+                answer: 0,
+                explanation: "Skema AGIL Parsons terdiri dari: Adaptation (Penyesuaian), Goal Attainment (Pencapaian Tujuan), Integration (Penyatuan), dan Latency / Pattern Maintenance (Pemeliharaan Pola)."
+            },
+            {
+                id: 12, type: "pg", topic: "Teori Talcott Parsons / Struktural Fungsional",
+                question: "Sebuah desa memiliki lembaga keluarga, sekolah, pemerintah desa, dan unit pasar yang saling berkaitan. Jika salah satu lembaga (seperti sekolah) rusak, maka kelancaran fungsi lembaga lain ikut terganggu. Teori sosiologi yang menggambarkan masyarakat sebagai sistem organisme berintegrasi ini dipelopori oleh...",
+                options: ["Talcott Parsons", "Karl Marx", "George Ritzer", "Harry M. Johnson", "Ibnu Khaldun"],
+                answer: 0,
+                explanation: "Teori Struktural Fungsional (Talcott Parsons) memandang masyarakat sebagai sebuah sistem terintegrasi yang terdiri atas bagian-bagian yang saling bergantung untuk menciptakan keseimbangan (ekuilibrium)."
+            },
+            {
+                id: 13, type: "pg", topic: "Teori Harry M. Johnson / Ciri-ciri Sosiologi",
+                question: "Dalam bukunya Sociology: A Systematic Introduction, Harry M. Johnson merumuskan ciri-ciri utama sosiologi sebagai ilmu pengetahuan ilmiah. Ciri sosiologi yang menyatakan bahwa teori sosiologi dibentuk atas dasar teori yang sudah ada, lalu diperbaiki dan diperluas, menurut Johnson disebut...",
+                options: ["Kumulatif", "Empiris", "Teoretis", "Nonetis", "Spekulatif"],
+                answer: 0,
+                explanation: "Harry M. Johnson menegaskan bahwa sosiologi bersifat Kumulatif, artinya teori-teori baru merupakan penyempurnaan, perbaikan, dan perluasan dari teori-teori sosiologi terdahulu."
+            },
+            {
+                id: 14, type: "pg", topic: "Teori Harry M. Johnson / Karakteristik Sosiologi",
+                question: "Harry M. Johnson menjelaskan bahwa sosiologi bersifat nonetis. Pengertian sifat nonetis dalam kajian sosiologi menurut Johnson adalah...",
+                options: [
+                    "Sosiologi tidak bertujuan menilai baik atau buruknya suatu fakta sosial di masyarakat",
+                    "Sosiologi disusun berdasarkan tebakan atau ramalan gaib",
+                    "Sosiologi mengabaikan pengamatan lapangan secara langsung",
+                    "Sosiologi hanya mempelajari individu secara biologis",
+                    "Sosiologi wajib menghukum masyarakat yang melanggar aturan moral"
+                ],
+                answer: 0,
+                explanation: "Sifat Nonetis (Johnson) berarti sosiologi tidak bertugas menghakimi moral (baik/buruk) suatu gejala sosial, melainkan menjelaskan fakta tersebut secara ilmiah dan obyektif."
+            },
+            {
+                id: 15, type: "pg", topic: "Penelitian Sosiologi / Pendekatan Kuantitatif",
+                question: "Tim peneliti membagikan kuesioner tertutup berstruktur kepada 200 siswa yang dipilih secara acak, lalu mengolah jawaban berupa skala angka tersebut menggunakan rumus statistik untuk menguji hipotesis. Pendekatan penelitian yang digunakan adalah...",
+                options: ["Kuantitatif", "Kualitatif", "Etnografi", "Fenomenologi", "Studi Kasus Naratif"],
+                answer: 0,
+                explanation: "Penelitian Kuantitatif berfokus pada pengukuran numerik, pengujian hipotesis, instrumen angket/kuesioner tertutup, dan analisis statistik."
+            },
+            {
+                id: 16, type: "pg", topic: "Penelitian Sosiologi / Pendekatan Kualitatif",
+                question: "Seorang peneliti sosial hidup bersama komunitas pemulung di TPA selama 3 bulan, melakukan wawancara mendalam, dan menyajikan laporan hasilnya dalam bentuk deskripsi naratif kaya makna. Pendekatan penelitian yang digunakan adalah...",
+                options: ["Kualitatif", "Kuantitatif Survel", "Eksperimen Laboratorium", "Analisis Korelasi Statistik", "Sensus Penduduk"],
+                answer: 0,
+                explanation: "Penelitian Kualitatif berfokus pada pemahaman mendalam, interaksi lapangan (observasi partisipatif), wawancara mendalam, dan penyajikan laporan dalam bentuk narasi deskriptif."
+            },
+            {
+                id: 17, type: "pg", topic: "Penelitian Sosiologi / Data Primer & Sekunder",
+                question: "Peneliti mengumpulkan data jumlah angka putus sekolah dari dokumen resmi BPS dan arsip Dinas Pendidikan, lalu membandingkannya dengan wawancara langsung dari anak putus sekolah di lapangan. Berdasarkan cara memperolehnya, data dari BPS dan hasil wawancara berturut-turut dinamakan...",
+                options: [
+                    "Data Sekunder dan Data Primer",
+                    "Data Primer dan Data Sekunder",
+                    "Data Kuantitatif dan Data Statistik",
+                    "Data Kualitatif dan Data Naratif",
+                    "Data Internal dan Data Eksternal"
+                ],
+                answer: 0,
+                explanation: "Data dari BPS/arsip adalah Data Sekunder (diperoleh dari pihak kedua/dokumen), sedangkan wawancara langsung adalah Data Primer (diperoleh langsung dari sumber pertama)."
+            },
+            {
+                id: 18, type: "pg", topic: "Penelitian Sosiologi / Etika Penelitian (Informed Consent)",
+                question: "Sebelum memulai wawancara mengenai topik sensitif perundungan, peneliti memberikan lembar penjelasan mengenai tujuan riset dan meminta persetujuan tertulis sukarela dari responden tanpa ada unsur paksaan. Prinsip etika penelitian ini disebut...",
+                options: ["Informed Consent (Persetujuan Sukarela)", "Anonymity (Kerahasiaan Nama)", "Confidentiality", "Triangulasi Data", "Objectivity"],
+                answer: 0,
+                explanation: "Informed Consent adalah persetujuan tertulis atau lisan dari responden setelah mereka mendapatkan penjelasan lengkap mengenai tujuan, manfaat, dan risiko penelitian."
+            },
+            {
+                id: 19, type: "pg", topic: "Penelitian Sosiologi / Etika Penelitian (Anonymity)",
+                question: "Dalam publikasi laporan riset tentang korban kekerasan rumah tangga, peneliti menyamarkan nama asli informan menjadi nama inisial (misal: 'Nyonya X') dan merahasikan identitas tempat tinggalnya. Tindakan peneliti ini menerapkan prinsip etika...",
+                options: ["Anonymity (Anonimitas Identitas)", "Informed Consent", "Plagiarisme", "Generalisasi Data", "Objektivitas Spekulatif"],
+                answer: 0,
+                explanation: "Anonymity (anonimitas) menjamin bahwa identitas pribadi responden/informan disamarkan agar privasi dan keamanan mereka terlindungi."
+            },
+            {
+                id: 20, type: "pg", topic: "Penelitian Sosiologi / Formulasi Hipotesis",
+                question: "Dalam proposal riset kuantitatif, Siska menuliskan kalimat: 'Terdapat pengaruh positif antara frekuensi mengikuti bimbingan belajar dengan nilai ujian ASAS Sosiologi siswa.' Kalimat dugaan sementara yang wajib diuji kebenarannya melalui data lapangan ini dinamakan...",
+                options: ["Hipotesis", "Rumusan Masalah", "Metode Penelitian", "Variabel Terikat", "Kesimpulan Akhir"],
+                answer: 0,
+                explanation: "Hipotesis adalah dugaan atau jawaban sementara terhadap rumusan masalah penelitian yang masih harus diuji kebenarannya secara empiris."
+            },
+            {
+                id: 21, type: "pg", topic: "Penelitian Sosiologi / Triangulasi",
+                question: "Untuk memverifikasi keabsahan data kualitatif tentang sengketa lahan, peneliti membandingkan keterangan Kepala Desa, kesaksian warga adat, dan arsip peta pertanahan. Teknik pemeriksaan keabsahan data ini disebut...",
+                options: ["Triangulasi Data", "Tabulasi Statistik", "Coding Data", "Sensitisasi Teoritis", "Eksperimen Lapangan"],
+                answer: 0,
+                explanation: "Triangulasi adalah teknik pemeriksaan keabsahan data dengan membandingkan informasi dari berbagai sumber, metode, atau waktu pengumpulan data."
+            },
+            {
+                id: 22, type: "pg", topic: "Sejarah Perkembangan Sosiologi / Ibnu Khaldun",
+                question: "Sebelum Auguste Comte melahirkan sosiologi di Eropa, ilmuwan Muslim abad ke-14 bernama Ibnu Khaldun telah menulis karya monumental Muqaddimah yang membahas konsep solidaritas sosial dinamakan...",
+                options: ["Asabiyyah", "Anomie", "Fakta Sosial", "Alienasi", "AGIL"],
+                answer: 0,
+                explanation: "Ibnu Khaldun dalam kitab Muqaddimah memperkenalkan konsep 'Asabiyyah, yaitu ikatan solidaritas sosial atau kesadaran kelompok yang merekatkan masyarakat."
+            },
+            {
+                id: 23, type: "pg", topic: "Teori Auguste Comte / Statika & Dinamika Sosial",
+                question: "Auguste Comte membagi sosiologi menjadi Statika Sosial dan Dinamika Sosial. Pengertian Statika Sosial menurut Comte adalah kajian tentang...",
+                options: [
+                    "Struktur dan tatanan masyarakat yang berada dalam kondisi seimbang dan stabil",
+                    "Hukum-hukum perubahan dan perkembangan masyarakat dari waktu ke waktu",
+                    "Kemunduran peradaban akibat konflik perang",
+                    "Pergerakan migrasi penduduk antar negara",
+                    "Evolusi organisme biologi manusia"
+                ],
+                answer: 0,
+                explanation: "Statika Sosial (Social Statics) mengkaji struktur dan tatanan masyarakat yang stabil, sedangkan Dinamika Sosial (Social Dynamics) mengkaji hukum perubahan dan perkembangan masyarakat."
+            },
+            {
+                id: 24, type: "pg", topic: "Teori Karl Marx / Kesadaran Kelas",
+                question: "Para buruh pabrik yang awalnya merasa nasib buruk mereka adalah takdir individu, mulai menyadari bahwa seluruh buruh mengalami penderitaan dan eksploitasi yang sama, sehingga mereka bersatu membentuk serikat buruh. Kondisi ini menunjukkan lahirnya...",
+                options: ["Kesadaran Kelas (Class Consciousness)", "Kesadaran Palsu", "Alienasi Pekerja", "Fungsi Laten", "Solidaritas Mekanik"],
+                answer: 0,
+                explanation: "Kesadaran Kelas adalah kondisi ketika anggota kelas tertindas (proletar) menyadari posisi bersama mereka dan bersatu untuk memperjuangkan kepentingan kelompoknya."
+            },
+            {
+                id: 25, type: "pg", topic: "Penelitian Sosiologi / Teknik Wawancara Mendalam",
+                question: "Peneliti ingin menggali pengalaman emosional, trauma, dan latar belakang psikologis korban perundungan di sekolah secara detail. Teknik pengumpulan data yang paling tepat adalah...",
+                options: ["Wawancara Mendalam (In-depth Interview)", "Angket Tertutup Masif", "Eksperimen Laboratorium", "Sensus Penduduk", "Studi Dokumentasi Angka"],
+                answer: 0,
+                explanation: "Wawancara mendalam (in-depth interview) sangat cocok untuk menggali informasi terperinci, gagasan pribadi, dan perasaan emosional informan."
+            },
+
+            // --- 15 PILIHAN GANDA KOMPLEKS (26-40) ---
+            {
+                id: 26, type: "complex", topic: "Sejarah Lahirnya Sosiologi",
+                question: "Manakah dari pernyataan berikut yang MERUPAKAN latar belakang utama lahirnya sosiologi di Eropa abad ke-19?",
+                options: [
+                    "Revolusi Industri di Inggris yang memicu perubahan sistem kerja dan masalah perburuhan",
+                    "Revolusi Prancis yang meruntuhkan sistem tatanan feodal dan monarki",
+                    "Kebutuhan para ilmuwan untuk menjelaskan perubahan masyarakat secara ilmiah dan rasional",
+                    "Keinginan untuk menghentikan perkembangan ilmu sains dan matematika",
+                    "Penemuan benua baru oleh penjelajah samudra"
+                ],
+                answer: [0, 1, 2],
+                explanation: "Latar belakang kelahiran sosiologi adalah kecamuk Revolusi Industri, Revolusi Prancis, serta kebutuhan akan penjelasan ilmiah terhadap perubahan tatanan masyarakat."
+            },
+            {
+                id: 27, type: "complex", topic: "Teori Sosiologi / Tokoh & Konsep",
+                question: "Pilihlah pasangan tokoh sosiologi beserta gagasan utamanya yang BENAR di bawah ini!",
+                options: [
+                    "Auguste Comte -> Pencetus Hukum Tiga Tahap dan Istilah Sosiologi",
+                    "Émile Durkheim -> Pencetus Konsep Fakta Sosial dan Solidaritas Mekanik/Organik",
+                    "Karl Marx -> Pencetus Teori Konflik Kelas Borjuis dan Proletar",
+                    "Talcott Parsons -> Pencetus Teori Dialektika Materialisme",
+                    "Harry M. Johnson -> Pencetus Hukum Evolusi Biologi Manusia"
+                ],
+                answer: [0, 1, 2],
+                explanation: "Comte (Hukum 3 Tahap), Durkheim (Fakta Sosial & Solidaritas), dan Marx (Konflik Kelas) adalah pasangan tokoh dan teori yang tepat."
+            },
+            {
+                id: 28, type: "complex", topic: "Teori George Ritzer / Paradigma Sosiologi",
+                question: "Pernyataan yang BENAR mengenai 3 Paradigma Sosiologi menurut George Ritzer adalah...",
+                options: [
+                    "Paradigma Fakta Sosial menekankan bahwa struktur sosial dan norma eksternal memaksa individu",
+                    "Paradigma Definisi Sosial menekankan bahwa individu act berdasarkan makna tersirat dan simbol",
+                    "Paradigma Perilaku Sosial menekankan respon individu terhadap reward (hadiah) dan punishment (hukuman)",
+                    "Paradigma Fakta Sosial menganggap individu bebas tanpa terikat aturan apapun",
+                    "Ketiga paradigma Ritzer saling menolak dan tidak bisa dipelajari"
+                ],
+                answer: [0, 1, 2],
+                explanation: "Tiga paradigma Ritzer meliputi Fakta Sosial (struktur memaksa), Definisi Sosial (makna/simbol), dan Perilaku Sosial (reward/punishment)."
+            },
+            {
+                id: 29, type: "complex", topic: "Teori Talcott Parsons / Skema AGIL",
+                question: "Menurut Talcott Parsons, fungsi yang harus dijalankan oleh sistem sosial dalam skema AGIL meliputi...",
+                options: [
+                    "Adaptation (Adaptasi dengan lingkungan)",
+                    "Goal Attainment (Pencapaian tujuan bersama)",
+                    "Integration (Penyatuan dan integrasi bagian sistem)",
+                    "Agresivitas (Penggunaan kekerasan fisik)",
+                    "Alienasi (Keterasingan kelompok)"
+                ],
+                answer: [0, 1, 2],
+                explanation: "AGIL Parsons terdiri dari Adaptation, Goal Attainment, Integration, dan Latency/Pattern Maintenance."
+            },
+            {
+                id: 30, type: "complex", topic: "Teori Harry M. Johnson / Ciri-ciri Sosiologi",
+                question: "Berikut ini yang merupakan ciri-ciri sosiologi sebagai ilmu menurut Harry M. Johnson adalah...",
+                options: [
+                    "Empiris: berdasarkan fakta hasil pengamatan di lapangan",
+                    "Teoretis: menyusun abstraksi dari hasil observasi menjadi konsep ilmiah",
+                    "Kumulatif: teori diperbaiki dan diperluas dari teori terdahulu",
+                    "Nonetis: menghakimi dan menyalahkan moral responden",
+                    "Spekulatif: mengandalkan tebakan ramalan tanpa bukti"
+                ],
+                answer: [0, 1, 2],
+                explanation: "Ciri sosiologi menurut Johnson adalah Empiris, Teoretis, Kumulatif, dan Nonetis (tidak menghakimi moral)."
+            },
+            {
+                id: 31, type: "complex", topic: "Penelitian Sosiologi / Kuantitatif vs Kualitatif",
+                question: "Manakah pernyataan yang BENAR mengenai perbedaan metode kuantitatif dan kualitatif?",
+                options: [
+                    "Metode kuantitatif mengolah data berupa angka menggunakan perhitungan statistik",
+                    "Metode kualitatif menyajikan data dalam bentuk deskripsi naratif yang kaya makna",
+                    "Metode kuantitatif bertujuan menguji hipotesis dan mencari korelasi antarvariabel",
+                    "Metode kualitatif selalu menggunakan kuesioner skala numerik tertutup",
+                    "Metode kuantitatif tidak memerlukan sampel penelitian"
+                ],
+                answer: [0, 1, 2],
+                explanation: "Kuantitatif mengolah angka/statistik/hipotesis. Kualitatif mengolah narasi/makna/deskripsi."
+            },
+            {
+                id: 32, type: "complex", topic: "Penelitian Sosiologi / Etika Penelitian",
+                question: "Kewajiban etis yang harus dipatuhi oleh seorang peneliti sosial terhadap respondennya meliputi...",
+                options: [
+                    "Menjaga kerahasiaan identitas (Anonymity) responden",
+                    "Meminta kesediaan sukarela (Informed Consent) responden tanpa paksaan",
+                    "Menjamin kerahasiaan data pribadi (Confidentiality) responden",
+                    "Memaksa responden menjawab semua pertanyaan meski tertekan",
+                    "Mengubah isi jawaban responden agar sesuai dengan hipotesis peneliti"
+                ],
+                answer: [0, 1, 2],
+                explanation: "Etika penelitian meliputi prinsip anonimitas, informed consent, dan kerahasiaan identitas."
+            },
+            {
+                id: 33, type: "complex", topic: "Teori Auguste Comte / Hukum Tiga Tahap",
+                question: "Pernyataan yang BENAR mengenai Hukum Tiga Tahap dari Auguste Comte adalah...",
+                options: [
+                    "Tahap Teologis: fenomena dijelaskan melalui kekuatan roh/gaib/dewa",
+                    "Tahap Metafisis: fenomena dijelaskan melalui konsep-konsep abstrak atau alam",
+                    "Tahap Positif: fenomena dijelaskan secara ilmiah berbasis hukum sebab-akibat yang teruji",
+                    "Tahap Positif terjadi sebelum Tahap Teologis",
+                    "Tahap Teologis merupakan tahap paling modern"
+                ],
+                answer: [0, 1, 2],
+                explanation: "Tahap pemikiran Comte berurutan dari Teologis (gaib), Metafisis (abstrak), hingga Positif (ilmiah)."
+            },
+            {
+                id: 34, type: "complex", topic: "Teori Karl Marx / Masyarakat Kapitalis",
+                question: "Manakah di bawah ini yang SESUAI dengan pemikiran Karl Marx tentang kapitalisme?",
+                options: [
+                    "Masyarakat terbagi menjadi kelas Borjuis (pemilik modal) dan Proletar (buruh)",
+                    "Buruh mengalami alienasi dari hasil karya dan proses kerjanya",
+                    "Konflik antarkelas sosial menjadi penggerak utama perubahan sejarah",
+                    "Kaum buruh bertindak semata-mata atas rasa kasihan kepada pemodal",
+                    "Pemilik modal membagikan seluruh keuntungan secara merata kepada pekerja"
+                ],
+                answer: [0, 1, 2],
+                explanation: "Marx menekankan pertentangan borjuis-proletar, fenomena alienasi buruh, dan konflik kelas sebagai penggerak sejarah."
+            },
+            {
+                id: 35, type: "complex", topic: "Teori Émile Durkheim / Solidaritas Organik",
+                question: "Karakteristik dari Solidaritas Organik menurut Émile Durkheim meliputi...",
+                options: [
+                    "Terdapat pada masyarakat industri modern",
+                    "Pembagian kerja sangat kompleks dan tinggi",
+                    "Didasarkan pada hubungan saling ketergantungan antarprofesi",
+                    "Hukum yang berlaku dominan bersifat represif hukuman mati",
+                    "Kesadaran kolektif sangat mengikat seragam seluruh individu"
+                ],
+                answer: [0, 1, 2],
+                explanation: "Solidaritas Organik (masyarakat modern) ditandai oleh pembagian kerja tinggi, saling ketergantungan, dan hukum restitutif."
+            },
+            {
+                id: 36, type: "complex", topic: "Penelitian Sosiologi / Teknik Pengumpulan Data Kualitatif",
+                question: "Teknik pengumpulan data yang SANGAT SUDAH SESUAI untuk penelitian kualitatif adalah...",
+                options: [
+                    "Wawancara Mendalam (In-depth Interview)",
+                    "Observasi Partisipatif",
+                    "Focus Group Discussion (FGD)",
+                    "Penyebaran Angket Pilihan Ganda Masif",
+                    "Sensus Penduduk Nasional"
+                ],
+                answer: [0, 1, 2],
+                explanation: "Wawancara mendalam, observasi partisipatif, dan FGD adalah 3 instrumen data utama dalam penelitian kualitatif."
+            },
+            {
+                id: 37, type: "complex", topic: "Penelitian Sosiologi / Data Penelitian",
+                question: "Pernyataan yang BENAR mengenai jenis-jenis data penelitian sosial adalah...",
+                options: [
+                    "Data Primer diperoleh peneliti secara langsung dari sumber pertama di lapangan",
+                    "Data Sekunder diperoleh dari dokumen, buku, atau data statistik pemerintah yang sudah ada",
+                    "Data Kuantitatif berwujud angka-angka statistik numerik",
+                    "Data Sekunder adalah data yang dibuat-buat secara spekulatif",
+                    "Data Kualitatif selalu berwujud tabel persentase statistik"
+                ],
+                answer: [0, 1, 2],
+                explanation: "Data primer (sumber langsung), data sekunder (pihak kedua/dokumen), dan data kuantitatif (angka) didefinisikan secara benar."
+            },
+            {
+                id: 38, type: "complex", topic: "Teori George Ritzer / Paradigma Perilaku Sosial",
+                question: "Manakah yang merupakan elemen dari Paradigma Perilaku Sosial (Skinner & Homans)?",
+                options: [
+                    "Perilaku individu dipengaruhi oleh ganjaran (reward) dari lingkungan",
+                    "Perilaku berulang dapat dihentikan dengan adanya hukuman (punishment)",
+                    "Menekankan analisis pada tindakan nyata yang teramati",
+                    "Berfokus pada kekuatan gaib yang tak terlihat",
+                    "Menolak observasi perilaku manusia"
+                ],
+                answer: [0, 1, 2],
+                explanation: "Paradigma Perilaku Sosial menekankan aksi nyata teramati, hubungan stimulus-respon, serta mekanisme reward & punishment."
+            },
+            {
+                id: 39, type: "complex", topic: "Teori Talcott Parsons / Fungsi Integration & Latency",
+                question: "Dalam skema AGIL Talcott Parsons, fungsi Integration dan Latency bertugas untuk...",
+                options: [
+                    "Integration: mengatur dan menyatukan hubungan antarkomponen sistem sosial",
+                    "Latency: memelihara pola, nilai, dan norma budaya dalam masyarakat",
+                    "Latency: memberikan dorongan motif bagi anggota masyarakat",
+                    "Integration: menghancurkan aturan hukum negara",
+                    "Latency: menciptakan konflik kelas sosial secara berulang"
+                ],
+                answer: [0, 1, 2],
+                explanation: "Integration bertugas menyatukan koordinasi sistem, sedangkan Latency bertugas memelihara pola nilai budaya dan motivasi."
+            },
+            {
+                id: 40, type: "complex", topic: "Penelitian Sosiologi / Prosedur Penelitian",
+                question: "Langkah-langkah awal yang BENAR dalam merancang penelitian sosiologi adalah...",
+                options: [
+                    "Menentukan topik penelitian dan merumuskan masalah penelitian",
+                    "Studi kepustakaan/tinjauan pustaka materi terkait",
+                    "Merumuskan hipotesis atau pertanyaan penelitian",
+                    "Langsung menulis bab kesimpulan akhir sebelum ke lapangan",
+                    "Memalsukan data sampel populasi"
+                ],
+                answer: [0, 1, 2],
+                explanation: "Prosedur penelitian diawali dengan merumuskan masalah/topik, studi pustaka, dan menyusun hipotesis/pertanyaan riset."
+            },
+
+            // --- 10 BENAR / SALAH (41-50) ---
+            {
+                id: 41, type: "tf", topic: "Sejarah Lahirnya Sosiologi & Auguste Comte",
+                question: "Tentukan kebenaran dari setiap pernyataan mengenai sejarah lahirnya sosiologi berikut!",
+                statements: [
+                    "Auguste Comte dijuluki sebagai Bapak Sosiologi karena mencetuskan nama Sosiologi.",
+                    "Sosiologi lahir di Eropa abad ke-19 sebagai respon atas dampak Revolusi Industri dan Revolusi Prancis.",
+                    "Sebelum memakai nama sosiologi, Comte sempat menyebutnya dengan istilah Fisika Sosial.",
+                    "Ibnu Khaldun menulis kitab Muqaddimah setelah peristiwa Revolusi Industri di Inggris."
+                ],
+                answer: [true, true, true, false],
+                explanation: "Pernyataan 1, 2, dan 3 Benar. Pernyataan 4 Salah karena Ibnu Khaldun hidup abad ke-14 (jauh sebelum Revolusi Industri abad ke-18/19)."
+            },
+            {
+                id: 42, type: "tf", topic: "Teori Émile Durkheim",
+                question: "Tentukan kebenaran dari pernyataan mengenai teori Émile Durkheim berikut!",
+                statements: [
+                    "Fakta sosial bersifat eksternal dan memiliki daya paksa terhadap individu.",
+                    "Solidaritas Mekanik ditemui pada masyarakat industri modern yang memiliki pembagian kerja kompleks.",
+                    "Studi Durkheim tentang bunuh diri (Suicide) menunjukkan bahwa angka bunuh diri dipengaruhi oleh integrasi dan regulasi sosial.",
+                    "Fakta sosial non-material dapat berupa nilai, norma, dan moralitas bersama."
+                ],
+                answer: [true, false, true, true],
+                explanation: "Pernyataan 2 Salah karena Solidaritas Mekanik ada pada masyarakat tradisional (masyarakat modern menganut Solidaritas Organik)."
+            },
+            {
+                id: 43, type: "tf", topic: "Teori Karl Marx",
+                question: "Tentukan kebenaran dari pernyataan mengenai teori kelas sosial Karl Marx berikut!",
+                statements: [
+                    "Kaum proletar adalah kelas pemilik modal dan alat-alat produksi di pabrik.",
+                    "Alienasi terjadi ketika buruh merasa terasing dari produk yang dibuatnya sendiri.",
+                    "Pertentangan kelas sosial antara borjuis dan proletar menurut Marx akan mendorong perubahan masyarakat.",
+                    "Kesadaran kelas terjadi saat buruh menyadari posisi tertindasnya dan bersatu."
+                ],
+                answer: [false, true, true, true],
+                explanation: "Pernyataan 1 Salah karena kaum borjuislah pemilik modal/alat produksi, sedangkan proletar adalah buruh."
+            },
+            {
+                id: 44, type: "tf", topic: "Teori George Ritzer",
+                question: "Tentukan kebenaran dari pernyataan mengenai paradigma sosiologi George Ritzer berikut!",
+                statements: [
+                    "Ritzer membagi sosiologi menjadi Paradigma Fakta Sosial, Definisi Sosial, dan Perilaku Sosial.",
+                    "Egy berangkat sekolah sebelum pukul 07.15 karena takut sanksi aturan sekolah -> Contoh Paradigma Fakta Sosial.",
+                    "Siswi mengenakan gaya jilbab tertentu untuk menampilkan citra identitas modis -> Contoh Paradigma Definisi Sosial.",
+                    "Siswa rajin belajar semata-mata demi mengejar hadiah poin guru -> Contoh Paradigma Metafisis."
+                ],
+                answer: [true, true, true, false],
+                explanation: "Pernyataan 4 Salah karena tindakan mengejar hadiah poin/menghindari hukuman merupakan contoh Paradigma Perilaku Sosial (bukan Metafisis)."
+            },
+            {
+                id: 45, type: "tf", topic: "Teori Talcott Parsons & Harry M. Johnson",
+                question: "Tentukan kebenaran dari pernyataan mengenai teori Parsons dan Johnson berikut!",
+                statements: [
+                    "Talcott Parsons mencetuskan skema AGIL (Adaptation, Goal Attainment, Integration, Latency).",
+                    "Teori Struktural Fungsional memandang masyarakat sebagai sistem bagian yang saling bergantung.",
+                    "Harry M. Johnson menyatakan bahwa sosiologi bersifat kumulatif dan nonetis.",
+                    "Harry M. Johnson mewajibkan sosiolog untuk menghukum masyarakat yang bermoral buruk."
+                ],
+                answer: [true, true, true, false],
+                explanation: "Pernyataan 4 Salah karena sifat nonetis (Johnson) berarti sosiologi tidak bertugas menilai atau menghukum moral baik/buruk."
+            },
+            {
+                id: 46, type: "tf", topic: "Penelitian Sosiologi (Data Kuantitatif & Kualitatif)",
+                question: "Tentukan kebenaran dari pernyataan penggolongan data penelitian berikut!",
+                statements: [
+                    "Data kuantitatif berupa angka numerik yang diolah dengan rumus statistik.",
+                    "Data kualitatif disajikan dalam bentuk narasi kalimat dan deskripsi tematik.",
+                    "Kuesioner pilihan ganda berstruktur biasanya menghasilkan data kualitatif mendalam.",
+                    "Wawancara mendalam dan observasi partisipatif merupakan teknik pengumpulan data kualitatif."
+                ],
+                answer: [true, true, false, true],
+                explanation: "Pernyataan 3 Salah karena kuesioner pilihan ganda berstruktur menghasilkan data kuantitatif."
+            },
+            {
+                id: 47, type: "tf", topic: "Penelitian Sosiologi (Etika Penelitian)",
+                question: "Tentukan kebenaran dari pernyataan etika penelitian sosial berikut!",
+                statements: [
+                    "Informed Consent adalah persetujuan sukarela dari responden setelah memahami tujuan penelitian.",
+                    "Anonymity berarti peneliti wajib mempublikasikan nama terang dan alamat rumah responden di berita.",
+                    "Peneliti tidak boleh memaksa atau mengancam responden agar mau diwawancarai.",
+                    "Menjaga kerahasiaan data pribadi responden merupakan bagian dari standar etika penelitian."
+                ],
+                answer: [true, false, true, true],
+                explanation: "Pernyataan 2 Salah karena Anonymity justru mewajibkan menyamarkan nama asli dan identitas pribadi responden."
+            },
+            {
+                id: 48, type: "tf", topic: "Penelitian Sosiologi (Data Primer & Sekunder)",
+                question: "Tentukan kebenaran dari pernyataan mengenai sumber data penelitian berikut!",
+                statements: [
+                    "Data Primer adalah data yang diperoleh peneliti langsung dari wawancara lapangan.",
+                    "Data Sekunder dapat berupa laporan arsip dokumen, buku teks, atau publikasi data BPS.",
+                    "Hipotesis merupakan hasil akhir penelitian yang tidak boleh diuji lagi.",
+                    "Populasi adalah keseluruhan objek/subjek yang menjadi target generalisasi penelitian."
+                ],
+                answer: [true, true, false, true],
+                explanation: "Pernyataan 3 Salah karena hipotesis adalah dugaan sementara yang wajib diuji kebenarannya melalui pengumpulan data."
+            },
+            {
+                id: 49, type: "tf", topic: "Teori Auguste Comte (Metode Positivisme)",
+                question: "Tentukan kebenaran dari pernyataan mengenai metode positivisme Auguste Comte berikut!",
+                statements: [
+                    "Positivisme meyakini bahwa pengetahuan ilmiah harus didasarkan pada fakta empiris teruji.",
+                    "Comte menyebut metode perbandingan (comparison) untuk membandingkan data antar-masyarakat.",
+                    "Statika sosial mengkaji hukum perubahan dan perkembangan masyarakat.",
+                    "Dinamika sosial mengkaji struktur dan keseimbangan tatanan masyarakat."
+                ],
+                answer: [true, true, false, false],
+                explanation: "Pernyataan 3 & 4 Terbalik: Statika sosial mengkaji tatanan/keseimbangan, sedangkan Dinamika sosial mengkaji perubahan/perkembangan."
+            },
+            {
+                id: 50, type: "tf", topic: "Penelitian Sosiologi (Triangulasi Data)",
+                question: "Tentukan kebenaran dari pernyataan mengenai teknik pengabsahan data penelitian berikut!",
+                statements: [
+                    "Triangulasi sumber dilakukan dengan mengecek data dari beberapa informan yang berbeda.",
+                    "Triangulasi metode dilakukan dengan menggabungkan wawancara, observasi, dan dokumen.",
+                    "Triangulasi data bertugas untuk mengubah data kualitatif menjadi angka statistik otomatis.",
+                    "Uji keabsahan data penting dilakukan agar kesimpulan riset valid dan terpercaya."
+                ],
+                answer: [true, true, false, true],
+                explanation: "Pernyataan 3 Salah karena triangulasi dilakukan untuk memeriksa keabsahan/validitas data, bukan mengonversi data kualitatif jadi angka."
+            }
+        ];
+
+        // Database Soal Sejarah (50 Soal)
+        const sejarahQuestions = [
+            {
+                id: 1, type: "pg", topic: "Pendekatan diakronik dan sinkronik",
+                question: "Seorang sejarawan yang meneliti peristiwa Proklamasi Kemerdekaan 17 Agustus 1945 berfokus pada kondisi sosial, politik, dan suasana kota Jakarta pada hari itu secara mendalam tanpa memperpanjang rentang waktunya. Pendekatan sejarah yang digunakan adalah...",
+                options: ["Diakronik", "Sinkronik", "Kronologis", "Periodisasi", "Kausalitas"],
+                answer: 1,
+                explanation: "Pendekatan sinkronik fokus mengkaji peristiwa dalam ruang yang luas tetapi waktu yang terbatas/sempit untuk melihat struktur dan kondisi secara mendalam."
+            },
+            {
+                id: 2, type: "pg", topic: "Penelitian sejarah",
+                question: "Tahapan pertama dalam metode penelitian sejarah di mana seorang peneliti berburu mencari buku, koran lama, dokumen resmi, dan arsip sejarah dinamakan...",
+                options: ["Heuristik", "Kritik Sumber", "Interpretasi", "Historiografi", "Verifikasi"],
+                answer: 0,
+                explanation: "Heuristik adalah tahap mengumpulkan sumber-sumber sejarah yang relevan dengan topik penelitian."
+            },
+            {
+                id: 3, type: "pg", topic: "Sejarah sebagai peristiwa dan ilmu",
+                question: "Peristiwa Sumpah Pemuda 28 Oktober 1928 hanya terjadi satu kali dan tidak bisa terulang kembali persis sama. Ciri tersebut menunjukkan sejarah sebagai...",
+                options: ["Kisah", "Seni", "Ilmu", "Peristiwa", "Mitos"],
+                answer: 3,
+                explanation: "Sejarah sebagai peristiwa memiliki sifat unik (einmalig), yaitu hanya terjadi satu kali dan tidak pernah terulang persis sama."
+            },
+            {
+                id: 4, type: "pg", topic: "Perubahan & Keberulangan sejarah",
+                question: "Aksi demonstrasi mahasiswa tahun 1966 menuntut Tritura memiliki kesamaan pola gerakan dengan demonstrasi mahasiswa tahun 1998 menuntut Reformasi. Hal ini menunjukkan konsep...",
+                options: ["Kesinambungan", "Perubahan", "Keberulangan", "Perkembangan", "Stagnasi"],
+                answer: 2,
+                explanation: "Keberulangan terjadi jika suatu fenomena masa lalu memiliki pola yang mirip berulang di kemudian hari, walaupun pelaku dan waktunya berbeda."
+            },
+            {
+                id: 5, type: "pg", topic: "Asal usul nenek moyang bangsa Indonesia",
+                question: "Menurut gelombang migrasinya, bangsa Proto Melayu (Melayu Tua) masuk ke Nusantara dengan membawa kebudayaan batu baru yaitu...",
+                options: ["Kapak Perimbas & Kapak Genggam", "Kapak Persegi & Kapak Lonjong", "Nekara & Moko perunggu", "Flakes & Mikrolit", "Kapak Corong & Bejana"],
+                answer: 1,
+                explanation: "Proto Melayu membawa kebudayaan Neolitikum seperti Kapak Persegi (jalur barat) dan Kapak Lonjong (jalur timur)."
+            },
+            {
+                id: 6, type: "pg", topic: "Manfaat & Fungsi sejarah",
+                question: "Membaca kisah perjuangan Jenderal Soedirman membangkitkan rasa patriotisme dan motivasi para pemuda untuk berkarya. Hal ini sesuai dengan fungsi sejarah sebagai...",
+                options: ["Instruktif", "Rekreatif", "Inspiratif", "Edukatif", "Komersial"],
+                answer: 2,
+                explanation: "Fungsi inspiratif sejarah memberikan imajinasi, moral, dan dorongan semangat bagi penerusnya."
+            },
+            {
+                id: 7, type: "pg", topic: "Penulisan sejarah",
+                question: "Tahap akhir penelitian sejarah di mana peneliti mulai merangkai fakta-fakta sejarah menjadi laporan tertulis atau buku cerita sejarah dinamakan...",
+                options: ["Kritik Intern", "Kritik Ekstern", "Interpretasi", "Historiografi", "Heuristik"],
+                answer: 3,
+                explanation: "Historiografi adalah proses penulisan hasil penelitian sejarah secara kronologis dan sistematis."
+            },
+            {
+                id: 8, type: "pg", topic: "Masa Neolitikum s.d Perundagian",
+                question: "Revolusi kebudayaan manusia purba dari pola hidup berpindah-pindah (nomaden/food gathering) menjadi menetap dan bercocok tanam (food producing) terjadi pada zaman...",
+                options: ["Paleolitikum", "Mesolitikum", "Neolitikum", "Megalitikum", "Perundagian"],
+                answer: 2,
+                explanation: "Zaman Neolitikum menandai peralihan besar ketika manusia mulai bercocok tanam dan menetap."
+            },
+            {
+                id: 9, type: "pg", topic: "Deutro Melayu",
+                question: "Di bawah ini suku bangsa di Indonesia yang merupakan keturunan langsung dari gelombang imigrasi Deutro Melayu (Melayu Muda) adalah...",
+                options: ["Suku Dayak & Toraja", "Suku Batak & Nias", "Suku Jawa, Sunda, & Bugis", "Suku Mentawai & Sasak", "Suku Papua & Asmat"],
+                answer: 2,
+                explanation: "Keturunan Deutro Melayu meliput Suku Jawa, Sunda, Bugis, Minang, dan Melayu."
+            },
+            {
+                id: 10, type: "pg", topic: "Kebudayaan Dongson",
+                question: "Kebudayaan logam perunggu yang berkembang di Indonesia banyak mendapat pengaruh dari pusat kebudayaan Dongson yang terletak di...",
+                options: ["India Selatan", "Vietnam Utara", "Tiongkok Selatan", "Thailand", "Myanmar"],
+                answer: 1,
+                explanation: "Kebudayaan Dongson berpusat di lembah Sungai Merah (Vietnam Utara)."
+            },
+            {
+                id: 11, type: "pg", topic: "Manusia, ruang, dan waktu",
+                question: "Manusia berkedudukan sebagai objek sejarah. Arti manusia sebagai objek sejarah adalah...",
+                options: ["Manusia yang merencanakan masa depan", "Manusia yang menulis sejarah", "Manusia yang kisah atau aktivitasnya dikaji dalam sejarah", "Manusia yang mengamati iklim", "Manusia pembatas ruang"],
+                answer: 2,
+                explanation: "Objek sejarah berarti manusia adalah pelaku utama yang tindakan dan kisahnya diteliti."
+            },
+            {
+                id: 12, type: "pg", topic: "Historiografi tradisional & Indonesia sentris",
+                question: "Sudut pandang penulisan sejarah masa Belanda yang bersifat *Nerlandosentris* memiliki kelemahan utama yaitu...",
+                options: ["Terlalu membela rakyat jelata", "Hanya menonjolkan peranan dan kejayaan bangsa Belanda", "Ditulis berdasarkan mitos raja lokal", "Sangat objektif dan ilmiah", "Menanamkan nasionalisme Indonesia"],
+                answer: 1,
+                explanation: "Nerlandosentris memandang sejarah Nusantara hanya dari kacamata kepentingan dan peran penjajah Belanda."
+            },
+            {
+                id: 13, type: "pg", topic: "Situs manusia purba",
+                question: "Situs Sangiran di Jawa Tengah ditetapkan oleh UNESCO sebagai warisan budaya dunia karena...",
+                options: ["Menyimpan candi tertua", "Situs kunci evolusi manusia purba terkaya di dunia", "Pusat kerajaan tertua", "Tempat ditemukannya lukisan goa pertama", "Pusat pembuatan perunggu"],
+                answer: 1,
+                explanation: "Sangiran menyumbang lebih dari separuh temuan fosil manusia purba dunia sehingga diakui UNESCO."
+            },
+            {
+                id: 14, type: "pg", topic: "Jalur rempah masa purba",
+                question: "Komoditas rempah asli dari Kepulauan Maluku yang menjadi buruan utama pedagang dunia pada jalur rempah purba adalah...",
+                options: ["Lada & Kayu Manis", "Pala & Cengkeh", "Jahe & Kunyit", "Kapulaga & Cendana", "Kemukus & Ketumbar"],
+                answer: 1,
+                explanation: "Kepulauan Maluku sangat terkenal sebagai produsen utama pala dan cengkeh."
+            },
+            {
+                id: 15, type: "pg", topic: "Pelayaran masa pra-aksara",
+                question: "Kecanggihan teknologi pelayaran nenek moyang bangsa Indonesia mengarungi lautan lepas didukung oleh...",
+                options: ["Perahu bercadik & navigasi rasi bintang", "Perahu layar mesin", "Kompas magnetik modern", "Kapal besi besar", "Perahu dayung tanpa penyeimbang"],
+                answer: 0,
+                explanation: "Perahu bercadik menjaga keseimbangan di laut, didukung patokan arah rasi bintang."
+            },
+            {
+                id: 16, type: "pg", topic: "Teori asal usul nenek moyang",
+                question: "Teori *Out of Taiwan* menyatakan nenek moyang berasal dari Taiwan. Bukti utama teori ini didasarkan pada kesamaan...",
+                options: ["Fisik & bentuk tengkorak", "Rumpun bahasa Austronesia", "Fosil manusia purba", "Situs candi", "Teknik alat besi"],
+                answer: 1,
+                explanation: "Bukti linguistik menunjukkan bahasa di Nusantara berakar dari rumpun Austronesia dari Taiwan."
+            },
+            {
+                id: 17, type: "pg", topic: "Penelitian manusia purba",
+                question: "Fosil *Pithecanthropus erectus* pertama kali ditemukan di Trinil (Ngawi) pada tahun 1891 oleh peneliti bernama...",
+                options: ["Von Koenigswald", "Eugene Dubois", "Van Rietschoten", "Ter Haar", "Van Heekeren"],
+                answer: 1,
+                explanation: "Eugene Dubois menemukan atap tengkorak dan tulang paha Pithecanthropus erectus di Trinil."
+            },
+            {
+                id: 18, type: "pg", topic: "Hasil budaya praaksara",
+                question: "Bangunan Megalitikum berupa meja batu besar bertiang yang berfungsi untuk meletakkan sesaji dinamakan...",
+                options: ["Menhir", "Dolmen", "Sarkofagus", "Waruga", "Punden Berundak"],
+                answer: 1,
+                explanation: "Dolmen adalah meja batu tempat meletakkan sesaji pemujaan nenek moyang."
+            },
+            {
+                id: 19, type: "pg", topic: "Hasil tradisi lisan",
+                question: "Masyarakat praaksara mewariskan sejarah kelompoknya melalui tradisi lisan dalam bentuk...",
+                options: ["Prasasti batu", "Mitos, legenda, & dongeng", "Daun lontar", "Babad & Kronik", "Dokumen tertulis"],
+                answer: 1,
+                explanation: "Sebelum mengenal tulisan, sejarah diturunkan lisan lewat mitos, legenda, dan cerita rakyat."
+            },
+            {
+                id: 20, type: "pg", topic: "Pendekatan diakronik dan sinkronik",
+                question: "Pendekatan diakronik dalam sejarah menekankan pada dimensi...",
+                options: ["Ruang yang luas", "Waktu yang memanjang/kronologis", "Analisis sosiologis mendalam", "Struktur masyarakat", "Kondisi ekonomi sewaktu"],
+                answer: 1,
+                explanation: "Diakronik memanjang dalam waktu dan menyempit dalam ruang (melihat perkembangan dari waktu ke waktu)."
+            },
+            {
+                id: 21, type: "pg", topic: "Penelitian sejarah",
+                question: "Pengujian keaslian bahan fisik dokumen (kertas, tinta, stempel) dalam kritik sumber dinamakan...",
+                options: ["Kritik Intern", "Kritik Ekstern", "Heuristik", "Historiografi", "Interpretasi"],
+                answer: 1,
+                explanation: "Kritik ekstern menguji keaslian fisik sumber sejarah (otentisitas)."
+            },
+            {
+                id: 22, type: "pg", topic: "Situs manusia purba",
+                question: "Fosil manusia purba tertua di Pulau Jawa yang ditemukan di Perning, Mojokerto adalah...",
+                options: ["Pithecanthropus erectus", "Homo soloensis", "Pithencanthropus mojokertensis", "Homo floresiensis", "Meganthropus paleojavanicus"],
+                answer: 2,
+                explanation: "Pithecanthropus mojokertensis ditemukan di Perning Mojokerto oleh Von Koenigswald."
+            },
+            {
+                id: 23, type: "pg", topic: "Kebudayaan Dongson",
+                question: "Salah satu peninggalan perunggu berbentuk genderang besar yang digunakan untuk upacara memanggil hujan adalah...",
+                options: ["Kapak Perimbas", "Nekara", "Menhir", "Sarkofagus", "Flakes"],
+                answer: 1,
+                explanation: "Nekara perunggu berfungsi ritual, salah satunya untuk pemanggilan hujan."
+            },
+            {
+                id: 24, type: "pg", topic: "Historiografi Indonesia sentris",
+                question: "Pelopor penulisan historiografi Indonesia-sentris yang kritis dan ilmiah adalah...",
+                options: ["Sartono Kartodirdjo", "Yamin", "Sukarno", "Raffles", "Snouck Hurgronje"],
+                answer: 0,
+                explanation: "Prof. Sartono Kartodirdjo dikenal sebagai bapak historiografi modern Indonesia-sentris."
+            },
+            {
+                id: 25, type: "pg", topic: "Masa Neolitikum s.d Perundagian",
+                question: "Zaman di mana manusia sudah memiliki keahlian khusus (pertukangan) untuk mengolah logam disebut zaman...",
+                options: ["Paleolitikum", "Mesolitikum", "Neolitikum", "Perundagian", "Megalitikum"],
+                answer: 3,
+                explanation: "Perundagian berasal dari kata 'undagi' yang berarti golongan ahli/terampil membuat benda logam."
+            },
+
+            // --- 15 PILIHAN GANDA KOMPLEKS (26-40) ---
+            {
+                id: 26, type: "complex", topic: "Pendekatan diakronik dan sinkronik",
+                question: "Manakah pernyataan di bawah ini yang MERUPAKAN ciri-ciri pendekatan sinkronik dalam sejarah?",
+                options: [
+                    "Kajiannya memanjang dalam waktu",
+                    "Kajiannya meluas dalam ruang",
+                    "Fokus mengkaji struktur dan sistem pada satu waktu tertentu",
+                    "Menjelaskan kronologi peristiwa dari tahun ke tahun",
+                    "Tidak mengutamakan urutan waktu"
+                ],
+                answer: [1, 2, 4],
+                explanation: "Sinkronik berkarakteristik: meluas dalam ruang, berfokus pada struktur/sistem di waktu tertentu, dan tidak terlalu mementingkan urutan waktu."
+            },
+            {
+                id: 27, type: "complex", topic: "Penelitian sejarah",
+                question: "Manakah yang termasuk ke dalam sumber primer dalam penelitian sejarah?",
+                options: [
+                    "Naskah asli teks Proklamasi tulisan tangan Soekarno",
+                    "Buku pelajaran Sejarah SMA terbitan 2023",
+                    "Foto autentik peristiwa Sumpah Pemuda 1928",
+                    "Artikel jurnal analisis sejarawan masa kini",
+                    "Wawancara langsung dengan pelaku sejarah yang masih hidup"
+                ],
+                answer: [0, 2, 4],
+                explanation: "Sumber primer berasal dari zaman peristiwa tersebut terjadi (naskah asli, foto sezaman, wawancara pelaku)."
+            },
+            {
+                id: 28, type: "complex", topic: "Sejarah sebagai peristiwa dan ilmu",
+                question: "Ciri-ciri utama sejarah apabila dipelajari sebagai ilmu adalah...",
+                options: [
+                    "Memiliki objek kajian berupa aktivitas manusia di masa lalu",
+                    "Bersifat rekaan atau berdasarkan imajinasi pengarang",
+                    "Memiliki metode penelitian yang sistematis",
+                    "Memiliki teori dan generalisasi",
+                    "Tidak dapat diuji kebenarannya"
+                ],
+                answer: [0, 2, 3],
+                explanation: "Sejarah sebagai ilmu memiliki objek, metode, bersifat empiris, serta memiliki teori & generalisasi."
+            },
+            {
+                id: 29, type: "complex", topic: "Asal usul nenek moyang bangsa Indonesia",
+                question: "Pernyataan yang BENAR mengenai perbedaan Proto Melayu dan Deutro Melayu adalah...",
+                options: [
+                    "Proto Melayu datang lebih awal dibanding Deutro Melayu",
+                    "Deutro Melayu membawa kebudayaan logam (perunggu/besi)",
+                    "Proto Melayu membawa kebudayaan perunggu",
+                    "Suku Jawa dan Bugis termasuk keturunan Deutro Melayu",
+                    "Suku Dayak termasuk keturunan Deutro Melayu"
+                ],
+                answer: [0, 1, 3],
+                explanation: "Proto Melayu (batu baru) masuk lebih dulu (~1500 SM). Deutro Melayu masuk belakangan (~500 SM) membawa logam, keturunannya Jawa, Bugis, Sunda."
+            },
+            {
+                id: 30, type: "complex", topic: "Masa Neolitikum s.d Perundagian",
+                question: "Hasil kebudayaan manusia pada masa Mesolitikum (Batu Tengah) antara lain...",
+                options: [
+                    "Kjokkenmoddinger (sampah dapur dari kulit kerang)",
+                    "Abris Sous Roche (goa tempat tinggal sementara)",
+                    "Kapak Persegi",
+                    "Nekara Perunggu",
+                    "Flakes & Alat Tulang Sampung"
+                ],
+                answer: [0, 1, 4],
+                explanation: "Mesolitikum khas dengan Kjokkenmoddinger, Abris Sous Roche, dan kebudayaan Sampung Bone Culture/Flakes."
+            },
+            {
+                id: 31, type: "complex", topic: "Historiografi tradisional, historiografi Indonesia sentris",
+                question: "Ciri-ciri dari historiografi tradisional (babad/hikayat) adalah...",
+                options: [
+                    "Istana-sentris (berpusat pada kisah kehidupan raja/istana)",
+                    "Bersifat Regio-sentris (kedaerahan)",
+                    "Sangat kritis dan mengutamakan fakta empiris",
+                    "Banyak mengandung unsur mitos dan legitimasi kekuasaan",
+                    "Menggunakan analisis sosiologi modern"
+                ],
+                answer: [0, 1, 3],
+                explanation: "Historiografi tradisional berpusat pada kerajaan (istana-sentris), kedaerahan, serta diwarnai mitos/feodalisme."
+            },
+            {
+                id: 32, type: "complex", topic: "Situs manusia purba",
+                question: "Manakah lokasi di Indonesia yang terkenal sebagai tempat penemuan fosil manusia purba?",
+                options: [
+                    "Sangiran (Jawa Tengah)",
+                    "Trinil (Jawa Timur)",
+                    "Liang Bua (Flores)",
+                    "Trowulan (Mojokerto)",
+                    "Candi Prambanan"
+                ],
+                answer: [0, 1, 2],
+                explanation: "Sangiran, Trinil, dan Liang Bua (tempat Homo floresiensis) adalah situs utama fosil manusia purba."
+            },
+            {
+                id: 33, type: "complex", topic: "Jalur rempah masa purba",
+                question: "Faktor yang menyebabkan rempah-rempah Nusantara menjadi komoditas bernilai tinggi di dunia purba adalah...",
+                options: [
+                    "Digunakan sebagai bahan pengawet makanan & obat-obatan",
+                    "Menjadi simbol status sosial & kehangatan di Eropa/Timur Tengah",
+                    "Tanaman rempah mudah tumbuh di mana saja di Eropa",
+                    "Hanya tumbuh subur di wilayah iklim tropis Nusantara",
+                    "Harganya selalu sangat murah"
+                ],
+                answer: [0, 1, 3],
+                explanation: "Rempah sulit tumbuh di luar Nusantara tropis, berguna untuk obat/pengawet, dan jadi simbol status tinggi."
+            },
+            {
+                id: 34, type: "complex", topic: "Teori2 asal usul nenek moyang",
+                question: "Teori-teori utama mengenai asal-usul nenek moyang bangsa Indonesia meliputi...",
+                options: [
+                    "Teori Yunan",
+                    "Teori Nusantara",
+                    "Teori Out of Taiwan",
+                    "Teori Out of Atlantis",
+                    "Teori Out of Mesopotamia"
+                ],
+                answer: [0, 1, 2],
+                explanation: "Teori akademis utama yang populer dan diakui adalah Teori Yunan, Teori Nusantara (Lokal), dan Teori Out of Taiwan."
+            },
+            {
+                id: 35, type: "complex", topic: "Hasil budaya masa praaksara",
+                question: "Berikut ini yang merupakan peninggalan bangunan dari zaman Megalitikum adalah...",
+                options: [
+                    "Menhir (tugu batu pemujaan)",
+                    "Punden Berundak",
+                    "Sarkofagus (keranda batu)",
+                    "Kapak Corong",
+                    "Candi Borobudur"
+                ],
+                answer: [0, 1, 2],
+                explanation: "Menhir, Punden Berundak, dan Sarkofagus adalah bangunan batu besar (Megalitikum)."
+            },
+            {
+                id: 36, type: "complex", topic: "Kebudayaan Dongson",
+                question: "Benda-benda hasil kebudayaan logam perunggu Dongson di Indonesia antara lain...",
+                options: [
+                    "Nekara dan Moko",
+                    "Kapak Corong (Kapak Sepatu)",
+                    "Bejana Perunggu",
+                    "Kapak Perimbas dari batu",
+                    "Prasasti batu bertulis"
+                ],
+                answer: [0, 1, 2],
+                explanation: "Nekara/Moko, Kapak Corong, dan Bejana Perunggu merupakan artefak khas perunggu Dongson."
+            },
+            {
+                id: 37, type: "complex", topic: "Manfaat belajar sejarah, fungsi sejarah",
+                question: "Manfaat mempelajari ilmu sejarah bagi kehidupan peserta didik adalah...",
+                options: [
+                    "Memberikan kesadaran waktu & kebiasaan berpikir kritis",
+                    "Menjadi petunjuk dalam menghadapi masalah masa kini",
+                    "Menghafal nama tokoh tanpa memahami makna",
+                    "Melatih sikap bijaksana dari pengalaman masa lalu",
+                    "Mengulang kesalahan yang sama di masa depan"
+                ],
+                answer: [0, 1, 3],
+                explanation: "Sejarah melatih berpikir kritis, bijaksana (edukatif), dan memberikan kesadaran waktu."
+            },
+            {
+                id: 38, type: "complex", topic: "Hasil Tradisi lisan masa pra aksara",
+                question: "Bentuk-bentuk tradisi lisan yang ada di masyarakat Nusantara meliputi...",
+                options: [
+                    "Mitos (cerita kepercayaan gaib)",
+                    "Legenda (cerita asal-usul tempat)",
+                    "Dongeng (cerita khayalan/fabel)",
+                    "Prasasti Yupa",
+                    "Dokumen kearsipan"
+                ],
+                answer: [0, 1, 2],
+                explanation: "Mitos, legenda, dan dongeng merupakan wujud folklor/tradisi lisan."
+            },
+            {
+                id: 39, type: "complex", topic: "Penelitian Manusia purba",
+                question: "Tokoh-tokoh peneliti asing yang berjasa menemukan fosil manusia purba di Indonesia adalah...",
+                options: [
+                    "Eugene Dubois",
+                    "G.H.R. von Koenigswald",
+                    "Ter Haar",
+                    "Cornelis de Houtman",
+                    "Jan Pieterszoon Coen"
+                ],
+                answer: [0, 1, 2],
+                explanation: "Dubois, Von Koenigswald, dan Ter Haar adalah para peneliti paleoantropologi Nusantara."
+            },
+            {
+                id: 40, type: "complex", topic: "Perubahan, Perkembangan, keberulangan dlm peristiwa sejarah",
+                question: "Manakah yang TERMASUK dalam konsep dinamika waktu sejarah menurut Kuntowijoyo?",
+                options: [
+                    "Perkembangan",
+                    "Kesinambungan",
+                    "Keberulangan",
+                    "Stagnasi Total",
+                    "Kemunduran Absolut"
+                ],
+                answer: [0, 1, 2],
+                explanation: "Konsep waktu Kuntowijoyo mencakup Perkembangan, Kesinambungan, Keberulangan, dan Perubahan."
+            },
+
+            // --- 10 BENAR / SALAH (41-50) ---
+            {
+                id: 41, type: "tf", topic: "Pendekatan diakronik dan sinkronik",
+                question: "Tentukan kebenaran dari setiap pernyataan berikut mengenai konsep diakronik dan sinkronik!",
+                statements: [
+                    "Pendekatan diakronik mengkaji peristiwa sejarah secara memanjang dalam waktu.",
+                    "Pendekatan sinkronik berfokus pada struktur sosial dan kondisi mendalam di satu rentang waktu.",
+                    "Studi diakronik tidak memperhatikan urutan kronologis waktu.",
+                    "Kajian sinkronik memuat analisis lintas ilmu sosial seperti sosiologi dan ekonomi."
+                ],
+                answer: [true, true, false, true],
+                explanation: "Diakronik memanjang dalam waktu dan memperhatikan kronologi. Sinkronik meluas dalam ruang (menggunakan ilmu sosial) dan berfokus pada satu waktu tertentu."
+            },
+            {
+                id: 42, type: "tf", topic: "Penelitian sejarah",
+                question: "Tentukan kebenaran dari pernyataan berikut mengenai metode penelitian sejarah!",
+                statements: [
+                    "Kritik intern bertujuan untuk menguji kredibilitas isi informasi dokumen.",
+                    "Kritik ekstern dilakukan untuk mengecek fisik bahan seperti tinta dan kertas dokumen.",
+                    "Tahapan heuristik dilakukan setelah sejarawan selesai menulis historiografi.",
+                    "Interpretasi adalah proses menetapkan makna dan keterkaitan antarfakta sejarah."
+                ],
+                answer: [true, true, false, true],
+                explanation: "Heuristik adalah tahap awal (pengumpulan sumber). Kritik intern menguji isi, kritik ekstern menguji fisik, dan interpretasi menafsirkan keterkaitan fakta."
+            },
+            {
+                id: 43, type: "tf", topic: "Masa Neolitikum s.d Perundagian",
+                question: "Tentukan kebenaran dari pernyataan berikut mengenai kehidupan masyarakat praaksara!",
+                statements: [
+                    "Masyarakat Paleolitikum hidup menetap di desa-desa pertanian.",
+                    "Perubahan dari food gathering ke food producing terjadi pada masa Neolitikum.",
+                    "Kjokkenmoddinger merupakan tumpukan sampah dapur dari kerang pada masa Mesolitikum.",
+                    "Zaman Perundagian ditandai dengan munculnya pertukangan/keahlian khusus membuat benda logam."
+                ],
+                answer: [false, true, true, true],
+                explanation: "Manusia Paleolitikum masih berburu & nomaden (belum menetap). Neolitikum mulai food producing, Mesolitikum menghasilkan Kjokkenmoddinger, dan Perundagian merupakan zaman logam."
+            },
+            {
+                id: 44, type: "tf", topic: "Deutro melayu",
+                question: "Tentukan kebenaran dari pernyataan berikut mengenai migrasi Deutro Melayu!",
+                statements: [
+                    "Deutro Melayu masuk ke Indonesia membawa kebudayaan logam perunggu Dongson.",
+                    "Suku Jawa, Sunda, dan Bugis merupakan keturunan dari bangsa Deutro Melayu.",
+                    "Deutro Melayu tiba di Nusantara jauh lebih awal dibandingkan Proto Melayu.",
+                    "Alat khas kebudayaan logam yang dibawa antara lain Nekara dan Kapak Corong."
+                ],
+                answer: [true, true, false, true],
+                explanation: "Deutro Melayu tiba sekitar 500 SM (setelah Proto Melayu 1500 SM) dengan membawa kebudayaan perunggu Dongson (Nekara, Kapak Corong)."
+            },
+            {
+                id: 45, type: "tf", topic: "Manusia, ruang, dan waktu",
+                question: "Tentukan kebenaran dari pernyataan berikut tentang unsur utama dalam sejarah!",
+                statements: [
+                    "Manusia berkedudukan sebagai pelaku utama (subjek dan objek) peristiwa sejarah.",
+                    "Ruang (spasial) merupakan tempat terjadinya berbagai peristiwa dalam lintasan waktu.",
+                    "Waktu (temporal) memastikan bahwa sejarah memiliki batasan kapan peristiwa itu berlangsung.",
+                    "Peristiwa sejarah dapat dipisahkan secara total dari dimensi ruang dan waktu."
+                ],
+                answer: [true, true, true, false],
+                explanation: "Manusia, ruang, dan waktu merupakan 3 unsur utama sejarah yang terikat satu sama lain dan tidak bisa dipisahkan."
+            },
+            {
+                id: 46, type: "tf", topic: "Historiografi tradisional & Indonesia sentris",
+                question: "Tentukan kebenaran dari pernyataan berikut tentang corak historiografi di Indonesia!",
+                statements: [
+                    "Historiografi tradisional bersifat Istana-sentris dan banyak mengandung mitos.",
+                    "Historiografi Kolonial berfokus pada sudut pandang perjuangan rakyat lokal Nusantara.",
+                    "Historiografi Indonesia-Sentris menempatkan rakyat Indonesia sebagai pemeran utama.",
+                    "Prof. Sartono Kartodirdjo adalah salah satu pelopor penulisan historiografi Indonesia modern."
+                ],
+                answer: [true, false, true, true],
+                explanation: "Historiografi Kolonial bersifat Nerlandosentris (berfokus pada kepentingan Belanda), sedangkan historiografi Indonesia-Sentris menonjolkan peran bangsa Indonesia."
+            },
+            {
+                id: 47, type: "tf", topic: "Situs manusia purba",
+                question: "Tentukan kebenaran dari pernyataan berikut mengenai situs fosil di Indonesia!",
+                statements: [
+                    "Situs Sangiran ditetapkan oleh UNESCO sebagai warisan budaya dunia.",
+                    "Fosil Homo floresiensis ditemukan di Goa Liang Bua, Pulau Flores.",
+                    "Fosil Pithecanthropus erectus pertama kali ditemukan oleh Eugene Dubois di Trinil.",
+                    "Seluruh penemuan manusia purba di Jawa berasal dari zaman Megalitikum modern."
+                ],
+                answer: [true, true, true, false],
+                explanation: "Penemuan fosil manusia purba berasal dari zaman Pleistoksen (Praaksara tua), bukan zaman Megalitikum modern."
+            },
+            {
+                id: 48, type: "tf", topic: "Jalur rempah masa purba",
+                question: "Tentukan kebenaran dari pernyataan berikut mengenai Jalur Rempah purba!",
+                statements: [
+                    "Kepulauan Maluku merupakan produsen utama rempah Pala dan Cengkeh dunia.",
+                    "Jalur rempah purba hanya menghubungkan antarpulau lokal dan tidak pernah sampai ke luar Nusantara.",
+                    "Rempah-rempah digunakan di Eropa/Timur Tengah sebagai pengawet makanan dan obat-obatan.",
+                    "Perdagangan rempah mendorong lahirnya pelabuhan-pelabuhan niaga strategis di Nusantara."
+                ],
+                answer: [true, false, true, true],
+                explanation: "Jalur rempah merupakan jaringan rute maritim dunia yang menghubungkan Nusantara dengan Asia, Arab, hingga Eropa."
+            },
+            {
+                id: 49, type: "tf", topic: "Ilmu dan teknologi pelayaran masa pra-aksara",
+                question: "Tentukan kebenaran dari pernyataan berikut mengenai teknologi maritim praaksara!",
+                statements: [
+                    "Cadik pada perahu kuno berfungsi sebagai penyeimbang agar perahu tidak mudah terbalik.",
+                    "Nenek moyang Nusantara memanfaatkan ilmu perbintangan (rasi bintang) sebagai navigasi arah laut.",
+                    "Masyarakat praaksara berlayar mengarungi samudra mengandalkan mesin uap sederhana.",
+                    "Nenek moyang bangsa Indonesia dikenal sebagai pelaut andal di Samudra Hindia dan Pasifik."
+                ],
+                answer: [true, true, false, true],
+                explanation: "Masyarakat praaksara memanfaatkan perahu bercadik dan angin/rasi bintang, belum mengenal mesin uap."
+            },
+            {
+                id: 50, type: "tf", topic: "Hasil budaya masa praaksara",
+                question: "Tentukan kebenaran dari pernyataan berikut mengenai benda peninggalan praaksara!",
+                statements: [
+                    "Dolmen adalah meja batu tempat meletakkan sesaji untuk arwah nenek moyang.",
+                    "Menhir merupakan tugu batu tunggal yang didirikan untuk pemujaan roh leluhur.",
+                    "Sarkofagus berbentuk keranda/peti jenazah dari batu yang memiliki tutup.",
+                    "Punden berundak merupakan bangunan pemujaan bertingkat yang menjadi cikal bakal arsitektur candi."
+                ],
+                answer: [true, true, true, true],
+                explanation: "Semua pernyataan mengenai fungsi Dolmen, Menhir, Sarkofagus, dan Punden Berundak pada zaman Megalitikum tersebut adalah benar."
+            }
+        ];
+
+        // Global State
+        let currentSubject = ''; // 'sosiologi' | 'sejarah'
+        let studentName = '';
+        let currentQuestionsData = [];
+        let randomizedQuestions = [];
+        let currentQuestionIndex = 0;
+        let userAnswers = [];
+        let userDoubts = [];
+        let timerSeconds = 90 * 60;
+        let timerInterval = null;
+
+        // DOM Elements
+        const menuView = document.getElementById('menu-view');
+        const quizView = document.getElementById('quiz-view');
+        const resultView = document.getElementById('result-view');
+        const studentNameInput = document.getElementById('student-name-input');
+        const nameErrorMsg = document.getElementById('name-error-msg');
+        const btnSelectSosiologi = document.getElementById('btn-select-sosiologi');
+        const btnSelectSejarah = document.getElementById('btn-select-sejarah');
+
+        const headerBadge = document.getElementById('header-badge');
+        const headerTitle = document.getElementById('header-title');
+        const headerSubtitle = document.getElementById('header-subtitle');
+        const timerBox = document.getElementById('timer-box');
+        const timerDisplay = document.getElementById('timer-display');
+        const quizParticipantName = document.getElementById('quiz-participant-name');
+        const legendAnswered = document.getElementById('legend-answered');
+
+        const questionNumEl = document.getElementById('current-question-num');
+        const qNumBadge = document.getElementById('q-num-badge');
+        const topicTagEl = document.getElementById('topic-tag');
+        const questionTextEl = document.getElementById('question-text');
+        const questionTypeBadge = document.getElementById('question-type-badge');
+        const typeInstruction = document.getElementById('type-instruction');
+        const optionsContainer = document.getElementById('options-container');
+
+        const raguCheckbox = document.getElementById('ragu-checkbox');
+        const btnClearChoice = document.getElementById('btn-clear-choice');
+        const btnPrev = document.getElementById('btn-prev');
+        const btnNext = document.getElementById('btn-next');
+        const btnFinish = document.getElementById('btn-finish');
+        const btnSubmitQuiz = document.getElementById('btn-submit-quiz');
+
+        const confirmModal = document.getElementById('confirm-modal');
+        const btnModalCancel = document.getElementById('btn-modal-cancel');
+        const btnModalConfirm = document.getElementById('btn-modal-confirm');
+
+        const btnRestart = document.getElementById('btn-restart');
+        const btnBackMenu = document.getElementById('btn-back-menu');
+        const navGrid = document.getElementById('nav-grid');
+
+        // Theme Toggle Logic
+        const themeToggleBtn = document.getElementById('theme-toggle');
+        const themeToggleDarkIcon = document.getElementById('theme-toggle-dark-icon');
+        const themeToggleLightIcon = document.getElementById('theme-toggle-light-icon');
+
+        if (localStorage.getItem('color-theme') === 'dark' || (!('color-theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+            themeToggleLightIcon.classList.remove('hidden');
+        } else {
+            document.documentElement.classList.remove('dark');
+            themeToggleDarkIcon.classList.remove('hidden');
+        }
+
+        themeToggleBtn.addEventListener('click', function() {
+            themeToggleDarkIcon.classList.toggle('hidden');
+            themeToggleLightIcon.classList.toggle('hidden');
+            if (document.documentElement.classList.contains('dark')) {
+                document.documentElement.classList.remove('dark');
+                localStorage.setItem('color-theme', 'light');
+            } else {
+                document.documentElement.classList.add('dark');
+                localStorage.setItem('color-theme', 'dark');
+            }
+        });
+
+        // Helper Fisher-Yates Shuffle
+        function shuffleArray(array) {
+            const arr = [...array];
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+            return arr;
+        }
+
+        // Action Menu Select Subject
+        btnSelectSosiologi.addEventListener('click', () => startSubjectQuiz('sosiologi'));
+        btnSelectSejarah.addEventListener('click', () => startSubjectQuiz('sejarah'));
+
+        function startSubjectQuiz(subject) {
+            const val = studentNameInput.value.trim();
+            if (!val) {
+                nameErrorMsg.classList.remove('hidden');
+                studentNameInput.focus();
+                return;
+            }
+            nameErrorMsg.classList.add('hidden');
+            studentName = val;
+            currentSubject = subject;
+
+            if (currentSubject === 'sosiologi') {
+                currentQuestionsData = sosiologiQuestions;
+                headerBadge.textContent = 'SOS';
+                headerBadge.className = 'w-10 h-10 rounded-lg bg-sky-600 flex items-center justify-center text-white font-bold text-base shadow-md transition-colors';
+                headerTitle.textContent = 'ASAS Sosiologi Kelas X (Fase E)';
+                headerSubtitle.textContent = '50 Soal • PG, PG Kompleks & Benar/Salah (4 Pernyataan)';
+                qNumBadge.className = 'text-xs font-semibold px-2.5 py-1 rounded bg-sky-100 dark:bg-sky-900/60 text-sky-800 dark:text-sky-300';
+                btnNext.className = 'px-5 py-2.5 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-sm font-semibold transition-colors flex items-center gap-2 shadow-sm';
+                legendAnswered.className = 'w-3 h-3 rounded bg-sky-600 inline-block';
+            } else {
+                currentQuestionsData = sejarahQuestions;
+                headerBadge.textContent = 'SEJ';
+                headerBadge.className = 'w-10 h-10 rounded-lg bg-blue-600 flex items-center justify-center text-white font-bold text-base shadow-md transition-colors';
+                headerTitle.textContent = 'ASAS Sejarah Indonesia Kelas X';
+                headerSubtitle.textContent = '50 Soal • PG, PG Kompleks & Benar/Salah';
+                qNumBadge.className = 'text-xs font-semibold px-2.5 py-1 rounded bg-blue-100 dark:bg-blue-900/60 text-blue-800 dark:text-blue-300';
+                btnNext.className = 'px-5 py-2.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold transition-colors flex items-center gap-2 shadow-sm';
+                legendAnswered.className = 'w-3 h-3 rounded bg-blue-600 inline-block';
+            }
+
+            quizParticipantName.textContent = studentName;
+            setupRandomizedQuestions();
+
+            menuView.classList.add('hidden');
+            resultView.classList.add('hidden');
+            quizView.classList.remove('hidden');
+            quizView.classList.add('grid');
+            timerBox.classList.remove('hidden');
+            timerBox.classList.add('flex');
+
+            currentQuestionIndex = 0;
+            timerSeconds = 90 * 60;
+            renderNavGrid();
+            loadQuestion(0);
+            startTimer();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function setupRandomizedQuestions() {
+            const shuffledRaw = shuffleArray(currentQuestionsData);
+            randomizedQuestions = shuffledRaw.map(q => {
+                if (q.type === 'tf') {
+                    return { ...q };
+                }
+
+                const indexedOptions = q.options.map((opt, idx) => ({
+                    originalIndex: idx,
+                    text: opt
+                }));
+
+                const shuffledOptions = shuffleArray(indexedOptions);
+
+                let newAnswer;
+                if (q.type === 'pg') {
+                    newAnswer = shuffledOptions.findIndex(item => item.originalIndex === q.answer);
+                } else if (q.type === 'complex') {
+                    newAnswer = [];
+                    shuffledOptions.forEach((item, newIdx) => {
+                        if (q.answer.includes(item.originalIndex)) {
+                            newAnswer.push(newIdx);
+                        }
+                    });
+                }
+
+                return {
+                    ...q,
+                    options: shuffledOptions.map(item => item.text),
+                    answer: newAnswer
+                };
+            });
+
+            userAnswers = new Array(randomizedQuestions.length).fill(null);
+            userDoubts = new Array(randomizedQuestions.length).fill(false);
+        }
+
+        function startTimer() {
+            if (timerInterval) clearInterval(timerInterval);
+            timerInterval = setInterval(() => {
+                if (timerSeconds <= 0) {
+                    clearInterval(timerInterval);
+                    finishQuiz();
+                } else {
+                    timerSeconds--;
+                    updateTimerDisplay();
+                }
+            }, 1000);
+        }
+
+        function updateTimerDisplay() {
+            const minutes = Math.floor(timerSeconds / 60);
+            const seconds = timerSeconds % 60;
+            timerDisplay.textContent = `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+        }
+
+        function renderNavGrid() {
+            navGrid.innerHTML = '';
+            randomizedQuestions.forEach((q, index) => {
+                const btn = document.createElement('button');
+                btn.className = getNavButtonClass(index);
+                btn.textContent = index + 1;
+                btn.addEventListener('click', () => {
+                    currentQuestionIndex = index;
+                    loadQuestion(currentQuestionIndex);
+                });
+                navGrid.appendChild(btn);
+            });
+        }
+
+        function getNavButtonClass(index) {
+            let base = "h-8 w-full rounded-md text-xs font-semibold flex items-center justify-center transition-all border ";
+            const activeRing = currentSubject === 'sosiologi' ? 'ring-sky-500' : 'ring-blue-500';
+            const bgAns = currentSubject === 'sosiologi' ? 'bg-sky-600 border-sky-700' : 'bg-blue-600 border-blue-700';
+
+            if (index === currentQuestionIndex) {
+                base += `ring-2 ${activeRing} ring-offset-1 dark:ring-offset-gray-800 `;
+            }
+            if (userDoubts[index]) {
+                return base + "bg-yellow-500 text-white border-yellow-600";
+            }
+            const ans = userAnswers[index];
+            const hasAns = ans !== null && (Array.isArray(ans) ? ans.length > 0 : true);
+            if (hasAns) {
+                return base + `${bgAns} text-white`;
+            } else {
+                return base + "bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 border-gray-200 dark:border-gray-600 hover:bg-gray-200 dark:hover:bg-gray-600";
+            }
+        }
+
+        function loadQuestion(index) {
+            const q = randomizedQuestions[index];
+            questionNumEl.textContent = index + 1;
+            topicTagEl.textContent = `${currentSubject === 'sosiologi' ? 'Sub-Materi' : 'Topik'}: ${q.topic}`;
+            questionTextEl.textContent = q.question;
+
+            const primaryColorText = currentSubject === 'sosiologi' ? 'text-sky-600 dark:text-sky-400' : 'text-blue-600 dark:text-blue-400';
+
+            if (q.type === 'pg') {
+                questionTypeBadge.textContent = "Pilihan Ganda";
+                questionTypeBadge.className = "text-xs font-semibold px-2.5 py-1 rounded bg-purple-100 dark:bg-purple-900/60 text-purple-800 dark:text-purple-300";
+                typeInstruction.classList.add('hidden');
+            } else if (q.type === 'complex') {
+                questionTypeBadge.textContent = "PG Kompleks";
+                questionTypeBadge.className = "text-xs font-semibold px-2.5 py-1 rounded bg-amber-100 dark:bg-amber-900/60 text-amber-800 dark:text-amber-300";
+                typeInstruction.textContent = "* Pilih semua jawaban yang benar (bisa 2 atau 3 opsi).";
+                typeInstruction.className = `text-xs font-semibold ${primaryColorText} mb-4`;
+                typeInstruction.classList.remove('hidden');
+            } else {
+                questionTypeBadge.textContent = "Benar / Salah (4 Pernyataan)";
+                questionTypeBadge.className = "text-xs font-semibold px-2.5 py-1 rounded bg-emerald-100 dark:bg-emerald-900/60 text-emerald-800 dark:text-emerald-300";
+                typeInstruction.textContent = "* Tentukan status BENAR atau SALAH pada setiap nomor pernyataan di bawah.";
+                typeInstruction.className = `text-xs font-semibold ${primaryColorText} mb-4`;
+                typeInstruction.classList.remove('hidden');
+            }
+
+            optionsContainer.innerHTML = '';
+            const labels = ['A', 'B', 'C', 'D', 'E'];
+
+            if (q.type === 'pg') {
+                q.options.forEach((opt, optIdx) => {
+                    const isSelected = userAnswers[index] === optIdx;
+                    const optBtn = document.createElement('div');
+                    const activeBorder = currentSubject === 'sosiologi' ? 'border-sky-600 bg-sky-50/70 dark:bg-sky-950/40 text-sky-900 dark:text-sky-100' : 'border-blue-600 bg-blue-50/70 dark:bg-blue-950/40 text-blue-900 dark:text-blue-100';
+                    const activeBadge = currentSubject === 'sosiologi' ? 'bg-sky-600 text-white' : 'bg-blue-600 text-white';
+
+                    optBtn.className = `group flex items-center p-3.5 rounded-xl border cursor-pointer transition-all ${
+                        isSelected 
+                            ? `${activeBorder} shadow-sm` 
+                            : 'border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 hover:border-gray-300 dark:hover:border-gray-600 hover:bg-gray-50/50 dark:hover:bg-gray-750'
+                    }`;
+
+                    optBtn.innerHTML = `
+                        <div class="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-bold mr-3 transition-colors ${
+                            isSelected ? activeBadge : 'bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300 group-hover:bg-gray-200 dark:group-hover:bg-gray-600'
+                        }">
+                            ${labels[optIdx]}
+                        </div>
+                        <div class="text-sm font-medium text-gray-800 dark:text-gray-200 flex-grow">${opt}</div>
+                    `;
+
+                    optBtn.addEventListener('click', () => {
+                        userAnswers[index] = optIdx;
+                        loadQuestion(index);
+                        renderNavGrid();
+                    });
+                    optionsContainer.appendChild(optBtn);
+                });
+            } else if (q.type === 'tf') {
+                if (!Array.isArray(userAnswers[index])) {
+                    userAnswers[index] = [null, null, null, null];
+                }
+
+                q.statements.forEach((stmt, stIdx) => {
+                    const currentVal = userAnswers[index][stIdx];
+                    const itemContainer = document.createElement('div');
+                    itemContainer.className = "p-3.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3";
+
+                    itemContainer.innerHTML = `
+                        <div class="text-sm font-medium text-gray-800 dark:text-gray-200 flex-grow">
+                            <span class="font-bold mr-1.5 ${primaryColorText}">${stIdx + 1}.</span> ${stmt}
+                        </div>
+                        <div class="flex items-center gap-2 shrink-0 self-end sm:self-auto">
+                            <button type="button" class="btn-tf-true text-xs font-bold px-3 py-1.5 rounded-lg border transition-all ${
+                                currentVal === true 
+                                    ? 'bg-emerald-600 text-white border-emerald-600 shadow-sm' 
+                                    : 'bg-gray-50 dark:bg-gray-700 text-emerald-600 dark:text-emerald-400 border-emerald-200 dark:border-emerald-800 hover:bg-emerald-100'
+                            }">
+                                BENAR
+                            </button>
+                            <button type="button" class="btn-tf-false text-xs font-bold px-3 py-1.5 rounded-lg border transition-all ${
+                                currentVal === false 
+                                    ? 'bg-red-600 text-white border-red-600 shadow-sm' 
+                                    : 'bg-gray-50 dark:bg-gray-700 text-red-600 dark:text-red-400 border-red-200 dark:border-red-800 hover:bg-red-100'
+                            }">
+                                SALAH
+                            </button>
+                        </div>
+                    `;
+
+                    const btnTrue = itemContainer.querySelector('.btn-tf-true');
+                    const btnFalse = itemContainer.querySelector('.btn-tf-false');
+
+                    btnTrue.addEventListener('click', () => {
+                        userAnswers[index][stIdx] = true;
+                        loadQuestion(index);
+                        renderNavGrid();
+                    });
+
+                    btnFalse.addEventListener('click', () => {
+                        userAnswers[index][stIdx] = false;
+                        loadQuestion(index);
+                        renderNavGrid();
+                    });
+
+                    optionsContainer.appendChild(itemContainer);
+                });
+            } else if (q.type === 'complex') {
+                if (!Array.isArray(userAnswers[index])) {
+                    userAnswers[index] = [];
+                }
+                q.options.forEach((opt, optIdx) => {
+                    const isChecked = userAnswers[index].includes(optIdx);
+                    const optBtn = document.createElement('div');
+                    optBtn.className = `group flex items-center p-3.5 rounded-xl border cursor-pointer transition-all ${
+                        isChecked 
+                            ? 'border-amber-500 bg-amber-50/70 dark:bg-amber-950/40 text-amber-900 dark:text-amber-100 shadow-sm' 
+                            : 'border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 hover:border-gray-300 dark:hover:border-gray-600 hover:bg-gray-50/50 dark:hover:bg-gray-750'
+                    }`;
+
+                    optBtn.innerHTML = `
+                        <div class="w-6 h-6 rounded flex items-center justify-center mr-3 border transition-colors ${
+                            isChecked ? 'bg-amber-500 border-amber-600 text-white' : 'border-gray-300 dark:border-gray-600 bg-gray-100 dark:bg-gray-700'
+                        }">
+                            ${isChecked ? '<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>' : ''}
+                        </div>
+                        <div class="text-sm font-medium text-gray-800 dark:text-gray-200 flex-grow"><span class="font-bold mr-1">${labels[optIdx]}.</span> ${opt}</div>
+                    `;
+
+                    optBtn.addEventListener('click', () => {
+                        let currentArr = userAnswers[index];
+                        if (currentArr.includes(optIdx)) {
+                            userAnswers[index] = currentArr.filter(i => i !== optIdx);
+                        } else {
+                            userAnswers[index].push(optIdx);
+                        }
+                        loadQuestion(index);
+                        renderNavGrid();
+                    });
+                    optionsContainer.appendChild(optBtn);
+                });
+            }
+
+            raguCheckbox.checked = userDoubts[index] || false;
+
+            btnPrev.disabled = index === 0;
+            btnPrev.classList.toggle('opacity-50', index === 0);
+            btnPrev.classList.toggle('cursor-not-allowed', index === 0);
+
+            if (index === randomizedQuestions.length - 1) {
+                btnNext.classList.add('hidden');
+                btnFinish.classList.remove('hidden');
+            } else {
+                btnNext.classList.remove('hidden');
+                btnFinish.classList.add('hidden');
+            }
+
+            renderNavGrid();
+        }
+
+        raguCheckbox.addEventListener('change', (e) => {
+            userDoubts[currentQuestionIndex] = e.target.checked;
+            renderNavGrid();
+        });
+
+        btnClearChoice.addEventListener('click', () => {
+            if (randomizedQuestions[currentQuestionIndex].type === 'complex') {
+                userAnswers[currentQuestionIndex] = [];
+            } else if (randomizedQuestions[currentQuestionIndex].type === 'tf') {
+                userAnswers[currentQuestionIndex] = [null, null, null, null];
+            } else {
+                userAnswers[currentQuestionIndex] = null;
+            }
+            userDoubts[currentQuestionIndex] = false;
+            raguCheckbox.checked = false;
+            loadQuestion(currentQuestionIndex);
+            renderNavGrid();
+        });
+
+        btnPrev.addEventListener('click', () => {
+            if (currentQuestionIndex > 0) {
+                currentQuestionIndex--;
+                loadQuestion(currentQuestionIndex);
+            }
+        });
+
+        btnNext.addEventListener('click', () => {
+            if (currentQuestionIndex < randomizedQuestions.length - 1) {
+                currentQuestionIndex++;
+                loadQuestion(currentQuestionIndex);
+            }
+        });
+
+        btnFinish.addEventListener('click', () => confirmModal.classList.remove('hidden'));
+        btnSubmitQuiz.addEventListener('click', () => confirmModal.classList.remove('hidden'));
+        btnModalCancel.addEventListener('click', () => confirmModal.classList.add('hidden'));
+
+        btnModalConfirm.addEventListener('click', () => {
+            confirmModal.classList.add('hidden');
+            finishQuiz();
+        });
+
+        function finishQuiz() {
+            clearInterval(timerInterval);
+
+            let correctCount = 0;
+            let wrongCount = 0;
+            let emptyCount = 0;
+
+            randomizedQuestions.forEach((q, idx) => {
+                const uAns = userAnswers[idx];
+                if (q.type === 'pg') {
+                    if (uAns === null) {
+                        emptyCount++;
+                    } else if (uAns === q.answer) {
+                        correctCount++;
+                    } else {
+                        wrongCount++;
+                    }
+                } else if (q.type === 'tf') {
+                    if (!uAns || uAns.some(val => val === null)) {
+                        emptyCount++;
+                    } else {
+                        const isSame = Array.isArray(uAns) && 
+                            uAns.length === q.answer.length && 
+                            uAns.every((val, i) => val === q.answer[i]);
+                        if (isSame) {
+                            correctCount++;
+                        } else {
+                            wrongCount++;
+                        }
+                    }
+                } else if (q.type === 'complex') {
+                    if (!uAns || uAns.length === 0) {
+                        emptyCount++;
+                    } else {
+                        const isSame = Array.isArray(uAns) && 
+                            uAns.length === q.answer.length && 
+                            uAns.every(val => q.answer.includes(val));
+                        if (isSame) {
+                            correctCount++;
+                        } else {
+                            wrongCount++;
+                        }
+                    }
+                }
+            });
+
+            const rawScore = Math.round((correctCount / randomizedQuestions.length) * 100);
+
+            document.getElementById('final-score-text').textContent = rawScore;
+            document.getElementById('correct-count').textContent = correctCount;
+            document.getElementById('wrong-count').textContent = wrongCount;
+            document.getElementById('empty-count').textContent = emptyCount;
+
+            const remainingMin = Math.floor(timerSeconds / 60);
+            const remainingSec = timerSeconds % 60;
+            document.getElementById('time-left-count').textContent = `${remainingMin}:${String(remainingSec).padStart(2, '0')}`;
+
+            document.getElementById('result-heading').textContent = `Hasil Ujian ASAS ${currentSubject === 'sosiologi' ? 'Sosiologi' : 'Sejarah'}`;
+            document.getElementById('result-student-name').textContent = studentName;
+
+            const scoreCircle = document.getElementById('score-circle');
+            const scoreLabel = document.getElementById('score-label');
+            const finalScoreText = document.getElementById('final-score-text');
+            const timeStatBox = document.getElementById('time-stat-box');
+            const timeStatLabel = document.getElementById('time-stat-label');
+            const timeLeftCount = document.getElementById('time-left-count');
+
+            if (currentSubject === 'sosiologi') {
+                scoreCircle.className = 'relative w-44 h-44 sm:w-52 sm:h-52 rounded-full border-8 border-sky-600 dark:border-sky-500 bg-sky-50 dark:bg-sky-950/50 flex flex-col items-center justify-center shadow-xl my-2';
+                scoreLabel.className = 'text-xs sm:text-sm uppercase font-bold text-sky-600 dark:text-sky-300 tracking-wider';
+                finalScoreText.className = 'text-5xl sm:text-6xl font-black text-sky-600 dark:text-sky-400';
+                timeStatBox.className = 'bg-sky-50 dark:bg-sky-950/30 border border-sky-200 dark:border-sky-800/50 rounded-xl p-3';
+                timeStatLabel.className = 'text-xs text-sky-600 dark:text-sky-400 font-medium';
+                timeLeftCount.className = 'text-xl font-bold text-sky-700 dark:text-sky-300';
+                btnRestart.className = 'px-6 py-2.5 bg-sky-600 hover:bg-sky-700 text-white rounded-lg font-semibold text-sm transition-colors shadow';
+            } else {
+                scoreCircle.className = 'relative w-44 h-44 sm:w-52 sm:h-52 rounded-full border-8 border-blue-600 dark:border-blue-500 bg-blue-50 dark:bg-blue-950/50 flex flex-col items-center justify-center shadow-xl my-2';
+                scoreLabel.className = 'text-xs sm:text-sm uppercase font-bold text-blue-600 dark:text-blue-300 tracking-wider';
+                finalScoreText.className = 'text-5xl sm:text-6xl font-black text-blue-600 dark:text-blue-400';
+                timeStatBox.className = 'bg-blue-50 dark:bg-blue-950/30 border border-blue-200 dark:border-blue-800/50 rounded-xl p-3';
+                timeStatLabel.className = 'text-xs text-blue-600 dark:text-blue-400 font-medium';
+                timeLeftCount.className = 'text-xl font-bold text-blue-700 dark:text-blue-300';
+                btnRestart.className = 'px-6 py-2.5 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-semibold text-sm transition-colors shadow';
+            }
+
+            const badgeEl = document.getElementById('appreciation-badge');
+            const mapelName = currentSubject === 'sosiologi' ? 'Sosiologi' : 'Sejarah';
+            if (rawScore >= 85) {
+                badgeEl.textContent = `🌟 Sangat Baik! Pemahaman ${mapelName} Sangat Matang!`;
+            } else if (rawScore >= 70) {
+                badgeEl.textContent = "🎉 Bagus! Tetap Pertahankan Pembelajaranmu!";
+            } else {
+                badgeEl.textContent = "📖 Cukup! Pelajari Kembali Pembahasan Soal Di Bawah Ini.";
+            }
+
+            renderExplanations();
+
+            quizView.classList.add('hidden');
+            quizView.classList.remove('grid');
+            timerBox.classList.add('hidden');
+            resultView.classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function renderExplanations() {
+            const container = document.getElementById('explanation-container');
+            container.innerHTML = '';
+            const labels = ['A', 'B', 'C', 'D', 'E'];
+            const activeTextClass = currentSubject === 'sosiologi' ? 'text-sky-600 dark:text-sky-400' : 'text-blue-600 dark:text-blue-400';
+            const activeBgClass = currentSubject === 'sosiologi' ? 'bg-sky-50/70 dark:bg-sky-950/30 border-sky-100 dark:border-sky-900/50 text-sky-900 dark:text-sky-200' : 'bg-blue-50/70 dark:bg-blue-950/30 border-blue-100 dark:border-blue-900/50 text-blue-900 dark:text-blue-200';
+
+            randomizedQuestions.forEach((q, idx) => {
+                const uAns = userAnswers[idx];
+                let isCorrect = false;
+                let isEmpty = false;
+
+                if (q.type === 'pg') {
+                    isEmpty = uAns === null;
+                    isCorrect = uAns === q.answer;
+                } else if (q.type === 'tf') {
+                    isEmpty = !uAns || uAns.some(val => val === null);
+                    isCorrect = Array.isArray(uAns) && uAns.length === q.answer.length && uAns.every((val, i) => val === q.answer[i]);
+                } else {
+                    isEmpty = !uAns || uAns.length === 0;
+                    isCorrect = Array.isArray(uAns) && uAns.length === q.answer.length && uAns.every(val => q.answer.includes(val));
+                }
+
+                const card = document.createElement('div');
+                card.className = `p-5 sm:p-6 rounded-xl border bg-white dark:bg-gray-800 ${
+                    isCorrect 
+                        ? 'border-emerald-200 dark:border-emerald-800/60' 
+                        : isEmpty 
+                            ? 'border-gray-200 dark:border-gray-700' 
+                            : 'border-red-200 dark:border-red-800/60'
+                }`;
+
+                let statusBadge = isCorrect 
+                    ? `<span class="text-xs font-bold px-2.5 py-1 rounded bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300">Benar</span>`
+                    : isEmpty 
+                        ? `<span class="text-xs font-bold px-2.5 py-1 rounded bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-400">Tidak Dijawab</span>`
+                        : `<span class="text-xs font-bold px-2.5 py-1 rounded bg-red-100 dark:bg-red-950/60 text-red-700 dark:text-red-300">Salah</span>`;
+
+                let keyText = "";
+                let userAnsText = "";
+
+                if (q.type === 'pg') {
+                    keyText = `${labels[q.answer]}. ${q.options[q.answer]}`;
+                    userAnsText = isEmpty ? '-' : `${labels[uAns]}. ${q.options[uAns]}`;
+                } else if (q.type === 'tf') {
+                    keyText = q.answer.map((val, i) => `[${i+1}] ${val ? 'BENAR' : 'SALAH'}`).join(' | ');
+                    userAnsText = isEmpty ? '-' : uAns.map((val, i) => `[${i+1}] ${val === null ? '?' : (val ? 'BENAR' : 'SALAH')}`).join(' | ');
+                } else {
+                    keyText = q.answer.map(i => `${labels[i]}. ${q.options[i]}`).join(' | ');
+                    userAnsText = isEmpty ? '-' : uAns.map(i => `${labels[i]}. ${q.options[i]}`).join(' | ');
+                }
+
+                card.innerHTML = `
+                    <div class="flex items-center justify-between pb-3 mb-3 border-b border-gray-100 dark:border-gray-700">
+                        <span class="text-xs font-bold text-gray-500 dark:text-gray-400">Soal #${idx + 1} • ${q.topic} (${q.type === 'tf' ? 'BENAR / SALAH' : q.type.toUpperCase()})</span>
+                        ${statusBadge}
+                    </div>
+                    
+                    <p class="text-sm sm:text-base font-semibold text-gray-900 dark:text-white mb-4 leading-relaxed">
+                        ${q.question}
+                    </p>
+
+                    ${q.type === 'tf' ? `
+                        <div class="mb-4 space-y-1 text-xs sm:text-sm text-gray-700 dark:text-gray-300 bg-gray-50 dark:bg-gray-750 p-3 rounded-lg border border-gray-200 dark:border-gray-700">
+                            ${q.statements.map((s, i) => `<div><span class="font-bold ${activeTextClass}">${i+1}.</span> ${s}</div>`).join('')}
+                        </div>
+                    ` : ''}
+
+                    <div class="space-y-2 mb-4 text-xs sm:text-sm">
+                        <div class="p-2.5 rounded-lg bg-emerald-50 dark:bg-emerald-950/30 text-emerald-900 dark:text-emerald-200">
+                            <span class="font-bold">Kunci Jawaban:</span> ${keyText}
+                        </div>
+                        ${
+                            !isCorrect ? `
+                            <div class="p-2.5 rounded-lg bg-red-50 dark:bg-red-950/30 text-red-900 dark:text-red-200">
+                                <span class="font-bold">Jawaban Anda:</span> ${userAnsText}
+                            </div>
+                            ` : ''
+                        }
+                    </div>
+
+                    <div class="p-3.5 rounded-xl border text-xs sm:text-sm ${activeBgClass}">
+                        <span class="font-bold block mb-1">Pembahasan Lengkap:</span>
+                        ${q.explanation}
+                    </div>
+                `;
+
+                container.appendChild(card);
+            });
+        }
+
+        // Restart Current Subject
+        btnRestart.addEventListener('click', () => {
+            startSubjectQuiz(currentSubject);
+        });
+
+        // Back to Menu View
+        btnBackMenu.addEventListener('click', () => {
+            if (timerInterval) clearInterval(timerInterval);
+            resultView.classList.add('hidden');
+            quizView.classList.add('hidden');
+            quizView.classList.remove('grid');
+            timerBox.classList.add('hidden');
+
+            headerBadge.textContent = 'ASAS';
+            headerBadge.className = 'w-10 h-10 rounded-lg bg-sky-600 flex items-center justify-center text-white font-bold text-lg shadow-md transition-colors';
+            headerTitle.textContent = 'ASAS Kelas X (Fase E)';
+            headerSubtitle.textContent = 'Pilih Mata Pelajaran • 50 Soal per Mapel';
+
+            menuView.classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // Window Init
+        window.onload = function() {
+            // Initial view set to menu
+            menuView.classList.remove('hidden');
+        };
+    </script>
+</body>
+</html>
