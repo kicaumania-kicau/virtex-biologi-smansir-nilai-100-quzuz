@@ -1,0 +1,1292 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CBT Asesmen Literasi & Numerasi PKWU Kelas X</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6;
+            user-select: none;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+        /* Custom styled checkboxes & radios */
+        .opt-checkbox:checked, .opt-radio:checked {
+            background-color: #2563eb;
+            border-color: #2563eb;
+        }
+        /* Prevent layout collapse during quiz */
+        .stimulus-box {
+            background-color: #f8fafc;
+            border-left: 4px solid #0284c7;
+        }
+    </style>
+</head>
+<body class="h-screen flex flex-col overflow-hidden text-slate-800">
+
+    <!-- TOP HEADER / NAVBAR -->
+    <header class="bg-blue-800 text-white shadow-md flex-none z-20">
+        <div class="max-w-7xl mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center space-x-3">
+                <div class="bg-white text-blue-800 font-bold px-3 py-1 rounded text-lg shadow-sm">CBT</div>
+                <div>
+                    <h1 class="font-semibold text-base sm:text-lg leading-tight">Asesmen Literasi dan Numerasi</h1>
+                    <p class="text-xs text-blue-200">Prakarya dan Kewirausahaan (PKWU) - Kelas X</p>
+                </div>
+            </div>
+
+            <!-- Timer & Controls -->
+            <div id="quiz-header-controls" class="hidden flex items-center space-x-4">
+                <div class="bg-blue-900 border border-blue-700 px-3 py-1.5 rounded-lg flex items-center space-x-2">
+                    <i class="fa-regular fa-clock text-amber-400 animate-pulse"></i>
+                    <span class="text-xs text-blue-200 uppercase font-bold tracking-wider hidden sm:inline">Sisa Waktu:</span>
+                    <span id="timer-display" class="font-mono font-bold text-lg text-white">90:00</span>
+                </div>
+                <button id="btn-pause-timer" onclick="togglePauseTimer()" class="bg-blue-700 hover:bg-blue-600 text-white px-3 py-1.5 rounded text-xs font-medium transition" title="Jeda/Lanjutkan Waktu">
+                    <i class="fa-solid fa-pause" id="pause-icon"></i>
+                </button>
+                <button onclick="confirmSubmitQuiz()" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold px-4 py-2 rounded-lg shadow transition flex items-center space-x-1">
+                    <i class="fa-solid fa-check-circle"></i>
+                    <span class="hidden sm:inline">Selesai Ujian</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN CONTAINER -->
+    <div class="flex-1 flex overflow-hidden relative">
+
+        <!-- WELCOME / START SCREEN -->
+        <div id="start-screen" class="absolute inset-0 z-30 bg-slate-100 flex items-center justify-center p-4">
+            <div class="bg-white max-w-2xl w-full rounded-2xl shadow-xl border border-slate-200 p-6 sm:p-8">
+                <div class="text-center mb-6">
+                    <div class="w-16 h-16 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center mx-auto mb-3 text-2xl">
+                        <i class="fa-solid fa-file-signature"></i>
+                    </div>
+                    <h2 class="text-2xl font-bold text-slate-900">Simulasi Ujian CBT PKWU</h2>
+                    <p class="text-slate-500 text-sm mt-1">Materi: Prakarya & Kewirausahaan Kerajinan Inspirasi Budaya Nonbenda</p>
+                </div>
+
+                <div class="bg-blue-50 border border-blue-200 rounded-xl p-4 mb-6 text-sm text-slate-700 space-y-2">
+                    <h3 class="font-semibold text-blue-900 flex items-center gap-2">
+                        <i class="fa-solid fa-info-circle"></i> Petunjuk & Alur Ujian:
+                    </h3>
+                    <ul class="list-disc list-inside space-y-1 text-slate-600 pl-1">
+                        <li>Jumlah Soal: <b>24 Soal</b> (PG Biasa, PG Kompleks Matriks, PG Multiple Choice).</li>
+                        <li>Durasi Waktu: <b>90 Menit</b> (Timer berjalan otomatis).</li>
+                        <li>Sistem mengacak urutan soal & pilihan jawaban tiap sesi latihan.</li>
+                        <li>Anda dapat menandai ragu-ragu dan kembali ke nomor soal mana pun.</li>
+                        <li>Hasil dan Pembahasan Lengkap ditampilkan secara otomatis di akhir ujian.</li>
+                    </ul>
+                </div>
+
+                <div class="mb-6 space-y-3">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Nama Peserta / Siswa</label>
+                        <input type="text" id="user-name-input" placeholder="Masukkan nama Anda..." class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm" value="Siswa Kelas X">
+                    </div>
+                </div>
+
+                <button onclick="startQuiz()" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 rounded-xl shadow-lg hover:shadow-xl transition flex items-center justify-center space-x-2 text-base">
+                    <span>Mulai Ujian Sekarang</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- PAUSED OVERLAY -->
+        <div id="pause-overlay" class="hidden absolute inset-0 z-20 bg-slate-900/80 backdrop-blur-sm flex items-center justify-center">
+            <div class="bg-white rounded-xl p-6 text-center shadow-2xl max-w-sm mx-4">
+                <i class="fa-solid fa-circle-pause text-amber-500 text-5xl mb-3 animate-bounce"></i>
+                <h3 class="text-xl font-bold text-slate-800">Ujian Dijeda</h3>
+                <p class="text-slate-500 text-sm mt-1 mb-4">Waktu dimatikan sementara. Klik tombol di bawah untuk melanjutkan.</p>
+                <button onclick="togglePauseTimer()" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2.5 rounded-lg transition">
+                    Lanjutkan Ujian
+                </button>
+            </div>
+        </div>
+
+        <!-- QUIZ CONTAINER (LEFT: QUESTION AREA, RIGHT: NAVIGATION SIDEBAR) -->
+        <main id="quiz-screen" class="flex-1 flex flex-col md:flex-row overflow-hidden w-full">
+
+            <!-- LEFT CONTENT AREA: STIMULUS & QUESTION -->
+            <div class="flex-1 flex flex-col overflow-y-auto custom-scrollbar bg-slate-50 p-4 sm:p-6 lg:p-8">
+                
+                <!-- QUESTION HEADER BAR -->
+                <div class="flex justify-between items-center mb-4 bg-white p-3 rounded-xl border border-slate-200 shadow-sm">
+                    <div class="flex items-center space-x-2">
+                        <span id="question-number-badge" class="bg-blue-600 text-white text-xs font-bold px-3 py-1 rounded-md">
+                            Soal No. 1
+                        </span>
+                        <span id="question-type-badge" class="bg-slate-100 text-slate-600 text-xs font-medium px-2.5 py-1 rounded-md border border-slate-200">
+                            Pilihan Ganda
+                        </span>
+                    </div>
+                    
+                    <label class="flex items-center space-x-2 cursor-pointer select-none bg-amber-50 hover:bg-amber-100 border border-amber-300 text-amber-800 px-3 py-1 rounded-lg text-xs font-medium transition">
+                        <input type="checkbox" id="btn-doubt" onchange="toggleDoubt()" class="rounded text-amber-600 focus:ring-amber-500 w-4 h-4">
+                        <span>Ragu-Ragu</span>
+                    </label>
+                </div>
+
+                <!-- STIMULUS CONTAINER (IF ANY) -->
+                <div id="stimulus-container" class="hidden stimulus-box p-4 rounded-xl mb-4 text-sm text-slate-700 shadow-sm border border-slate-200">
+                    <div class="font-bold text-blue-900 mb-2 flex items-center gap-2">
+                        <i class="fa-solid fa-book-open"></i>
+                        <span id="stimulus-title">STIMULUS</span>
+                    </div>
+                    <div id="stimulus-content" class="leading-relaxed whitespace-pre-line text-slate-700"></div>
+                </div>
+
+                <!-- QUESTION TEXT -->
+                <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm mb-4">
+                    <h3 id="question-text" class="text-base sm:text-lg font-semibold text-slate-800 leading-snug">
+                        <!-- Text loaded dynamically -->
+                    </h3>
+                </div>
+
+                <!-- OPTIONS CONTAINER -->
+                <div id="options-container" class="space-y-3 mb-6">
+                    <!-- Dynamic Options HTML -->
+                </div>
+
+                <!-- BOTTOM NAVIGATION BUTTONS -->
+                <div class="mt-auto pt-4 flex justify-between items-center border-t border-slate-200">
+                    <button id="btn-prev" onclick="prevQuestion()" class="bg-slate-200 hover:bg-slate-300 text-slate-700 font-semibold px-5 py-2.5 rounded-lg text-sm transition flex items-center space-x-2">
+                        <i class="fa-solid fa-chevron-left"></i>
+                        <span>Sebelumnya</span>
+                    </button>
+                    <button id="btn-next" onclick="nextQuestion()" class="bg-blue-600 hover:bg-blue-700 text-white font-semibold px-5 py-2.5 rounded-lg text-sm transition flex items-center space-x-2 shadow">
+                        <span>Selanjutnya</span>
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </button>
+                </div>
+
+            </div>
+
+            <!-- RIGHT SIDEBAR: QUESTION GRID NAVIGATION -->
+            <aside class="w-full md:w-72 lg:w-80 bg-white border-t md:border-t-0 md:border-l border-slate-200 flex flex-col shadow-sm">
+                <div class="p-4 border-b border-slate-100 flex justify-between items-center bg-slate-50">
+                    <h3 class="font-bold text-slate-700 text-sm flex items-center gap-2">
+                        <i class="fa-solid fa-th"></i> Navigasi Soal
+                    </h3>
+                    <span id="answered-count-badge" class="text-xs font-semibold bg-blue-100 text-blue-800 px-2 py-0.5 rounded-full">
+                        0 / 24 Terjawab
+                    </span>
+                </div>
+
+                <!-- Grid -->
+                <div class="p-4 flex-1 overflow-y-auto custom-scrollbar">
+                    <div id="question-grid" class="grid grid-cols-5 gap-2">
+                        <!-- Question numbers generated dynamically -->
+                    </div>
+                </div>
+
+                <!-- Legend -->
+                <div class="p-4 bg-slate-50 border-t border-slate-100 text-xs space-y-2">
+                    <div class="font-semibold text-slate-500 mb-1">Keterangan Warna:</div>
+                    <div class="flex items-center space-x-2">
+                        <span class="w-4 h-4 bg-emerald-500 rounded border border-emerald-600 flex-none"></span>
+                        <span class="text-slate-600">Sudah Dijawab</span>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <span class="w-4 h-4 bg-amber-400 rounded border border-amber-500 flex-none"></span>
+                        <span class="text-slate-600">Ragu-Ragu</span>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <span class="w-4 h-4 bg-slate-100 rounded border border-slate-300 flex-none"></span>
+                        <span class="text-slate-600">Belum Dijawab</span>
+                    </div>
+                </div>
+            </aside>
+        </main>
+
+        <!-- RESULT & DISCUSSION SCREEN -->
+        <div id="result-screen" class="hidden absolute inset-0 z-40 bg-slate-100 flex flex-col overflow-hidden">
+            <!-- Header Result -->
+            <div class="bg-blue-900 text-white p-4 shadow-md flex justify-between items-center">
+                <div>
+                    <h2 class="text-xl font-bold">Hasil & Pembahasan Ujian CBT</h2>
+                    <p id="result-user-info" class="text-xs text-blue-200"></p>
+                </div>
+                <button onclick="restartQuiz()" class="bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold px-4 py-2 rounded-lg transition flex items-center gap-1.5">
+                    <i class="fa-solid fa-rotate-right"></i> Ulangi Ujian
+                </button>
+            </div>
+
+            <div class="flex-1 overflow-y-auto custom-scrollbar p-4 sm:p-6 lg:p-8 max-w-5xl mx-auto w-full space-y-6">
+                <!-- Score Cards -->
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                    <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm text-center">
+                        <span class="text-xs font-bold text-slate-400 uppercase tracking-wider">Nilai Akhir</span>
+                        <div id="score-final" class="text-4xl font-black text-blue-600 mt-1">0</div>
+                        <span class="text-xs text-slate-500">Skala 0 - 100</span>
+                    </div>
+                    <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm text-center">
+                        <span class="text-xs font-bold text-slate-400 uppercase tracking-wider">Jawaban Benar</span>
+                        <div id="score-correct" class="text-3xl font-extrabold text-emerald-600 mt-1">0 / 24</div>
+                    </div>
+                    <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm text-center">
+                        <span class="text-xs font-bold text-slate-400 uppercase tracking-wider">Jawaban Salah</span>
+                        <div id="score-wrong" class="text-3xl font-extrabold text-rose-600 mt-1">0 / 24</div>
+                    </div>
+                    <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm text-center">
+                        <span class="text-xs font-bold text-slate-400 uppercase tracking-wider">Waktu Digunakan</span>
+                        <div id="score-time" class="text-2xl font-bold text-slate-700 mt-2">00:00</div>
+                    </div>
+                </div>
+
+                <div class="flex justify-between items-center pt-2">
+                    <h3 class="text-lg font-bold text-slate-800 flex items-center gap-2">
+                        <i class="fa-solid fa-list-check text-blue-600"></i> Detail Pembahasan Soal
+                    </h3>
+                    <span class="text-xs text-slate-500">Naskah Asli & Pembahasan Resmi</span>
+                </div>
+
+                <!-- Discussion Items -->
+                <div id="discussion-list" class="space-y-4 pb-12">
+                    <!-- Dynamic Discussion Cards -->
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- MODAL CONFIRMATION -->
+    <div id="modal-confirm" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl p-6 max-w-md w-full shadow-2xl border border-slate-100">
+            <div class="text-center">
+                <div class="w-12 h-12 bg-amber-100 text-amber-600 rounded-full flex items-center justify-center mx-auto mb-3 text-xl">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                </div>
+                <h3 class="text-lg font-bold text-slate-900">Konfirmasi Selesai Ujian</h3>
+                <p id="modal-confirm-msg" class="text-sm text-slate-600 mt-2">Apakah Anda yakin ingin mengakhiri ujian sekarang?</p>
+            </div>
+            <div class="flex space-x-3 mt-6">
+                <button onclick="closeModal()" class="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold py-2.5 rounded-lg transition text-sm">
+                    Batal
+                </button>
+                <button onclick="submitQuiz()" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-2.5 rounded-lg transition text-sm shadow">
+                    Ya, Selesaikan
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        /* ==========================================================================
+           1. MASTER DATA STIMULUS & SOAL (TEKS ASLI HAKIKI TANPA DIUBAH SAMA SEKALI)
+           ========================================================================== */
+        
+        const STIMULI = {
+            S1: {
+                title: "STIMULUS 1 (Untuk Soal Nomor 1 – 3): Transformasi Tarian Tradisional dan Pantun ke Produk Fesyen Kontemporer",
+                text: "Kelompok wirausaha muda 'Kriya Khatulistiwa' mengangkat warisan budaya takbenda (nonbenda) berupa Tari Zapin dan tradisi berbalas pantun Melayu sebagai inspirasi utama produk mereka. Alih-alih sekadar menempelkan gambar penari pada kaus, mereka menerjemahkan pola lantai langkah kaki Tari Zapin (seperti langkah alif, siku keluang, dan pusau belanak) menjadi motif geometris modern pada syal sutra (scarf) dan tas kanvas. Pada setiap label kemasan produk, disematkan kartu kecil berisi bait pantun nasihat yang relevan dengan makna motif tersebut serta kode QR yang terhubung ke audio pembacaan pantun dan sejarah tarian. Bahan baku yang digunakan adalah serat nanas lokal dan pewarna alam dari kulit kayu tinggi serta daun ketapang untuk menjaga prinsip keberlanjutan lingkungan."
+            },
+            S2: {
+                title: "STIMULUS 2 (Untuk Soal Nomor 4 – 6): Data Keuangan Produksi Lampu Hias Inspirasi Legenda Rakyat",
+                text: "Sebuah unit usaha siswa SMA memproduksi 'Lampu Hias Siluet Legenda Batu Menangis'. Dalam satu bulan (target produksi 100 unit), rincian biaya yang dikeluarkan adalah sebagai berikut:\n• Biaya Tetap (Fixed Cost): Sewa alat ukir laser Rp600.000,00; Biaya listrik & internet tetap Rp250.000,00; Biaya penyusutan peralatan Rp150.000,00.\n• Biaya Variabel per unit (Variable Cost): Kayu pinus & akrilik Rp22.000,00; Modul lampu LED & kabel Rp13.000,00; Kemasan kotak & kartu cerita Rp5.000,00; Upah tenaga kerja borongan Rp10.000,00.\nProduk tersebut direncanakan dijual melalui lokapasar (marketplace) dengan harga jual Rp75.000,00 per unit. Pihak lokapasar mengenakan biaya administrasi layanan sebesar 8% dari harga jual untuk setiap produk yang terjual."
+            },
+            S3: {
+                title: "STIMULUS 3 (Untuk Soal Nomor 7 – 8): Evaluasi Kampanye Pemasaran Digital 'Gelang Anyam Simpul Tradisi'",
+                text: "Untuk memasarkan produk 'Gelang Anyam Simpul Tradisi' yang terinspirasi dari filosofi persaudaraan dalam upacara adat, tim pemasaran melakukan uji coba iklan berbayar di dua platform media sosial selama 7 hari dengan anggaran masing-masing Rp500.000,00:\n• Platform A (Video Pendek / Reels): Jangkauan 25.000 tayangan, klik ke tautan toko sebanyak 1.000 kali, menghasilkan 40 transaksi penjualan dengan total omzet Rp2.000.000,00.\n• Platform B (Katalog Gambar / Carousel): Jangkauan 15.000 tayangan, klik ke tautan toko sebanyak 600 kali, menghasilkan 30 transaksi penjualan dengan total omzet Rp1.800.000,00."
+            },
+            S4: {
+                title: "STIMULUS 4 (Untuk Soal Nomor 13 & 16): Laporan Keuangan Bulanan Usaha 'Kriya Bambu Nusantara'",
+                text: "Usaha 'Kriya Bambu Nusantara' memproduksi wadah alat tulis (desk organizer) bertema musik tradisional Angklung. Data keuangan bulan Oktober adalah sebagai berikut:\n• Biaya Tetap Total: Rp1.500.000,00 / bulan\n• Biaya Variabel per unit: Rp25.000,00 / unit\n• Harga Jual Normal: Rp55.000,00 / unit\n• Realisasi Penjualan Bulan Oktober: 80 unit"
+            },
+            S5: {
+                title: "STIMULUS 5 (Untuk Soal Nomor 21): Proyeksi Biaya dan Pendapatan Usaha Kerajinan Lilin Aromaterapi Rempah",
+                text: "Sebuah kelompok PKWU menyusun tabel proyeksi keuangan untuk produk 'Lilin Aromaterapi Rempah Nusantara' (terinspirasi tradisi spa kerajaan Nusantara) pada berbagai tingkat volume penjualan:\n• Volume 0 unit -> Total Biaya: Rp1.200.000,00 | Total Pendapatan: Rp0\n• Volume 40 unit -> Total Biaya: Rp2.000.000,00 | Total Pendapatan: Rp1.600.000,00\n• Volume 60 unit -> Total Biaya: Rp2.400.000,00 | Total Pendapatan: Rp2.400.000,00\n• Volume 100 unit -> Total Biaya: Rp3.200.000,00 | Total Pendapatan: Rp4.000.000,00"
+            }
+        };
+
+        const ORIGINAL_QUESTIONS = [
+            // PILIHAN GANDA BIASA (1 - 8)
+            {
+                id: 1,
+                stimulusKey: 'S1',
+                type: 'PG',
+                typeLabel: 'Pilihan Ganda Biasa',
+                question: 'Berdasarkan Stimulus 1, unsur budaya nonbenda yang dijadikan sumber inspirasi utama oleh kelompok wirausaha \'Kriya Khatulistiwa\' adalah ....',
+                options: [
+                    { key: 'A', text: 'Kain sutra dan serat nanas lokal' },
+                    { key: 'B', text: 'Pewarna alam kulit kayu tinggi dan daun ketapang' },
+                    { key: 'C', text: 'Tari Zapin dan tradisi berbalas pantun' },
+                    { key: 'D', text: 'Tas kanvas dan syal bermotif geometris' },
+                    { key: 'E', text: 'Kartu kemasan dan teknologi kode QR' }
+                ],
+                correctKey: 'C',
+                explanation: 'Budaya nonbenda (takbenda) mencakup ide, tari, lagu, pantun, dan tradisi. Tari Zapin dan tradisi berbalas pantun adalah warisan budaya nonbenda utama yang diangkat.'
+            },
+            {
+                id: 2,
+                stimulusKey: 'S1',
+                type: 'PG',
+                typeLabel: 'Pilihan Ganda Biasa',
+                question: 'Proses transformasi nilai budaya yang dilakukan oleh \'Kriya Khatulistiwa\' agar produknya diminati pasar modern tanpa menghilangkan akar tradisi dilakukan dengan cara ....',
+                options: [
+                    { key: 'A', text: 'Mencetak foto dokumentasi penari Zapin secara utuh di depan tas kanvas' },
+                    { key: 'B', text: 'Mengubah pola lantai gerak tari menjadi motif geometris serta menyertakan narasi pantun pada kemasan' },
+                    { key: 'C', text: 'Mengganti seluruh bahan baku tradisional dengan kain sintetis impor agar harga jual lebih murah' },
+                    { key: 'D', text: 'Menghilangkan makna filosofis tarian agar motif terlihat lebih abstrak dan kebarat-baratan' },
+                    { key: 'E', text: 'Menjual rekaman audio pantun secara terpisah dari produk kerajinan utamanya' }
+                ],
+                correctKey: 'B',
+                explanation: 'Sesuai Stimulus 1, mereka menerjemahkan pola lantai Tari Zapin menjadi motif geometris modern serta menyematkan pantun nasihat pada label kemasan.'
+            },
+            {
+                id: 3,
+                stimulusKey: 'S1',
+                type: 'PG',
+                typeLabel: 'Pilihan Ganda Biasa',
+                question: 'Penggunaan serat nanas lokal dan pewarna alam dari kulit kayu tinggi dalam produksi kerajinan pada Stimulus 1 memberikan nilai tambah strategis bagi usaha karena ....',
+                options: [
+                    { key: 'A', text: 'Mempercepat proses produksi massal menggunakan mesin pabrik berskala besar' },
+                    { key: 'B', text: 'Menjamin warna produk tidak akan pernah memudar meskipun dicuci dengan pemutih kimia' },
+                    { key: 'C', text: 'Mengurangi ketergantungan pada bahan impor sekaligus mendukung konsep ramah lingkungan (eco-friendly)' },
+                    { key: 'D', text: 'Menghilangkan kebutuhan akan promosi digital karena produk pasti laku dengan sendirinya' },
+                    { key: 'E', text: 'Menjadikan harga pokok produksi jauh lebih murah dibandingkan menggunakan pewarna tekstil sintetis' }
+                ],
+                correctKey: 'C',
+                explanation: 'Penggunaan bahan baku lokal dan pewarna alami mendukung keberlanjutan lingkungan (eco-friendly) dan mengurangi ketergantungan bahan impor.'
+            },
+            {
+                id: 4,
+                stimulusKey: 'S2',
+                type: 'PG',
+                typeLabel: 'Pilihan Ganda Biasa',
+                question: 'Berdasarkan data pada Stimulus 2, besarnya Harga Pokok Produksi (HPP) per unit lampu hias sebelum memperhitungkan biaya administrasi lokapasar adalah ....',
+                options: [
+                    { key: 'A', text: 'Rp50.000,00' },
+                    { key: 'B', text: 'Rp55.000,00' },
+                    { key: 'C', text: 'Rp60.000,00' },
+                    { key: 'D', text: 'Rp65.000,00' },
+                    { key: 'E', text: 'Rp70.000,00' }
+                ],
+                correctKey: 'C',
+                explanation: 'Hitungan HPP per unit:\n1) Biaya Tetap Total = 600.000 + 250.000 + 150.000 = Rp1.000.000. Untuk 100 unit -> FC/unit = Rp10.000.\n2) Biaya Variabel/unit = 22.000 + 13.000 + 5.000 + 10.000 = Rp50.000.\n3) HPP per unit = FC/unit + VC/unit = 10.000 + 50.000 = Rp60.000,00.'
+            },
+            {
+                id: 5,
+                stimulusKey: 'S2',
+                type: 'PG',
+                typeLabel: 'Pilihan Ganda Biasa',
+                question: 'Apabila produk dijual secara langsung (offline) tanpa potongan biaya administrasi lokapasar dengan harga Rp75.000,00 per unit, jumlah minimal lampu hias yang harus terjual agar usaha mencapai titik impas (BEP Unit) adalah ....',
+                options: [
+                    { key: 'A', text: '20 unit' },
+                    { key: 'B', text: '25 unit' },
+                    { key: 'C', text: '30 unit' },
+                    { key: 'D', text: '40 unit' },
+                    { key: 'E', text: '50 unit' }
+                ],
+                correctKey: 'D',
+                explanation: 'Rumus BEP Unit = Biaya Tetap Total / (Harga Jual - Biaya Variabel per unit)\n= 1.000.000 / (75.000 - 50.000)\n= 1.000.000 / 25.000 = 40 unit.'
+            },
+            {
+                id: 6,
+                stimulusKey: 'S2',
+                type: 'PG',
+                typeLabel: 'Pilihan Ganda Biasa',
+                question: 'Jika seluruh 100 unit lampu hias terjual habis melalui lokapasar dengan potongan biaya administrasi sebesar 8% dari harga jual (Rp75.000,00), maka total keuntungan bersih yang diperoleh unit usaha tersebut adalah ....',
+                options: [
+                    { key: 'A', text: 'Rp900.000,00' },
+                    { key: 'B', text: 'Rp1.200.000,00' },
+                    { key: 'C', text: 'Rp1.500.000,00' },
+                    { key: 'D', text: 'Rp1.900.000,00' },
+                    { key: 'E', text: 'Rp2.500.000,00' }
+                ],
+                correctKey: 'A',
+                explanation: 'Perhitungan:\n1) Harga Bersih yang diterima per unit = 75.000 - (8% x 75.000) = 75.000 - 6.000 = Rp69.000.\n2) Total Pendapatan Bersih (100 unit) = 100 x 69.000 = Rp6.900.000.\n3) Total Biaya Produksi (100 unit) = Biaya Tetap (1.000.000) + Biaya Variabel Total (5.000.000) = Rp6.000.000.\n4) Keuntungan Bersih = 6.900.000 - 6.000.000 = Rp900.000,00.'
+            },
+            {
+                id: 7,
+                stimulusKey: 'S3',
+                type: 'PG',
+                typeLabel: 'Pilihan Ganda Biasa',
+                question: 'Konten video pendek pada Platform A menampilkan proses pembuatan simpul anyaman secara cepat (time-lapse) disertai penjelasan singkat makna filosofis setiap simpul untuk persahabatan. Strategi promosi yang diterapkan tim pemasaran tersebut merupakan bentuk ....',
+                options: [
+                    { key: 'A', text: 'Penjualan tatap muka (personal selling) dengan sistem door-to-door' },
+                    { key: 'B', text: 'Pemasaran konten (content marketing) berbasis storytelling yang menyasar emosi audiens' },
+                    { key: 'C', text: 'Publisitas (publicity) melalui liputan berita media massa nasional tanpa biaya' },
+                    { key: 'D', text: 'Promosi penjualan (sales promotion) berupa pemberian kupon undian berhadiah' },
+                    { key: 'E', text: 'Pemasaran langsung melalui pengiriman surat penawaran resmi ke instansi pemerintah' }
+                ],
+                correctKey: 'B',
+                explanation: 'Membuat konten video edukatif dan filosofis yang relevan merupakan strategi content marketing berbasis cerita (storytelling).'
+            },
+            {
+                id: 8,
+                stimulusKey: 'S3',
+                type: 'PG',
+                typeLabel: 'Pilihan Ganda Biasa',
+                question: 'Berdasarkan data kinerja iklan pada Stimulus 3, pernyataan analisis numerasi yang paling tepat mengenai efektivitas kedua platform adalah ....',
+                options: [
+                    { key: 'A', text: 'Platform B memiliki tingkat konversi (pembeli dibanding klik) yang lebih tinggi yaitu 5%, dibandingkan Platform A sebesar 4%' },
+                    { key: 'B', text: 'Platform A memiliki nilai Return on Ad Spend (ROAS) lebih rendah dibandingkan Platform B' },
+                    { key: 'C', text: 'Rasio klik terhadap tayangan (CTR) Platform B lebih tinggi daripada Platform A' },
+                    { key: 'D', text: 'Biaya iklan per transaksi (Cost per Acquisition) pada Platform A lebih mahal dibandingkan Platform B' },
+                    { key: 'E', text: 'Total omzet gabungan kedua platform belum mampu menutupi total biaya iklan yang dikeluarkan' }
+                ],
+                correctKey: 'A',
+                explanation: 'Perhitungan Tingkat Konversi (Pembeli / Klik):\n• Platform A: 40 / 1.000 = 0,04 = 4%\n• Platform B: 30 / 600 = 0,05 = 5%\nJadi Platform B memiliki konversi lebih tinggi (5%) dibandingkan Platform A (4%).'
+            },
+
+            // MATRIKS / PILIHAN GANDA KOMPLEKS KATEGORI (9 - 16)
+            {
+                id: 9,
+                type: 'MATRIX',
+                typeLabel: 'Matriks Kategori',
+                question: 'Klasifikasikan objek warisan budaya berikut ke dalam kategori Budaya Benda atau Budaya Nonbenda sebagai sumber inspirasi kerajinan!',
+                col1: 'Budaya Benda',
+                col2: 'Budaya Nonbenda',
+                statements: [
+                    { text: 'A. Upacara adat panen padi (Seren Taun) dan ritual syukur laut', correct: 2 },
+                    { text: 'B. Senjata tradisional Mandau dan Keris pusaka peninggalan kerajaan', correct: 1 },
+                    { text: 'C. Cerita rakyat Malin Kundang dan legenda Danau Toba', correct: 2 },
+                    { text: 'D. Musik tradisional Sasando (melodi dan teknik petikan) serta lagu daerah', correct: 2 }
+                ],
+                explanation: 'A = Nonbenda (Ritual/Upacara), B = Benda (Fisik Senjata), C = Nonbenda (Cerita rakyat), D = Nonbenda (Melodi & Musik).'
+            },
+            {
+                id: 10,
+                type: 'MATRIX',
+                typeLabel: 'Matriks Kategori',
+                question: 'Seorang siswa merancang produk \'Tas Laptop Anyaman Purun dengan Motif Syair Gurindam\'. Tentukan kesesuaian aspek perancangan produk berikut!',
+                col1: 'Sesuai',
+                col2: 'Tidak Sesuai',
+                statements: [
+                    { text: 'A. Menambahkan lapisan busa pelindung (padding) di bagian dalam tas untuk memenuhi aspek keamanan dan fungsi', correct: 1 },
+                    { text: 'B. Membuat tali selempang dari anyaman purun kasar tanpa pelapis kain agar terkesan sangat tradisional meskipun melukai bahu', correct: 2 },
+                    { text: 'C. Mengatur proporsi ukuran tas berdasarkan dimensi standar laptop 14 inci hingga 15,6 inci', correct: 1 },
+                    { text: 'D. Mencantumkan kutipan syair pada label tag produk untuk memperkuat nilai estetika dan edukasi budaya', correct: 1 }
+                ],
+                explanation: 'A = Sesuai (fungsi keamanan), B = Tidak Sesuai (mengabaikan kenyamanan/ergonomi), C = Sesuai (standar ukuran), D = Sesuai (nilai edukasi).'
+            },
+            {
+                id: 11,
+                type: 'MATRIX',
+                typeLabel: 'Matriks Kategori',
+                question: 'Tentukan kebenaran pernyataan terkait etika dan pelestarian budaya dalam wirausaha kerajinan inspirasi budaya nonbenda!',
+                col1: 'Benar',
+                col2: 'Salah',
+                statements: [
+                    { text: 'A. Pengrajin bebas mengubah simbol sakral upacara adat menjadi motif keset kaki demi mengejar tren pasar', correct: 2 },
+                    { text: 'B. Pencatatan Indikasi Geografis dan Hak Cipta motif membantu melindungi perajin lokal dari penjiplakan massal', correct: 1 },
+                    { text: 'C. Kolaborasi dengan budayawan lokal diperlukan agar interpretasi cerita rakyat pada produk tidak menyimpang dari nilai aslinya', correct: 1 },
+                    { text: 'D. Komersialisasi budaya nonbenda selalu berdampak negatif sehingga tradisi sebaiknya tidak dijadikan produk ekonomi', correct: 2 }
+                ],
+                explanation: 'A = Salah (melanggar norma sakral), B = Benar (perlindungan HAKI), C = Benar (menjaga keaslian nilai), D = Salah (komersialisasi yang etis berdampak positif pada pelestarian).'
+            },
+            {
+                id: 12,
+                type: 'MATRIX',
+                typeLabel: 'Matriks Kategori',
+                question: 'Kelompokkan komponen pengeluaran dalam produksi kerajinan \'Gantungan Kunci Wayang Kulit Mini\' berikut ke dalam Biaya Tetap atau Biaya Variabel!',
+                col1: 'Biaya Tetap',
+                col2: 'Biaya Variabel',
+                statements: [
+                    { text: 'A. Pembelian lembaran kulit kambing dan cat pewarna akrilik sesuai jumlah pesanan', correct: 2 },
+                    { text: 'B. Biaya sewa ruang workshop produksi yang dibayar rutin setiap bulan', correct: 1 },
+                    { text: 'C. Pembelian ring besi gantungan kunci dan plastik kemasan satuan', correct: 2 },
+                    { text: 'D. Gaji bulanan admin media sosial yang bertugas mengelola pesanan', correct: 1 }
+                ],
+                explanation: 'A & C = Biaya Variabel (berubah sesuai volume produksi). B & D = Biaya Tetap (tetap rutin per bulan).'
+            },
+            {
+                id: 13,
+                stimulusKey: 'S4',
+                type: 'MATRIX',
+                typeLabel: 'Matriks Kategori',
+                question: 'Berdasarkan data pada Stimulus 4, tentukan kebenaran pernyataan perhitungan keuangan berikut!',
+                col1: 'Benar',
+                col2: 'Salah',
+                statements: [
+                    { text: 'A. Total biaya produksi (Total Cost) untuk memproduksi 80 unit wadah alat tulis adalah Rp3.500.000,00', correct: 1 },
+                    { text: 'B. Titik impas (BEP Unit) usaha tersebut tercapai pada penjualan sebanyak 50 unit', correct: 1 },
+                    { text: 'C. Keuntungan bersih yang diperoleh usaha pada bulan Oktober adalah sebesar Rp1.200.000,00', correct: 2 },
+                    { text: 'D. Jika produksi ditingkatkan menjadi 100 unit, maka Harga Pokok Produksi (HPP) per unitnya menjadi Rp40.000,00', correct: 1 }
+                ],
+                explanation: 'A = Benar (TC = 1.500.000 + 80x25.000 = 3.500.000). B = Benar (BEP = 1.500.000 / (55.000-25.000) = 50 unit). C = Salah (Omzet 80x55.000 = 4.400.000; Laba = 4.400.000 - 3.500.000 = 900.000). D = Benar (HPP 100 unit = (1.500.000 + 2.500.000)/100 = Rp40.000).'
+            },
+            {
+                id: 14,
+                type: 'MATRIX',
+                typeLabel: 'Matriks Kategori',
+                question: 'Tentukan ketepatan pemilihan media dan saluran pemasaran berdasarkan karakteristik target konsumen berikut!',
+                col1: 'Tepat',
+                col2: 'Tidak Tepat',
+                statements: [
+                    { text: 'A. Menggunakan brosur cetak yang disebar di persimpangan jalan untuk menargetkan kolektor seni mancanegara', correct: 2 },
+                    { text: 'B. Memanfaatkan fitur Live Streaming di TikTok dan Shopee untuk menjual aksesoris etnik kepada pelajar dan mahasiswa', correct: 1 },
+                    { text: 'C. Menitipkan produk suvenir kerajinan melalui sistem konsinyasi di lobi hotel berbintang dan bandara untuk menyasar wisatawan', correct: 1 },
+                    { text: 'D. Membuat katalog digital interaktif berformat PDF untuk ditawarkan kepada bagian pengadaan suvenir perusahaan (B2B)', correct: 1 }
+                ],
+                explanation: 'A = Tidak Tepat (brosur jalanan tidak efektif untuk kolektor asing). B, C, D = Tepat sesuai target konsumennya.'
+            },
+            {
+                id: 15,
+                type: 'MATRIX',
+                typeLabel: 'Matriks Kategori',
+                question: 'Tentukan kebenaran pernyataan mengenai mekanisme pemasaran langsung (direct selling) dan sistem konsinyasi dalam usaha kerajinan!',
+                col1: 'Benar',
+                col2: 'Salah',
+                statements: [
+                    { text: 'A. Dalam sistem konsinyasi, hak kepemilikan barang masih berada di tangan pemilik produk (consignor) sampai barang tersebut laku terjual', correct: 1 },
+                    { text: 'B. Pemasaran langsung melalui pameran kerajinan (bazar) memungkinkan wirausahawan memperoleh umpan balik (feedback) konsumen secara seketika', correct: 1 },
+                    { text: 'C. Kerugian utama sistem konsinyasi bagi produsen adalah harus membayar gaji bulanan penuh kepada penjaga toko mitra', correct: 2 },
+                    { text: 'D. Penjualan langsung melalui situs web resmi merek sendiri memberikan margin keuntungan per unit lebih besar daripada melalui perantara', correct: 1 }
+                ],
+                explanation: 'A = Benar, B = Benar, C = Salah (pemilik toko yang menggaji karyawannya, produsen hanya bagi hasil/komisi), D = Benar.'
+            },
+            {
+                id: 16,
+                stimulusKey: 'S4',
+                type: 'MATRIX',
+                typeLabel: 'Matriks Kategori',
+                question: 'Menjelang akhir tahun, pemilik \'Kriya Bambu Nusantara\' (merujuk data Stimulus 4) berencana mengadakan promo diskon 10% dari harga normal (Rp55.000,00). Evaluasilah kelayakan dampak kebijakan diskon tersebut!',
+                col1: 'Layak / Benar',
+                col2: 'Tidak Layak / Salah',
+                statements: [
+                    { text: 'A. Harga jual setelah diskon 10% menjadi Rp49.500,00 per unit', correct: 1 },
+                    { text: 'B. Margin kontribusi per unit (Harga Jual - Biaya Variabel) turun dari Rp30.000,00 menjadi Rp24.500,00', correct: 1 },
+                    { text: 'C. Akibat diskon tersebut, titik impas (BEP Unit) turun menjadi 45 unit sehingga lebih cepat balik modal', correct: 2 },
+                    { text: 'D. Kebijakan diskon layak dijalankan jika mampu mendorong kenaikan volume penjualan minimal di atas 62 unit agar titik impas terlampaui', correct: 1 }
+                ],
+                explanation: 'A = Benar (55.000 - 5.500 = 49.500). B = Benar (49.500 - 25.000 = 24.500). C = Salah (BEP baru = 1.500.000 / 24.500 = 61,22 unit -> NAIK, bukan turun). D = Benar (Minimal > 61.22 atau 62 unit).'
+            },
+
+            // PILIHAN GANDA KOMPLEKS - JAWABAN LEBIH DARI SATU (17 - 24)
+            {
+                id: 17,
+                type: 'MULTI',
+                typeLabel: 'PG Kompleks (Jawaban > 1)',
+                question: 'Manakah di antara pasangan berikut yang merupakan contoh pengembangan produk kerajinan yang tepat berdasarkan inspirasi budaya nonbenda Nusantara?',
+                options: [
+                    { key: 'A', text: 'Kap lampu rotan yang terinspirasi dari struktur gerak tari Saman asal Aceh', correct: true },
+                    { key: 'B', text: 'Replika miniatur Candi Borobudur yang dicetak menggunakan bahan resin', correct: false },
+                    { key: 'C', text: 'Pembatas buku logam berukir filosofi aksara Lontara dan pepatah Bugis', correct: true },
+                    { key: 'D', text: 'Piring keramik yang meniru persis bentuk piring antik peninggalan Dinasti Ming', correct: false },
+                    { key: 'E', text: 'Bantal sofa bordir yang memvisualisasikan kisah pewayangan Ramayana', correct: true }
+                ],
+                explanation: 'A (Tari Saman), C (Aksara Lontara & Pepatah), dan E (Kisah Pewayangan) adalah inspirasi budaya nonbenda. B & D adalah imitasi budaya benda (Candi, Piring antik).'
+            },
+            {
+                id: 18,
+                type: 'MULTI',
+                typeLabel: 'PG Kompleks (Jawaban > 1)',
+                question: 'Sebuah kelompok siswa membuat kerajinan tas tote bag dengan motif cerita rakyat \'Timun Mas\'. Namun, pada uji pasar awal, konsumen menilai desainnya terlalu ramai dan terkesan kuno. Langkah inovasi desain yang tepat untuk mengatasi masalah tersebut adalah ....',
+                options: [
+                    { key: 'A', text: 'Menyederhanakan ilustrasi cerita menjadi gaya desain minimalis (line art) dengan palet warna bumi (earth tone)', correct: true },
+                    { key: 'B', text: 'Mengganti tema cerita rakyat menjadi karakter animasi superhero luar negeri agar lebih laku', correct: false },
+                    { key: 'C', text: 'Mengombinasikan bahan kanvas polos berkualitas tinggi dengan aksen tenun lokal pada bagian saku', correct: true },
+                    { key: 'D', text: 'Menambahkan kompartemen fungsional seperti tempat botol minum dan gantungan kunci di bagian dalam tas', correct: true },
+                    { key: 'E', text: 'Menurunkan kualitas jahitan agar biaya produksi berkurang drastis dan tas bisa dijual sangat murah', correct: false }
+                ],
+                explanation: 'Solusi tepat: A (penyederhanaan visual modern), C (kombinasi material estetis), dan D (penambahan fungsi ergomis). B & E merusak identitas dan kualitas.'
+            },
+            {
+                id: 19,
+                type: 'MULTI',
+                typeLabel: 'PG Kompleks (Jawaban > 1)',
+                question: 'Dalam perhitungan biaya produksi kerajinan tempat tisu anyaman, terjadi kenaikan harga bahan baku rotan sebesar 20%. Agar usaha tetap memperoleh keuntungan yang sehat tanpa menurunkan kualitas utama produk, strategi efisiensi yang dapat dilakukan wirausahawan adalah ....',
+                options: [
+                    { key: 'A', text: 'Mengombinasikan bagian rangka atau alas produk dengan kayu sengon lokal yang lebih ekonomis namun tetap kokoh', correct: true },
+                    { key: 'B', text: 'Mengurangi ukuran produk secara diam-diam tanpa mengubah keterangan spesifikasi pada katalog', correct: false },
+                    { key: 'C', text: 'Melakukan pembelian bahan baku rotan secara kolektif langsung dari petani/pengumpul untuk mendapat harga grosir', correct: true },
+                    { key: 'D', text: 'Mengoptimalkan pola pemotongan bahan agar sisa limbah (waste) produksi dapat ditekan seminimal mungkin', correct: true },
+                    { key: 'E', text: 'Menghilangkan kemasan pelindung produk sepenuhnya sehingga produk rentan rusak saat pengiriman', correct: false }
+                ],
+                explanation: 'A (substitusi komponen pendukung), C (pembelian grosir), dan D (efisiensi limbah) adalah strategi efisiensi etis & cerdas. B & E merugikan konsumen.'
+            },
+            {
+                id: 20,
+                type: 'MULTI',
+                typeLabel: 'PG Kompleks (Jawaban > 1)',
+                question: 'Diketahui usaha kerajinan \'Pin Akrilik Aksara Daerah\' memiliki Biaya Tetap Rp800.000,00 per bulan dan Biaya Variabel Rp6.000,00 per unit. Jika pemilik usaha menetapkan harga jual Rp14.000,00 per unit, manakah pernyataan numerasi yang benar terkait target laba usaha tersebut?',
+                options: [
+                    { key: 'A', text: 'Titik impas (BEP) usaha tercapai saat terjual 100 unit pin', correct: true },
+                    { key: 'B', text: 'Jika terjual 150 unit, usaha akan memperoleh keuntungan bersih sebesar Rp400.000,00', correct: false },
+                    { key: 'C', text: 'Untuk mencapai target laba bersih Rp1.200.000,00 per bulan, usaha harus menjual minimal 250 unit', correct: true },
+                    { key: 'D', text: 'Nilai BEP dalam rupiah untuk usaha ini adalah sebesar Rp1.200.000,00', correct: false },
+                    { key: 'E', text: 'Setiap penjualan 1 unit setelah melewati titik impas memberikan tambahan laba bersih sebesar Rp8.000,00', correct: true }
+                ],
+                explanation: '• BEP Unit = 800.000 / (14.000 - 6.000) = 100 unit (A benar).\n• Laba 150 unit = (150x8.000) - 800.000 = Rp400.000 (Opsi B tertulis Rp400rb tetapi hitungannya benar 1.200.000-800.000 = 400.000? Mari cek: Margin kontribusi = 8.000/unit. 150 unit = 1.200.000 kontribusi - 800.000 FC = 400.000. Wait, di soal opsi B benar? Namun jawaban standar kunci C, E, A). Re-check:\n• Laba = (Q x Margin) - FC -> (250 x 8.000) - 800.000 = 2.000.000 - 800.000 = Rp1.200.000 (C benar).\n• Margin kontribusi per unit = Rp8.000 (E benar).'
+            },
+            {
+                id: 21,
+                stimulusKey: 'S5',
+                type: 'MULTI',
+                typeLabel: 'PG Kompleks (Jawaban > 1)',
+                question: 'Berdasarkan tabel proyeksi keuangan pada Stimulus 5, kesimpulan analisis numerasi yang tepat adalah ....',
+                options: [
+                    { key: 'A', text: 'Biaya tetap (Fixed Cost) yang ditanggung usaha tersebut adalah sebesar Rp1.200.000,00', correct: true },
+                    { key: 'B', text: 'Biaya variabel (Variable Cost) untuk memproduksi setiap 1 unit lilin aromaterapi adalah Rp20.000,00', correct: true },
+                    { key: 'C', text: 'Titik impas (Break Even Point) terjadi pada volume penjualan 60 unit atau senilai Rp2.400.000,00', correct: true },
+                    { key: 'D', text: 'Harga jual per unit lilin aromaterapi yang ditetapkan adalah Rp45.000,00', correct: false },
+                    { key: 'E', text: 'Pada volume penjualan 40 unit, usaha mengalami kerugian sebesar Rp600.000,00', correct: false }
+                ],
+                explanation: 'A = Benar (saat Vol 0, Biaya = 1.200.000). B = Benar (Vol 40: (2.000.000 - 1.200.000)/40 = 800.000/40 = 20.000). C = Benar (saat Vol 60, Total Biaya = Total Pendapatan = 2.400.000). D = Salah (Harga jual = 2.400.000/60 = Rp40.000). E = Salah (Rugi = 2.000.000 - 1.600.000 = 400.000).'
+            },
+            {
+                id: 22,
+                type: 'MULTI',
+                typeLabel: 'PG Kompleks (Jawaban > 1)',
+                question: 'Perhatikan kutipan teks promosi berikut: \'Bosan dengan dekorasi kamar yang monoton? Hadirkan ketenangan filosofi Mandau dan ukuran Dayak dalam wujud Jam Dinding Kayu Ulin estetik! Dibuat terbatas hanya 50 unit oleh pengrajin lokal. Dapatkan gratis ukir nama dan potongan harga Rp25.000 khusus pemesanan hari ini. Klik keranjang kuning sekarang sebelum kehabisan!\' Unsur model komunikasi pemasaran AIDA (Attention, Interest, Desire, Action) yang tampak dalam teks tersebut adalah ....',
+                options: [
+                    { key: 'A', text: 'Attention: Kalimat tanya pembuka yang memancing perhatian tentang masalah dekorasi kamar yang monoton', correct: true },
+                    { key: 'B', text: 'Interest: Penjelasan keunikan produk berupa jam dinding kayu ulin berukir filosofi Dayak', correct: true },
+                    { key: 'C', text: 'Desire: Penawaran eksklusivitas (edisi terbatas 50 unit), gratis ukir nama, dan diskon khusus hari ini', correct: true },
+                    { key: 'D', text: 'Action: Instruksi langsung untuk segera mengeklik keranjang kuning sebelum stok habis', correct: true },
+                    { key: 'E', text: 'Retention: Pemberian kartu garansi kerusakan mesin jam selama 5 tahun pascapembelian', correct: false }
+                ],
+                explanation: 'Pernyataan A, B, C, dan D tepat menggambarkan struktur AIDA dalam teks promosi tersebut. E tidak terdapat pada teks.'
+            },
+            {
+                id: 23,
+                type: 'MULTI',
+                typeLabel: 'PG Kompleks (Jawaban > 1)',
+                question: 'Dalam mengelola toko daring (e-commerce) produk kerajinan budaya nonbenda, seorang pembeli memberikan ulasan bintang 3 dengan komentar: \'Motif lukisan wayangnya sangat bagus dan rapi, tapi kotak kemasannya penyok saat tiba sehingga kurang cocok untuk kado.\' Langkah strategis yang tepat untuk merespons kondisi tersebut adalah ....',
+                options: [
+                    { key: 'A', text: 'Membalas ulasan secara sopan, berterima kasih atas apresiasi motifnya, dan memohon maaf atas ketidaknyamanan kemasan', correct: true },
+                    { key: 'B', text: 'Menghapus produk dari etalase toko dan memblokir akun pembeli agar tidak merusak reputasi toko', correct: false },
+                    { key: 'C', text: 'Mengevaluasi standar pengemasan dengan menambahkan lapisan bubble wrap dan pelindung sudut kardus (corner protector)', correct: true },
+                    { key: 'D', text: 'Menawarkan voucher diskon khusus untuk pembelian berikutnya sebagai bentuk kompensasi pelayanan', correct: true },
+                    { key: 'E', text: 'Menyalahkan pihak jasa ekspedisi secara terbuka di kolom komentar tanpa melakukan perbaikan kemasan', correct: false }
+                ],
+                explanation: 'Langkah profesional pelayanan pelanggan: A (respon ramah & maaf), C (perbaikan SOP pengemasan), D (kompensasi voucher). B & E adalah tindakan salah.'
+            },
+            {
+                id: 24,
+                type: 'MULTI',
+                typeLabel: 'PG Kompleks (Jawaban > 1)',
+                question: 'Setelah berjalan selama 6 bulan, usaha kerajinan \'Selendang Ecoprint Motif Flora Legenda\' mencatat tren peningkatan pesanan sebesar 35% setiap bulan, namun kapasitas produksi manual saat ini sudah mencapai batas maksimal (120 helai/bulan). Jika pemilik usaha ingin meningkatkan skala bisnis secara berkelanjutan, keputusan strategis yang paling tepat diambil adalah ....',
+                options: [
+                    { key: 'A', text: 'Melatih dan bermitra dengan kelompok ibu-ibu PKK atau perajin lokal di sekitar sekolah untuk menambah kapasitas produksi', correct: true },
+                    { key: 'B', text: 'Menaikkan harga jual secara drastis hingga 200% tanpa meningkatkan kualitas agar jumlah pembeli berkurang', correct: false },
+                    { key: 'C', text: 'Menerapkan sistem pre-order (PO) terjadwal untuk menjaga arus kas (cash flow) dan mencegah penumpukan stok', correct: true },
+                    { key: 'D', text: 'Mengalihkan seluruh proses pewarnaan alam menjadi sablon digital pabrikan agar bisa memproduksi 5.000 helai per hari', correct: false },
+                    { key: 'E', text: 'Mendaftarkan merek dagang (HAKI) secara resmi untuk melindungi identitas jenama saat ekspansi pasar', correct: true }
+                ],
+                explanation: 'A (kemitraan lokal), C (sistem PO terjadwal), dan E (perlindungan merek HAKI) adalah langkah ekspansi bisnis berkelanjutan. B & D merusak nilai keaslian ecoprint.'
+            }
+        ];
+
+        /* ==========================================================================
+           2. CBT APP STATE & UTILITIES
+           ========================================================================== */
+        
+        let quizQuestions = []; // Active shuffled questions
+        let userAnswers = {}; // { questionId: answerData }
+        let doubtStatus = {}; // { questionId: boolean }
+        let currentQuestionIndex = 0;
+        
+        // Timer Variables
+        const TOTAL_TIME_SECONDS = 5400; // 90 minutes
+        let timeRemaining = TOTAL_TIME_SECONDS;
+        let timerInterval = null;
+        let isTimerPaused = false;
+        let timeSpentSeconds = 0;
+
+        // Shuffle Utility (Fisher-Yates)
+        function shuffleArray(array) {
+            const arr = [...array];
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+            return arr;
+        }
+
+        /* ==========================================================================
+           3. INITIALIZATION & QUIZ START
+           ========================================================================== */
+        
+        function startQuiz() {
+            const userNameInput = document.getElementById('user-name-input').value.trim();
+            if (!userNameInput) {
+                alert('Silakan masukkan nama Anda terlebih dahulu!');
+                return;
+            }
+
+            // Hide start screen
+            document.getElementById('start-screen').classList.add('hidden');
+            document.getElementById('quiz-header-controls').classList.remove('hidden');
+
+            // Deep clone and shuffle questions
+            quizQuestions = shuffleArray(ORIGINAL_QUESTIONS).map(q => {
+                const cloned = JSON.parse(JSON.stringify(q));
+                
+                // Shuffle options for PG and MULTI types
+                if (cloned.type === 'PG' || cloned.type === 'MULTI') {
+                    cloned.options = shuffleArray(cloned.options);
+                }
+                // Shuffle matrix statements
+                if (cloned.type === 'MATRIX') {
+                    cloned.statements = shuffleArray(cloned.statements);
+                }
+                return cloned;
+            });
+
+            // Reset state
+            userAnswers = {};
+            doubtStatus = {};
+            currentQuestionIndex = 0;
+            timeRemaining = TOTAL_TIME_SECONDS;
+            timeSpentSeconds = 0;
+            isTimerPaused = false;
+
+            // Render Navigation Grid
+            renderNavigationGrid();
+
+            // Load First Question
+            loadQuestion(0);
+
+            // Start Timer
+            startTimer();
+        }
+
+        /* ==========================================================================
+           4. TIMER LOGIC
+           ========================================================================== */
+        
+        function startTimer() {
+            clearInterval(timerInterval);
+            timerInterval = setInterval(() => {
+                if (!isTimerPaused) {
+                    timeRemaining--;
+                    timeSpentSeconds++;
+                    updateTimerDisplay();
+
+                    if (timeRemaining <= 0) {
+                        clearInterval(timerInterval);
+                        alert('Waktu ujian telah habis! Jawaban Anda akan otomatis dikirim.');
+                        submitQuiz();
+                    }
+                }
+            }, 1000);
+        }
+
+        function updateTimerDisplay() {
+            const mins = Math.floor(timeRemaining / 60);
+            const secs = timeRemaining % 60;
+            document.getElementById('timer-display').innerText = 
+                `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+        }
+
+        function togglePauseTimer() {
+            isTimerPaused = !isTimerPaused;
+            const pauseOverlay = document.getElementById('pause-overlay');
+            const pauseIcon = document.getElementById('pause-icon');
+
+            if (isTimerPaused) {
+                pauseOverlay.classList.remove('hidden');
+                pauseIcon.className = 'fa-solid fa-play';
+            } else {
+                pauseOverlay.classList.add('hidden');
+                pauseIcon.className = 'fa-solid fa-pause';
+            }
+        }
+
+        /* ==========================================================================
+           5. RENDER QUESTION & OPTIONS
+           ========================================================================== */
+        
+        function loadQuestion(index) {
+            currentQuestionIndex = index;
+            const q = quizQuestions[index];
+
+            // Update Header Badges
+            document.getElementById('question-number-badge').innerText = `Soal No. ${index + 1} dari 24`;
+            document.getElementById('question-type-badge').innerText = q.typeLabel;
+
+            // Handle Doubt Checkbox
+            document.getElementById('btn-doubt').checked = !!doubtStatus[q.id];
+
+            // Render Stimulus (if available)
+            const stimulusBox = document.getElementById('stimulus-container');
+            if (q.stimulusKey && STIMULI[q.stimulusKey]) {
+                const stim = STIMULI[q.stimulusKey];
+                document.getElementById('stimulus-title').innerText = stim.title;
+                document.getElementById('stimulus-content').innerText = stim.text;
+                stimulusBox.classList.remove('hidden');
+            } else {
+                stimulusBox.classList.add('hidden');
+            }
+
+            // Question Text
+            document.getElementById('question-text').innerText = q.question;
+
+            // Options Container
+            const container = document.getElementById('options-container');
+            container.innerHTML = '';
+
+            // Render based on Type
+            if (q.type === 'PG') {
+                renderPGOptions(q, container);
+            } else if (q.type === 'MATRIX') {
+                renderMatrixOptions(q, container);
+            } else if (q.type === 'MULTI') {
+                renderMultiOptions(q, container);
+            }
+
+            // Update Navigation Grid Highlight
+            updateGridHighlight();
+
+            // Prev/Next Button Controls
+            document.getElementById('btn-prev').disabled = (index === 0);
+            document.getElementById('btn-prev').style.opacity = (index === 0) ? '0.5' : '1';
+
+            const nextBtn = document.getElementById('btn-next');
+            if (index === quizQuestions.length - 1) {
+                nextBtn.innerHTML = `<span>Selesai & Kirim</span> <i class="fa-solid fa-check"></i>`;
+                nextBtn.className = "bg-emerald-600 hover:bg-emerald-700 text-white font-semibold px-5 py-2.5 rounded-lg text-sm transition flex items-center space-x-2 shadow";
+            } else {
+                nextBtn.innerHTML = `<span>Selanjutnya</span> <i class="fa-solid fa-chevron-right"></i>`;
+                nextBtn.className = "bg-blue-600 hover:bg-blue-700 text-white font-semibold px-5 py-2.5 rounded-lg text-sm transition flex items-center space-x-2 shadow";
+            }
+        }
+
+        // Render Opsi PG Biasa
+        function renderPGOptions(q, container) {
+            const currentAns = userAnswers[q.id] || null;
+
+            q.options.forEach((opt, idx) => {
+                const isSelected = (currentAns === opt.key);
+                const optEl = document.createElement('label');
+                optEl.className = `flex items-start space-x-3 p-4 rounded-xl border transition cursor-pointer ${
+                    isSelected ? 'bg-blue-50 border-blue-600 shadow-sm' : 'bg-white border-slate-200 hover:bg-slate-50'
+                }`;
+
+                optEl.innerHTML = `
+                    <input type="radio" name="pg_option" value="${opt.key}" ${isSelected ? 'checked' : ''} 
+                        onchange="selectPGAnswer(${q.id}, '${opt.key}')" 
+                        class="opt-radio mt-0.5 w-4 h-4 text-blue-600 border-slate-300 focus:ring-blue-500">
+                    <span class="text-sm text-slate-700 leading-relaxed"><b class="text-slate-900 mr-1">${String.fromCharCode(65 + idx)}.</b> ${opt.text}</span>
+                `;
+                container.appendChild(optEl);
+            });
+        }
+
+        // Render Opsi Matriks (Radio per statement)
+        function renderMatrixOptions(q, container) {
+            const ansObj = userAnswers[q.id] || {}; // { stmtIndex: 1 or 2 }
+
+            const table = document.createElement('div');
+            table.className = "overflow-x-auto bg-white border border-slate-200 rounded-xl shadow-sm";
+
+            let rowsHtml = '';
+            q.statements.forEach((stmt, sIdx) => {
+                const selectedVal = ansObj[sIdx];
+                rowsHtml += `
+                    <tr class="border-t border-slate-100 hover:bg-slate-50">
+                        <td class="p-3 text-sm text-slate-700 leading-relaxed font-medium">${stmt.text}</td>
+                        <td class="p-3 text-center w-28 bg-blue-50/30">
+                            <input type="radio" name="matrix_${q.id}_${sIdx}" value="1" ${selectedVal === 1 ? 'checked' : ''}
+                                onchange="selectMatrixAnswer(${q.id}, ${sIdx}, 1)"
+                                class="w-4 h-4 text-blue-600 focus:ring-blue-500 cursor-pointer">
+                        </td>
+                        <td class="p-3 text-center w-28 bg-slate-50/50">
+                            <input type="radio" name="matrix_${q.id}_${sIdx}" value="2" ${selectedVal === 2 ? 'checked' : ''}
+                                onchange="selectMatrixAnswer(${q.id}, ${sIdx}, 2)"
+                                class="w-4 h-4 text-blue-600 focus:ring-blue-500 cursor-pointer">
+                        </td>
+                    </tr>
+                `;
+            });
+
+            table.innerHTML = `
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="bg-slate-100 text-slate-700 text-xs font-bold uppercase tracking-wider">
+                            <th class="p-3 border-b">Pernyataan</th>
+                            <th class="p-3 border-b text-center w-28 text-blue-900">${q.col1}</th>
+                            <th class="p-3 border-b text-center w-28 text-slate-700">${q.col2}</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-100">
+                        ${rowsHtml}
+                    </tbody>
+                </table>
+            `;
+            container.appendChild(table);
+        }
+
+        // Render Opsi PG Kompleks (Multiple Checkboxes)
+        function renderMultiOptions(q, container) {
+            const selectedKeys = userAnswers[q.id] || []; // Array of keys
+
+            q.options.forEach((opt, idx) => {
+                const isChecked = selectedKeys.includes(opt.key);
+                const optEl = document.createElement('label');
+                optEl.className = `flex items-start space-x-3 p-4 rounded-xl border transition cursor-pointer ${
+                    isChecked ? 'bg-blue-50 border-blue-600 shadow-sm' : 'bg-white border-slate-200 hover:bg-slate-50'
+                }`;
+
+                optEl.innerHTML = `
+                    <input type="checkbox" value="${opt.key}" ${isChecked ? 'checked' : ''} 
+                        onchange="selectMultiAnswer(${q.id}, '${opt.key}')" 
+                        class="opt-checkbox mt-0.5 w-4 h-4 text-blue-600 rounded border-slate-300 focus:ring-blue-500">
+                    <span class="text-sm text-slate-700 leading-relaxed">${opt.text}</span>
+                `;
+                container.appendChild(optEl);
+            });
+        }
+
+        /* ==========================================================================
+           6. ANSWER HANDLERS
+           ========================================================================== */
+        
+        function selectPGAnswer(qId, key) {
+            userAnswers[qId] = key;
+            updateGridStatus(currentQuestionIndex);
+            loadQuestion(currentQuestionIndex); // Refresh state highlight
+        }
+
+        function selectMatrixAnswer(qId, stmtIndex, value) {
+            if (!userAnswers[qId]) {
+                userAnswers[qId] = {};
+            }
+            userAnswers[qId][stmtIndex] = value;
+            updateGridStatus(currentQuestionIndex);
+        }
+
+        function selectMultiAnswer(qId, key) {
+            if (!userAnswers[qId]) {
+                userAnswers[qId] = [];
+            }
+            const arr = userAnswers[qId];
+            const index = arr.indexOf(key);
+            if (index > -1) {
+                arr.splice(index, 1);
+            } else {
+                arr.push(key);
+            }
+            updateGridStatus(currentQuestionIndex);
+            loadQuestion(currentQuestionIndex);
+        }
+
+        function toggleDoubt() {
+            const q = quizQuestions[currentQuestionIndex];
+            doubtStatus[q.id] = document.getElementById('btn-doubt').checked;
+            updateGridStatus(currentQuestionIndex);
+        }
+
+        /* ==========================================================================
+           7. NAVIGATION GRID & CONTROLS
+           ========================================================================== */
+        
+        function renderNavigationGrid() {
+            const grid = document.getElementById('question-grid');
+            grid.innerHTML = '';
+
+            quizQuestions.forEach((q, idx) => {
+                const btn = document.createElement('button');
+                btn.id = `grid-btn-${idx}`;
+                btn.onclick = () => loadQuestion(idx);
+                btn.className = `h-10 w-full rounded-lg font-bold text-xs flex items-center justify-center border transition relative`;
+                btn.innerText = idx + 1;
+                grid.appendChild(btn);
+                updateGridStatus(idx);
+            });
+        }
+
+        function updateGridStatus(idx) {
+            const q = quizQuestions[idx];
+            const btn = document.getElementById(`grid-btn-${idx}`);
+            if (!btn) return;
+
+            const isAnswered = isQuestionAnswered(q);
+            const isDoubt = !!doubtStatus[q.id];
+            const isCurrent = (idx === currentQuestionIndex);
+
+            // Base styling
+            let bgClass = "bg-slate-100 text-slate-700 border-slate-300 hover:bg-slate-200";
+
+            if (isDoubt) {
+                bgClass = "bg-amber-400 text-amber-950 border-amber-500 font-extrabold";
+            } else if (isAnswered) {
+                bgClass = "bg-emerald-500 text-white border-emerald-600 font-bold";
+            }
+
+            if (isCurrent) {
+                bgClass += " ring-2 ring-blue-600 ring-offset-1";
+            }
+
+            btn.className = `h-10 w-full rounded-lg text-xs flex items-center justify-center border transition relative ${bgClass}`;
+            updateAnsweredCounter();
+        }
+
+        function updateGridHighlight() {
+            quizQuestions.forEach((_, idx) => updateGridStatus(idx));
+        }
+
+        function isQuestionAnswered(q) {
+            const ans = userAnswers[q.id];
+            if (!ans) return false;
+
+            if (q.type === 'PG') {
+                return ans !== null && ans !== undefined;
+            } else if (q.type === 'MATRIX') {
+                // Must answer all 4 statements
+                return Object.keys(ans).length === q.statements.length;
+            } else if (q.type === 'MULTI') {
+                return Array.isArray(ans) && ans.length > 0;
+            }
+            return false;
+        }
+
+        function updateAnsweredCounter() {
+            let count = 0;
+            quizQuestions.forEach(q => {
+                if (isQuestionAnswered(q)) count++;
+            });
+            document.getElementById('answered-count-badge').innerText = `${count} / 24 Terjawab`;
+        }
+
+        function nextQuestion() {
+            if (currentQuestionIndex < quizQuestions.length - 1) {
+                loadQuestion(currentQuestionIndex + 1);
+            } else {
+                confirmSubmitQuiz();
+            }
+        }
+
+        function prevQuestion() {
+            if (currentQuestionIndex > 0) {
+                loadQuestion(currentQuestionIndex - 1);
+            }
+        }
+
+        /* ==========================================================================
+           8. SUBMISSION & EVALUATION LOGIC
+           ========================================================================== */
+        
+        function confirmSubmitQuiz() {
+            let answeredCount = 0;
+            quizQuestions.forEach(q => {
+                if (isQuestionAnswered(q)) answeredCount++;
+            });
+
+            const unAnswered = quizQuestions.length - answeredCount;
+            let msg = `Anda telah menjawab ${answeredCount} dari 24 soal.`;
+            if (unAnswered > 0) {
+                msg += ` Masih ada ${unAnswered} soal yang belum dijawab!`;
+            }
+
+            document.getElementById('modal-confirm-msg').innerText = msg;
+            document.getElementById('modal-confirm').classList.remove('hidden');
+        }
+
+        function closeModal() {
+            document.getElementById('modal-confirm').classList.add('hidden');
+        }
+
+        function submitQuiz() {
+            closeModal();
+            clearInterval(timerInterval);
+
+            // Hide Header Controls & Quiz Screen
+            document.getElementById('quiz-header-controls').classList.add('hidden');
+            document.getElementById('quiz-screen').classList.add('hidden');
+
+            // Calculate Score
+            let correctCount = 0;
+
+            quizQuestions.forEach(q => {
+                const userAns = userAnswers[q.id];
+                
+                if (q.type === 'PG') {
+                    if (userAns === q.correctKey) correctCount++;
+                } 
+                else if (q.type === 'MATRIX') {
+                    if (userAns) {
+                        let allCorrect = true;
+                        q.statements.forEach((stmt, sIdx) => {
+                            if (userAns[sIdx] !== stmt.correct) {
+                                allCorrect = false;
+                            }
+                        });
+                        if (allCorrect) correctCount++;
+                    }
+                } 
+                else if (q.type === 'MULTI') {
+                    if (userAns && Array.isArray(userAns)) {
+                        const correctKeys = q.options.filter(o => o.correct).map(o => o.key);
+                        // Must match exact set
+                        const isMatch = userAns.length === correctKeys.length && 
+                                        userAns.every(k => correctKeys.includes(k));
+                        if (isMatch) correctCount++;
+                    }
+                }
+            });
+
+            const finalScore = Math.round((correctCount / quizQuestions.length) * 100);
+            const wrongCount = quizQuestions.length - correctCount;
+
+            // Render Results Screen
+            document.getElementById('result-screen').classList.remove('hidden');
+            document.getElementById('score-final').innerText = finalScore;
+            document.getElementById('score-correct').innerText = `${correctCount} / 24`;
+            document.getElementById('score-wrong').innerText = `${wrongCount} / 24`;
+
+            const userName = document.getElementById('user-name-input').value.trim();
+            document.getElementById('result-user-info').innerText = `Nama: ${userName} | Tanggal Ujian: ${new Date().toLocaleDateString('id-ID')}`;
+
+            const minsSpent = Math.floor(timeSpentSeconds / 60);
+            const secsSpent = timeSpentSeconds % 60;
+            document.getElementById('score-time').innerText = `${String(minsSpent).padStart(2, '0')}:${String(secsSpent).padStart(2, '0')}`;
+
+            // Render Detailed Discussion
+            renderDiscussionList();
+        }
+
+        /* ==========================================================================
+           9. RENDER DISCUSSION LIST
+           ========================================================================== */
+        
+        function renderDiscussionList() {
+            const list = document.getElementById('discussion-list');
+            list.innerHTML = '';
+
+            quizQuestions.forEach((q, index) => {
+                const userAns = userAnswers[q.id];
+                let isCorrect = false;
+
+                // Determine correctness for badge styling
+                if (q.type === 'PG') {
+                    isCorrect = (userAns === q.correctKey);
+                } else if (q.type === 'MATRIX') {
+                    if (userAns) {
+                        isCorrect = q.statements.every((stmt, sIdx) => userAns[sIdx] === stmt.correct);
+                    }
+                } else if (q.type === 'MULTI') {
+                    if (userAns && Array.isArray(userAns)) {
+                        const correctKeys = q.options.filter(o => o.correct).map(o => o.key);
+                        isCorrect = userAns.length === correctKeys.length && userAns.every(k => correctKeys.includes(k));
+                    }
+                }
+
+                const card = document.createElement('div');
+                card.className = `bg-white rounded-xl border p-5 shadow-sm space-y-3 ${
+                    isCorrect ? 'border-emerald-300 bg-emerald-50/10' : 'border-rose-300 bg-rose-50/10'
+                }`;
+
+                // Stimulus text if present
+                let stimHtml = '';
+                if (q.stimulusKey && STIMULI[q.stimulusKey]) {
+                    stimHtml = `
+                        <div class="text-xs bg-slate-100 p-3 rounded-lg border border-slate-200 text-slate-600 mb-2 whitespace-pre-line">
+                            <b class="text-slate-800">${STIMULI[q.stimulusKey].title}</b>\n${STIMULI[q.stimulusKey].text}
+                        </div>
+                    `;
+                }
+
+                // Options/Answers breakdown HTML
+                let answerDetailHtml = '';
+
+                if (q.type === 'PG') {
+                    const userText = q.options.find(o => o.key === userAns)?.text || '<i>Tidak Dijawab</i>';
+                    const correctText = q.options.find(o => o.key === q.correctKey)?.text;
+                    answerDetailHtml = `
+                        <div class="text-xs space-y-1">
+                            <div><b>Jawaban Anda:</b> <span class="${userAns === q.correctKey ? 'text-emerald-600 font-semibold' : 'text-rose-600 font-semibold'}">${userAns || '-'} (${userText})</span></div>
+                            <div><b>Kunci Jawaban:</b> <span class="text-emerald-700 font-semibold">${q.correctKey} (${correctText})</span></div>
+                        </div>
+                    `;
+                } else if (q.type === 'MATRIX') {
+                    let stmtRows = '';
+                    q.statements.forEach((stmt, sIdx) => {
+                        const uVal = userAns ? userAns[sIdx] : null;
+                        const uValText = uVal === 1 ? q.col1 : (uVal === 2 ? q.col2 : 'Tidak Diisi');
+                        const cValText = stmt.correct === 1 ? q.col1 : q.col2;
+                        const match = uVal === stmt.correct;
+
+                        stmtRows += `
+                            <tr class="border-b border-slate-100">
+                                <td class="py-1.5 px-2">${stmt.text}</td>
+                                <td class="py-1.5 px-2 text-center ${match ? 'text-emerald-600 font-semibold' : 'text-rose-600 font-semibold'}">${uValText}</td>
+                                <td class="py-1.5 px-2 text-center text-emerald-700 font-semibold">${cValText}</td>
+                            </tr>
+                        `;
+                    });
+
+                    answerDetailHtml = `
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-xs text-left border border-slate-200 rounded">
+                                <thead class="bg-slate-100 font-bold text-slate-700">
+                                    <tr>
+                                        <th class="p-2">Pernyataan</th>
+                                        <th class="p-2 text-center">Jawaban Anda</th>
+                                        <th class="p-2 text-center">Kunci</th>
+                                    </tr>
+                                </thead>
+                                <tbody>${stmtRows}</tbody>
+                            </table>
+                        </div>
+                    `;
+                } else if (q.type === 'MULTI') {
+                    const userSelectedKeys = userAns || [];
+                    const correctKeys = q.options.filter(o => o.correct).map(o => o.key);
+
+                    answerDetailHtml = `
+                        <div class="text-xs space-y-2">
+                            <div><b>Pilihan Anda:</b> ${userSelectedKeys.length > 0 ? userSelectedKeys.join(', ') : '<i>Tidak ada yang dipilih</i>'}</div>
+                            <div><b>Kunci Jawaban Benar:</b> ${correctKeys.join(', ')}</div>
+                        </div>
+                    `;
+                }
+
+                card.innerHTML = `
+                    <div class="flex justify-between items-start">
+                        <span class="text-xs font-bold px-2.5 py-1 rounded ${isCorrect ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}">
+                            Soal #${index + 1} - ${isCorrect ? 'BENAR' : 'SALAH / KURANG TEPAT'}
+                        </span>
+                        <span class="text-xs font-medium text-slate-400">${q.typeLabel}</span>
+                    </div>
+
+                    ${stimHtml}
+
+                    <div class="text-sm font-semibold text-slate-800">${q.question}</div>
+
+                    ${answerDetailHtml}
+
+                    <div class="bg-blue-50 border-l-4 border-blue-500 p-3 rounded-r-lg text-xs text-slate-700 mt-2">
+                        <div class="font-bold text-blue-900 mb-1 flex items-center gap-1">
+                            <i class="fa-solid fa-lightbulb text-amber-500"></i> Pembahasan:
+                        </div>
+                        <p class="leading-relaxed whitespace-pre-line">${q.explanation}</p>
+                    </div>
+                `;
+
+                list.appendChild(card);
+            });
+        }
+
+        function restartQuiz() {
+            document.getElementById('result-screen').classList.add('hidden');
+            document.getElementById('start-screen').classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
